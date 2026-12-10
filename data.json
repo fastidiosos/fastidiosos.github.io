@@ -144,6 +144,11 @@
             "codigo": "F29",
             "nombre": "Hugo Maldonado",
             "foto": "/images/integrantes/hugo-maldonado.jpg"
+        },
+        {
+            "codigo": "F30",
+            "nombre": "Sami Sanguino",
+            "foto": "/images/integrantes/sami-sanguino.jpg"
         }
     ]
 }
