@@ -90,19 +90,59 @@ function animarAlBajar(elementos) {
     const observador = new IntersectionObserver((entradas) => {
         for (const entrada of entradas) {
             if (entrada.isIntersecting) {
-                entrada.target.classList.add("visible");
-                observador.unobserve(entrada.target);
+                const elemento = entrada.target;
+                elemento.classList.add("visible");
+                observador.unobserve(elemento);
+                // Al terminar de aparecer, se quitan las clases para que el efecto 3D responda rápido
+                setTimeout(() => elemento.classList.remove("oculta", "visible"), 1200);
             }
         }
     }, { rootMargin: "0px 0px -10% 0px" });
 
     elementos.forEach((elemento, i) => {
         elemento.classList.add("oculta");
-        elemento.style.setProperty("--retraso", `${(i % 4) * 90}ms`);
+        elemento.style.setProperty("--retraso", `${(i % 4) * 100}ms`);
         observador.observe(elemento);
     });
+}
+
+// Efecto 3D: la tarjeta se inclina siguiendo el mouse.
+// Solo en computadoras (con mouse); en el celular las tarjetas quedan quietas.
+const conMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const selector3d = ".tarjeta, .acceso > a, .acceso > div, .actividad, .aviso-reina, .reina-marco";
+
+function activar3d(elemento) {
+    if (elemento.dataset.tres) return;
+    elemento.dataset.tres = "si";
+    elemento.classList.add("tres-d");
+
+    elemento.addEventListener("pointermove", (evento) => {
+        const caja = elemento.getBoundingClientRect();
+        const x = (evento.clientX - caja.left) / caja.width - 0.5;
+        const y = (evento.clientY - caja.top) / caja.height - 0.5;
+        elemento.style.setProperty("--giro-x", `${(-y * 12).toFixed(2)}deg`);
+        elemento.style.setProperty("--giro-y", `${(x * 12).toFixed(2)}deg`);
+        elemento.style.setProperty("--luz-x", `${(x + 0.5) * 100}%`);
+        elemento.style.setProperty("--luz-y", `${(y + 0.5) * 100}%`);
+    });
+
+    elemento.addEventListener("pointerleave", () => {
+        elemento.style.setProperty("--giro-x", "0deg");
+        elemento.style.setProperty("--giro-y", "0deg");
+    });
+}
+
+function efecto3d(raiz = document) {
+    if (!conMouse || sinMovimiento) return;
+    raiz.querySelectorAll(selector3d).forEach(activar3d);
+}
+
+// Las tarjetas que se agregan después (integrantes, actividades) también reciben el efecto
+if (conMouse && !sinMovimiento) {
+    new MutationObserver(() => efecto3d()).observe(document.body, { childList: true, subtree: true });
 }
 
 crearMenu();
 crearPie();
 animarAlBajar(document.querySelectorAll(".aparecer"));
+efecto3d();

@@ -426,7 +426,6 @@ main {
 
 .acceso > a:hover {
     border-color: var(--rojo);
-    transform: translateY(-3px);
 }
 
 .acceso-icono {
@@ -462,9 +461,6 @@ main {
     transition: transform 0.2s ease;
 }
 
-.tarjeta:hover {
-    transform: translateY(-3px);
-}
 
 .foto {
     position: relative;
@@ -642,9 +638,6 @@ main {
     transition: transform 0.2s ease;
 }
 
-.aviso-reina:hover {
-    transform: translateY(-2px);
-}
 
 .aviso-corona {
     flex: none;
@@ -679,15 +672,166 @@ main {
 }
 
 /* Aparecen suavemente al bajar (lo activa js/comun.js) */
-.oculta {
+.oculta:not(.visible) {
     opacity: 0;
-    transform: translateY(12px);
+    transform: perspective(800px) translateY(28px) rotateX(12deg);
 }
 
 .oculta.visible {
     opacity: 1;
     transform: none;
-    transition: opacity 0.4s ease var(--retraso), transform 0.4s ease var(--retraso);
+    transition: opacity 0.6s ease var(--retraso), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--retraso);
+}
+
+/* Tarjetas 3D: se inclinan con el mouse (lo activa js/comun.js) */
+.tres-d {
+    --giro-x: 0deg;
+    --giro-y: 0deg;
+    position: relative;
+    transform: perspective(900px) rotateX(var(--giro-x)) rotateY(var(--giro-y));
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.2s ease;
+    will-change: transform;
+}
+
+.tres-d:hover {
+    transform: perspective(900px) rotateX(var(--giro-x)) rotateY(var(--giro-y)) translateZ(12px) scale(1.02);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.05), 0 18px 40px rgb(0 0 0 / 0.14);
+    transition: transform 0.08s linear, box-shadow 0.25s ease-out, border-color 0.2s ease;
+}
+
+/* Reflejo de luz que sigue al mouse */
+.tres-d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 255 255 / 0.35), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.tres-d:hover::after {
+    opacity: 1;
+}
+
+/* Lo de adentro sobresale un poco, para que se note la profundidad */
+.tres-d .acceso-icono,
+.tres-d .calendario,
+.tres-d .aviso-corona {
+    transform: translateZ(30px);
+}
+
+.tres-d .foto img {
+    transition: transform 0.4s ease;
+}
+
+.tres-d:hover .foto img {
+    transform: scale(1.06);
+}
+
+/* En celular, un toque hunde la tarjeta */
+@media (hover: none) {
+    .tarjeta:active,
+    .acceso > a:active,
+    .aviso-reina:active {
+        transform: scale(0.97);
+        transition: transform 0.1s ease;
+    }
+}
+
+/* Animaciones de entrada de la portada */
+@keyframes entrar-arriba {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes entrar-logo {
+    from { opacity: 0; transform: scale(0.85) rotate(-4deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes flotar {
+    50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+@keyframes latir {
+    50% { transform: scale(1.12); }
+}
+
+@keyframes balancear {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+.logo {
+    animation: entrar-logo 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.logo img {
+    animation: flotar 6s ease-in-out 1s infinite;
+}
+
+.historia > * {
+    animation: entrar-arriba 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.historia > :nth-child(2) { animation-delay: 0.12s; }
+.historia > :nth-child(3) { animation-delay: 0.24s; }
+.historia > :nth-child(4) { animation-delay: 0.36s; }
+
+.encabezado > * {
+    animation: entrar-arriba 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.encabezado > :nth-child(2) { animation-delay: 0.1s; }
+
+/* La rayita roja de los títulos se dibuja de izquierda a derecha */
+@keyframes dibujar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.cinta::after {
+    animation: dibujar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+
+.aviso-corona,
+.reina-corona {
+    animation: balancear 3s ease-in-out infinite;
+}
+
+.reina-interrogacion {
+    animation: latir 2s ease-in-out infinite;
+}
+
+.aviso-flecha {
+    transition: transform 0.2s ease;
+}
+
+.aviso-reina:hover .aviso-flecha {
+    transform: translateX(6px);
+}
+
+.boton {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Brillo que cruza el botón al pasar el mouse */
+.boton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
+}
+
+.boton:hover::after {
+    transform: translateX(120%);
 }
 
 /* Pie de página */
