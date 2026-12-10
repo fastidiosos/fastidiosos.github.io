@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades · Fastidiosos</title>
+    <meta name="description" content="Actividades de Fastidiosos para el carnaval de Montero 2027.">
+    <meta name="theme-color" content="#06171a">
+
+    <!-- Vista previa al compartir el enlace -->
+    <meta property="og:title" content="Actividades · Fastidiosos">
+    <meta property="og:description" content="Actividades de Fastidiosos para el carnaval de Montero 2027.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fastidiosos.github.io/actividades/">
+    <meta property="og:image" content="https://fastidiosos.github.io/images/logo.jpg">
+
+    <link rel="icon" href="/images/logo.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cinzel:wght@700;900&display=swap">
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <!-- El menú y el pie de página los agrega js/comun.js -->
+    <main>
+        <header class="encabezado">
+            <p class="etiqueta">Carnaval 2027</p>
+            <h1 class="cinta"><span>Actividades</span></h1>
+        </header>
+
+        <!-- Las actividades están en js/actividades.js -->
+        <section class="contenido">
+            <h2 class="subtitulo">Próximas</h2>
+            <ul id="proximas" class="actividades"></ul>
+        </section>
+
+        <section class="contenido">
+            <h2 class="subtitulo">Ya pasaron</h2>
+            <ul id="pasadas" class="actividades pasadas"></ul>
+        </section>
+    </main>
+
+    <script src="/js/comun.js"></script>
+    <script src="/js/actividades.js"></script>
+</body>
+</html>
