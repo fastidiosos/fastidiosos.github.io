@@ -21,6 +21,12 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
+    <!-- Banderines de fiesta colgando arriba -->
+    <div class="banderines" aria-hidden="true"></div>
+
+    <!-- Confeti que cae (lo genera index.js) -->
+    <div class="confeti" aria-hidden="true"></div>
+
     <header class="portada">
         <h1 class="logo">
             <picture>
@@ -30,16 +36,31 @@
         </h1>
 
         <section class="historia">
-            <h2><span>Después de muchos años,</span> <span>nos toca coronar</span></h2>
+            <p class="etiqueta">Carnaval de Montero 2027</p>
+            <h2><span>Después de muchos años,</span> <span class="brillo">nos toca coronar</span></h2>
             <p>Somos Fastidiosos, comparsa tradicional de Montero, Santa Cruz, Bolivia. En 2027 somos los coronadores del carnaval de nuestra ciudad.</p>
             <p>La comparsa coronadora es la anfitriona de la fiesta y la que corona a la reina del carnaval. Ese honor nos llega después de muchos años, y lo vamos a celebrar con todo Montero.</p>
         </section>
     </header>
 
+    <!-- Franja que se desliza -->
+    <div class="franja" aria-hidden="true">
+        <div class="franja-pista">
+            <span>Fastidiosos</span><span>Coronadores</span><span>Montero 2027</span><span>¡Que viva el carnaval!</span>
+            <span>Fastidiosos</span><span>Coronadores</span><span>Montero 2027</span><span>¡Que viva el carnaval!</span>
+        </div>
+    </div>
+
     <main>
         <h2 class="cinta"><span>Integrantes</span></h2>
         <ul id="integrantes" class="tarjetas"></ul>
     </main>
+
+    <footer class="pie">
+        <p class="pie-titulo">Fastidiosos</p>
+        <p>Comparsa tradicional de Montero, Santa Cruz, Bolivia</p>
+        <p class="pie-lema">Coronadores del carnaval 2027</p>
+    </footer>
 
     <script src="index.js"></script>
 </body>
