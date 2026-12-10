@@ -1,0 +1,144 @@
+{
+    "integrantes": [
+        {
+            "codigo": "F01",
+            "nombre": "Moster",
+            "foto": "/images/integrantes/moster.jpg"
+        },
+        {
+            "codigo": "F02",
+            "nombre": "Javier Abastoflor",
+            "foto": "/images/integrantes/javier-abastoflor.jpg"
+        },
+        {
+            "codigo": "F03",
+            "nombre": "Raúl Cuellar",
+            "foto": "/images/integrantes/raul-cuellar.jpg"
+        },
+        {
+            "codigo": "F04",
+            "nombre": "Julios Cesar Dominguez",
+            "foto": "/images/integrantes/julios-cesar-dominguez.jpg"
+        },
+        {
+            "codigo": "F05",
+            "nombre": "Brian Soliz",
+            "foto": "/images/integrantes/brian-soliz.jpg"
+        },
+        {
+            "codigo": "F06",
+            "nombre": "Diego Limpias",
+            "foto": "/images/integrantes/diego-limpias.jpg"
+        },
+        {
+            "codigo": "F07",
+            "nombre": "Renny Soliz",
+            "foto": "/images/integrantes/renny-soliz.jpg"
+        },
+        {
+            "codigo": "F08",
+            "nombre": "Pabli Franco",
+            "foto": "/images/integrantes/pabli-franco.jpg"
+        },
+        {
+            "codigo": "F09",
+            "nombre": "Alejandro Hurtado",
+            "foto": "/images/integrantes/alejandro-hurtado.jpg"
+        },
+        {
+            "codigo": "F10",
+            "nombre": "Jorge Ribera",
+            "foto": "/images/integrantes/jorge-ribera.jpg"
+        },
+        {
+            "codigo": "F11",
+            "nombre": "Eduardo Justiniano",
+            "foto": "/images/integrantes/eduardo-justiniano.jpg"
+        },
+        {
+            "codigo": "F12",
+            "nombre": "Luis Parada",
+            "foto": "/images/integrantes/luis-parada.jpg"
+        },
+        {
+            "codigo": "F13",
+            "nombre": "Fernando Crespo",
+            "foto": "/images/integrantes/fernando-crespo.jpg"
+        },
+        {
+            "codigo": "F14",
+            "nombre": "Rafo Paz",
+            "foto": "/images/integrantes/rafo-paz.jpg"
+        },
+        {
+            "codigo": "F15",
+            "nombre": "Negrito",
+            "foto": "/images/integrantes/negrito.jpg"
+        },
+        {
+            "codigo": "F16",
+            "nombre": "Diego Aguilera",
+            "foto": "/images/integrantes/diego-aguilera.jpg"
+        },
+        {
+            "codigo": "F17",
+            "nombre": "Christian Soliz",
+            "foto": "/images/integrantes/christian-soliz.jpg"
+        },
+        {
+            "codigo": "F18",
+            "nombre": "Lider Ruiz",
+            "foto": "/images/integrantes/lider-ruiz.jpg"
+        },
+        {
+            "codigo": "F19",
+            "nombre": "Alejandro Justiniano",
+            "foto": "/images/integrantes/alejandro-justiniano.jpg"
+        },
+        {
+            "codigo": "F20",
+            "nombre": "Luifer Suarez",
+            "foto": "/images/integrantes/luifer-suarez.jpg"
+        },
+        {
+            "codigo": "F21",
+            "nombre": "Renato Gonzales",
+            "foto": "/images/integrantes/renato-gonzales.jpg"
+        },
+        {
+            "codigo": "F22",
+            "nombre": "Adrin Viera",
+            "foto": "/images/integrantes/adrin-viera.jpg"
+        },
+        {
+            "codigo": "F23",
+            "nombre": "Rolando Cuellar",
+            "foto": "/images/integrantes/rolando-cuellar.jpg"
+        },
+        {
+            "codigo": "F24",
+            "nombre": "Eric Camacho",
+            "foto": "/images/integrantes/eric-camacho.jpg"
+        },
+        {
+            "codigo": "F25",
+            "nombre": "Ruddy Paz",
+            "foto": "/images/integrantes/ruddy-paz.jpg"
+        },
+        {
+            "codigo": "F26",
+            "nombre": "Nono Chavez",
+            "foto": "/images/integrantes/nono-chavez.jpg"
+        },
+        {
+            "codigo": "F27",
+            "nombre": "Dorian Arispe",
+            "foto": "/images/integrantes/dorian-arispe.jpg"
+        },
+        {
+            "codigo": "F28",
+            "nombre": "Cheo",
+            "foto": "/images/integrantes/cheo.jpg"
+        }
+    ]
+}

@@ -1,54 +1,11 @@
-// Para agregar o quitar a alguien, edita esta lista.
+// Los integrantes están en /data.json: código, nombre y ruta de la foto.
+// Para agregar, cambiar o quitar a alguien, edita ese archivo.
 // El orden no importa: la página los ordena alfabéticamente.
 //
-// Fotos: guárdalas en images/integrantes/ con el nombre en minúsculas,
-// sin tildes, con guiones en lugar de espacios y terminadas en .jpg
-//   Raúl Cuellar -> images/integrantes/raul-cuellar.jpg
-//   Cheo         -> images/integrantes/cheo.jpg
-// Si cambias un nombre en la lista, cambia también el de su foto.
+// Las fotos van en images/integrantes/ con el nombre que figura en "foto".
 // Mientras no haya foto, la tarjeta muestra la inicial.
-const integrantes = [
-    "Moster",
-    "Javier Abastoflor",
-    "Raúl Cuellar",
-    "Julios Cesar Dominguez",
-    "Brian Soliz",
-    "Diego Limpias",
-    "Renny Soliz",
-    "Pabli Franco",
-    "Alejandro Hurtado",
-    "Jorge Ribera",
-    "Eduardo Justiniano",
-    "Luis Parada",
-    "Fernando Crespo",
-    "Rafo Paz",
-    "Negrito",
-    "Diego Aguilera",
-    "Christian Soliz",
-    "Lider Ruiz",
-    "Alejandro Justiniano",
-    "Luifer Suarez",
-    "Renato Gonzales",
-    "Adrin Viera",
-    "Rolando Cuellar",
-    "Eric Camacho",
-    "Ruddy Paz",
-    "Nono Chavez",
-    "Dorian Arispe",
-    "Cheo",
-];
 
-function rutaFoto(nombre) {
-    const archivo = nombre
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, "-");
-    return `/images/integrantes/${archivo}.jpg`;
-}
-
-function crearTarjeta(nombre) {
+function crearTarjeta({ nombre, foto: ruta }) {
     const inicial = document.createElement("span");
     inicial.className = "inicial";
     inicial.ariaHidden = "true";
@@ -58,7 +15,7 @@ function crearTarjeta(nombre) {
     foto.loading = "lazy";
     foto.alt = `Foto de ${nombre}`;
     foto.addEventListener("error", () => foto.remove());
-    foto.src = rutaFoto(nombre);
+    foto.src = ruta;
 
     const marco = document.createElement("div");
     marco.className = "foto";
@@ -74,10 +31,26 @@ function crearTarjeta(nombre) {
     return tarjeta;
 }
 
-const tarjetas = [...integrantes]
-    .sort((a, b) => a.localeCompare(b, "es"))
-    .map(crearTarjeta);
+async function mostrarIntegrantes() {
+    const lista = document.getElementById("integrantes");
 
-document.getElementById("integrantes").append(...tarjetas);
+    try {
+        const respuesta = await fetch("/data.json");
+        if (!respuesta.ok) throw new Error(`data.json respondió ${respuesta.status}`);
 
-animarAlBajar(tarjetas);
+        const { integrantes } = await respuesta.json();
+        const tarjetas = integrantes
+            .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"))
+            .map(crearTarjeta);
+
+        lista.append(...tarjetas);
+        animarAlBajar(tarjetas);
+    } catch (error) {
+        console.error(error);
+        const aviso = document.createElement("p");
+        aviso.textContent = "No pudimos cargar la lista de integrantes. Actualiza la página para intentar de nuevo.";
+        lista.replaceWith(aviso);
+    }
+}
+
+mostrarIntegrantes();
