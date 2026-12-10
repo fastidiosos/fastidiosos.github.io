@@ -1,0 +1,45 @@
+# Copia las visitas de GoatCounter a la rama "visitas-datos" cada 30 minutos.
+# La página de Visitas lee esa copia cuando el navegador bloquea goatcounter.com
+# (iPhone con protección contra rastreo, bloqueadores de anuncios).
+# Va en otra rama para no llenar "main" de commits automáticos.
+name: Copiar visitas
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copiar-visitas
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Leer contadores de GoatCounter
+        run: node scripts/copiar-visitas.mjs /tmp/visitas.json
+
+      - name: Guardar en la rama visitas-datos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin visitas-datos; then
+            git checkout -B visitas-datos FETCH_HEAD
+          else
+            git checkout --orphan visitas-datos
+            git rm -rf --quiet .
+          fi
+          cp /tmp/visitas.json visitas.json
+          git add visitas.json
+          git commit -m "Visitas actualizadas" || exit 0
+          git push origin visitas-datos
