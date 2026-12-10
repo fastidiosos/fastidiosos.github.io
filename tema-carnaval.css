@@ -1,0 +1,1238 @@
+/* Tema carnavalero: el estilo anterior, activo cuando <html> tiene la clase "tema-carnaval".
+   Lo activa el botón del menú (js/comun.js). */
+
+html.tema-carnaval {
+    --noche: #06171a;
+    --granate: #4a0d18;
+    --granate-hondo: #26060d;
+    --verde: #0b5a33;
+    --verde-hondo: #052a1a;
+    --rubi: #d3122b;
+    --esmeralda: #12a05c;
+    --oro: #e3b959;
+    --marfil: #f6ecd4;
+    --metal: linear-gradient(180deg, #f7e3a1 0%, #dcae4c 45%, #b9842b 55%, #e8c873 100%);
+    --titulos: "Cinzel", "Times New Roman", serif;
+}
+
+.tema-carnaval * {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html.tema-carnaval {
+    scroll-behavior: smooth;
+}
+
+.tema-carnaval body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse 80% 50% at 0% 0%, rgb(74 13 24 / 0.75), transparent 70%),
+        radial-gradient(ellipse 80% 50% at 100% 35%, rgb(11 90 51 / 0.55), transparent 70%),
+        radial-gradient(ellipse 90% 40% at 50% 100%, rgb(74 13 24 / 0.6), transparent 70%),
+        var(--noche);
+    background-attachment: fixed;
+    color: var(--marfil);
+    font-family: "Alegreya Sans", system-ui, sans-serif;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+}
+
+.tema-carnaval body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle, rgb(227 185 89 / 0.5) 1px, transparent 1.5px),
+        radial-gradient(circle, rgb(246 236 212 / 0.35) 1px, transparent 1.5px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 0 0, 45px 70px;
+    animation: titilar-c 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes titilar-c {
+    from { opacity: 0.35; }
+    to { opacity: 0.9; }
+}
+
+.tema-carnaval .banderines {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cpath d='M0 4 Q80 12 160 4' stroke='%23e3b959' stroke-width='2' fill='none'/%3E%3Cpath d='M4 5 L36 7 L19 40Z' fill='%23d3122b'/%3E%3Cpath d='M44 7 L76 8 L60 42Z' fill='%23e3b959'/%3E%3Cpath d='M84 8 L116 7 L100 42Z' fill='%2312a05c'/%3E%3Cpath d='M124 7 L156 5 L141 40Z' fill='%23f6ecd4'/%3E%3C/svg%3E") repeat-x;
+    background-size: 120px 36px;
+    filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.45));
+    transform-origin: top center;
+    animation: mecer-c 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes mecer-c {
+    from { transform: skewX(-2deg) scaleY(0.96); }
+    to { transform: skewX(2deg) scaleY(1.04); }
+}
+
+.tema-carnaval .confeti {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tema-carnaval .confeti i {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 12px;
+    opacity: 0.85;
+    animation: caer-c linear infinite;
+}
+
+.tema-carnaval .confeti .tira {
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+}
+
+.tema-carnaval .confeti .circulo {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+@keyframes caer-c {
+    to {
+        transform: translate(var(--deriva), 110vh) rotate(var(--giro));
+    }
+}
+
+.tema-carnaval .logo {
+    position: relative;
+    padding-top: 2.5rem;
+}
+
+.tema-carnaval .logo::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgb(227 185 89 / 0.22) 0 6deg, transparent 6deg 18deg);
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    animation: girar-c 40s linear infinite;
+}
+
+@keyframes girar-c {
+    to { transform: rotate(1turn); }
+}
+
+.tema-carnaval .logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(#000 90%, transparent);
+    mask-image: linear-gradient(#000 90%, transparent);
+    animation: flotar-c 6s ease-in-out infinite;
+}
+
+@keyframes flotar-c {
+    50% { transform: translateY(-8px); }
+}
+
+.tema-carnaval .historia {
+    position: relative;
+    z-index: 2;
+    padding: 1rem 1.25rem 0;
+}
+
+.tema-carnaval .etiqueta {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid rgb(227 185 89 / 0.6);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(211 18 43 / 0.35), rgb(18 160 92 / 0.35));
+    color: var(--oro);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.tema-carnaval .historia h1 {
+    margin-bottom: 1rem;
+    color: var(--oro);
+    font: 700 clamp(1.6rem, 7.5vw, 2.6rem) / 1.15 var(--titulos);
+}
+
+.tema-carnaval .historia h1 span,
+.tema-carnaval .titulo-dorado span {
+    display: block;
+    text-wrap: balance;
+}
+
+.tema-carnaval .brillo {
+    background: linear-gradient(100deg, #b9842b 0%, #f7e3a1 25%, #dcae4c 40%, #fff6d6 50%, #dcae4c 60%, #f7e3a1 75%, #b9842b 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.15em;
+    filter: drop-shadow(0 2px 0 var(--granate-hondo));
+    animation: reflejo-c 5s linear infinite;
+}
+
+@keyframes reflejo-c {
+    from { background-position: 100% 0; }
+    to { background-position: -150% 0; }
+}
+
+.tema-carnaval .historia p {
+    max-width: 34rem;
+}
+
+.tema-carnaval .historia p + p {
+    margin-top: 0.75rem;
+}
+
+.tema-carnaval .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.tema-carnaval .boton {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    background: var(--metal);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.4);
+    color: var(--granate-hondo);
+    font: 900 0.95rem / 1 var(--titulos);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tema-carnaval .boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.5), 0 0 18px rgb(227 185 89 / 0.45);
+}
+
+.tema-carnaval .boton-claro {
+    border: 2px solid var(--oro);
+    background: rgb(6 23 26 / 0.6);
+    color: var(--oro);
+}
+
+.tema-carnaval .franja {
+    position: relative;
+    z-index: 2;
+    margin: 3rem -1rem 0;
+    width: calc(100% + 2rem);
+    max-width: none;
+    overflow: hidden;
+    border-block: 3px solid var(--oro);
+    background: linear-gradient(90deg, var(--rubi), var(--granate) 30%, var(--verde) 70%, var(--esmeralda));
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+    transform: rotate(-2deg);
+}
+
+.tema-carnaval .franja-pista {
+    display: flex;
+    width: max-content;
+    animation: deslizar-c 22s linear infinite;
+}
+
+.tema-carnaval .franja span {
+    padding: 0.7rem 1.25rem;
+    color: var(--marfil);
+    font: 900 1.1rem / 1 var(--titulos);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tema-carnaval .franja span::after {
+    content: "✦";
+    margin-left: 2.5rem;
+    color: var(--oro);
+}
+
+@keyframes deslizar-c {
+    to { transform: translateX(-50%); }
+}
+
+.tema-carnaval main {
+    position: relative;
+    z-index: 2;
+    overflow-x: clip;
+}
+
+.tema-carnaval .contenido {
+    max-width: 68rem;
+    margin: 3.5rem auto 0;
+    padding-inline: 1rem;
+}
+
+.tema-carnaval .cinta {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin: 0 auto 2rem;
+    font: 900 1.375rem / 1 var(--titulos);
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.5));
+}
+
+.tema-carnaval .cinta span {
+    display: block;
+    padding: 0.7rem 1.5rem;
+    background: var(--metal);
+    color: var(--granate-hondo);
+    letter-spacing: 0.05em;
+}
+
+.tema-carnaval .cinta::before,
+.tema-carnaval .cinta::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0.5rem;
+    width: 2.5rem;
+    height: 100%;
+    background: linear-gradient(180deg, #a97826, #7d5317);
+}
+
+.tema-carnaval .cinta::before {
+    right: calc(100% - 1rem);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+}
+
+.tema-carnaval .cinta::after {
+    left: calc(100% - 1rem);
+    clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+}
+
+.tema-carnaval .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tema-carnaval .tarjeta {
+    --fondo: radial-gradient(circle at 50% 35%, var(--granate), var(--granate-hondo));
+    --gema: var(--esmeralda);
+    --brillo-gema: rgb(18 160 92 / 0.55);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--metal);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tema-carnaval .tarjeta:nth-child(4n + 2),
+.tema-carnaval .tarjeta:nth-child(4n + 3) {
+    --fondo: radial-gradient(circle at 50% 35%, var(--verde), var(--verde-hondo));
+    --gema: var(--rubi);
+    --brillo-gema: rgb(211 18 43 / 0.55);
+}
+
+.tema-carnaval .tarjeta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 246 214 / 0.45) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.tema-carnaval .tarjeta:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.55), 0 0 24px var(--brillo-gema);
+}
+
+.tema-carnaval .tarjeta:nth-child(even):hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+.tema-carnaval .tarjeta:hover::after {
+    transform: translateX(120%);
+}
+
+.tema-carnaval .oculta {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+}
+
+.tema-carnaval .oculta.visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease var(--retraso), transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--retraso), box-shadow 0.3s ease;
+}
+
+.tema-carnaval .tarjeta.oculta.visible:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tema-carnaval .foto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border-radius: 8px 8px 0 0;
+    background:
+        repeating-conic-gradient(from 0deg at 50% 40%, rgb(227 185 89 / 0.08) 0 10deg, transparent 10deg 20deg),
+        var(--fondo);
+}
+
+.tema-carnaval .foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.tema-carnaval .inicial {
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 900 4.5rem / 1 var(--titulos);
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.5));
+}
+
+.tema-carnaval .foto::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: calc(50% - 7px);
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #f3d98c;
+    background: var(--gema);
+    box-shadow: 0 0 10px var(--brillo-gema);
+    transform: rotate(45deg);
+}
+
+.tema-carnaval .nombre {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 0.9rem 0.4rem 0.7rem;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, var(--granate-hondo), #14030a);
+    color: var(--marfil);
+    font: 700 1.0625rem / 1.2 var(--titulos);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.tema-carnaval .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 2px solid var(--oro);
+    background: rgb(6 23 26 / 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+}
+
+.tema-carnaval .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 0.5rem 1rem;
+}
+
+.tema-carnaval .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--oro);
+    font: 900 1.25rem / 1 var(--titulos);
+    text-decoration: none;
+}
+
+.tema-carnaval .marca img {
+    border: 2px solid var(--oro);
+    border-radius: 50%;
+}
+
+.tema-carnaval .boton-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--oro);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.tema-carnaval .hamburguesa,
+.tema-carnaval .hamburguesa::before,
+.tema-carnaval .hamburguesa::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--oro);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.tema-carnaval .hamburguesa {
+    position: relative;
+}
+
+.tema-carnaval .hamburguesa::before,
+.tema-carnaval .hamburguesa::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.tema-carnaval .hamburguesa::before { top: -7px; }
+
+.tema-carnaval .hamburguesa::after { top: 7px; }
+
+.tema-carnaval .abierto .hamburguesa { background: transparent; }
+
+.tema-carnaval .abierto .hamburguesa::before { transform: translateY(7px) rotate(45deg); }
+
+.tema-carnaval .abierto .hamburguesa::after { transform: translateY(-7px) rotate(-45deg); }
+
+.tema-carnaval .enlaces {
+    display: none;
+    flex-basis: 100%;
+    padding: 0.5rem 0 0.75rem;
+    list-style: none;
+}
+
+.tema-carnaval .abierto .enlaces {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.tema-carnaval .enlaces a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    color: var(--marfil);
+    font: 700 1.05rem / 1 var(--titulos);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tema-carnaval .enlaces a:hover {
+    background: rgb(227 185 89 / 0.15);
+    color: var(--oro);
+}
+
+.tema-carnaval .enlaces a[aria-current="page"] {
+    background: var(--metal);
+    color: var(--granate-hondo);
+}
+
+.tema-carnaval .solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tema-carnaval .encabezado {
+    padding: 4rem 1rem 0;
+    text-align: center;
+}
+
+.tema-carnaval .encabezado .cinta {
+    margin-bottom: 0;
+    font-size: 1.75rem;
+}
+
+.tema-carnaval .subtitulo {
+    margin-bottom: 1.25rem;
+    color: var(--oro);
+    font: 900 1.4rem / 1.2 var(--titulos);
+    text-align: center;
+}
+
+.tema-carnaval .texto {
+    width: min(40rem, 100% - 2rem);
+    margin: 3rem auto 0;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid rgb(227 185 89 / 0.4);
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.6), rgb(5 42 26 / 0.6));
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+
+.tema-carnaval .titulo-dorado {
+    margin-bottom: 1rem;
+    color: var(--oro);
+    font: 700 clamp(1.5rem, 6vw, 2.2rem) / 1.15 var(--titulos);
+}
+
+.tema-carnaval .texto p + p {
+    margin-top: 0.9rem;
+}
+
+.tema-carnaval .linea-tiempo {
+    position: relative;
+    max-width: 40rem;
+    margin-top: 0;
+    margin-inline: auto;
+    padding: 0 0 0 2rem;
+    list-style: none;
+}
+
+.tema-carnaval .linea-tiempo::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.45rem;
+    width: 3px;
+    background: linear-gradient(var(--rubi), var(--oro), var(--esmeralda));
+}
+
+.tema-carnaval .linea-tiempo li {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.tema-carnaval .linea-tiempo li::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    left: -2rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #f3d98c;
+    background: var(--rubi);
+    box-shadow: 0 0 10px rgb(211 18 43 / 0.6);
+    transform: rotate(45deg);
+}
+
+.tema-carnaval .linea-tiempo li:nth-child(even)::before {
+    background: var(--esmeralda);
+    box-shadow: 0 0 10px rgb(18 160 92 / 0.6);
+}
+
+.tema-carnaval .anio-hito {
+    color: var(--oro);
+    font: 900 0.95rem / 1.2 var(--titulos);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tema-carnaval .linea-tiempo h3,
+.tema-carnaval .acceso h3,
+.tema-carnaval .actividad h3 {
+    margin: 0.2rem 0 0.35rem;
+    color: var(--marfil);
+    font: 700 1.25rem / 1.2 var(--titulos);
+}
+
+.tema-carnaval .accesos {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tema-carnaval .acceso > a,
+.tema-carnaval .acceso > div {
+    display: block;
+    height: 100%;
+    padding: 1.5rem 1.25rem;
+    border: 2px solid rgb(227 185 89 / 0.55);
+    border-radius: 14px;
+    background: linear-gradient(160deg, var(--granate), var(--granate-hondo));
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+    color: var(--marfil);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tema-carnaval .acceso:nth-child(even) > a,
+.tema-carnaval .acceso:nth-child(even) > div {
+    background: linear-gradient(160deg, var(--verde), var(--verde-hondo));
+}
+
+.tema-carnaval .acceso > a:hover {
+    border-color: var(--oro);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.5), 0 0 22px rgb(227 185 89 / 0.35);
+    transform: translateY(-5px);
+}
+
+.tema-carnaval .acceso-icono {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: var(--metal);
+    font-size: 1.6rem;
+}
+
+.tema-carnaval .acceso p {
+    color: rgb(246 236 212 / 0.85);
+    font-size: 1.05rem;
+}
+
+.tema-carnaval .actividades {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 0;
+    list-style: none;
+}
+
+.tema-carnaval .actividad {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    border: 1px solid rgb(227 185 89 / 0.45);
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.75), rgb(38 6 13 / 0.75));
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+}
+
+.tema-carnaval .actividad:nth-child(even) {
+    background: linear-gradient(160deg, rgb(11 90 51 / 0.75), rgb(5 42 26 / 0.75));
+}
+
+.tema-carnaval .calendario {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4.75rem;
+    padding: 0.5rem 0;
+    border-radius: 10px;
+    background: var(--metal);
+    color: var(--granate-hondo);
+    font-family: var(--titulos);
+    line-height: 1;
+    text-align: center;
+}
+
+.tema-carnaval .calendario .dia {
+    font-size: 1.9rem;
+    font-weight: 900;
+}
+
+.tema-carnaval .calendario .mes {
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.tema-carnaval .calendario .anio {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.tema-carnaval .detalles {
+    margin-bottom: 0.3rem;
+    color: var(--oro);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.tema-carnaval .pasadas .actividad {
+    opacity: 0.6;
+}
+
+.tema-carnaval .reina {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    width: min(56rem, 100% - 2rem);
+    margin: 3rem auto 0;
+    text-align: center;
+}
+
+.tema-carnaval .reina-marco {
+    position: relative;
+    width: min(16rem, 70vw);
+    aspect-ratio: 4 / 5;
+    padding: 4px;
+    border-radius: 999px 999px 18px 18px;
+    background: var(--metal);
+    box-shadow: 0 0 40px rgb(227 185 89 / 0.35), 0 14px 30px rgb(0 0 0 / 0.5);
+}
+
+.tema-carnaval .reina-marco::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgb(227 185 89 / 0.25) 0 6deg, transparent 6deg 18deg);
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    animation: girar-c 30s linear infinite;
+}
+
+.tema-carnaval .reina-silueta,
+.tema-carnaval .reina-foto {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px 999px 14px 14px;
+    background:
+        repeating-conic-gradient(from 0deg at 50% 45%, rgb(227 185 89 / 0.08) 0 10deg, transparent 10deg 20deg),
+        radial-gradient(circle at 50% 40%, var(--granate), var(--granate-hondo));
+    object-fit: cover;
+}
+
+.tema-carnaval .reina-silueta {
+    align-content: center;
+    gap: 0.25rem;
+}
+
+.tema-carnaval .reina-corona {
+    font-size: 3rem;
+    animation: flotar-c 4s ease-in-out infinite;
+}
+
+.tema-carnaval .reina-interrogacion {
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 900 6rem / 1 var(--titulos);
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.5));
+    animation: latir-c 2.4s ease-in-out infinite;
+}
+
+@keyframes latir-c {
+    50% { transform: scale(1.08); opacity: 0.8; }
+}
+
+.tema-carnaval .reina-texto p:not(.etiqueta) {
+    max-width: 32rem;
+    margin: 0.75rem auto 1.25rem;
+}
+
+.tema-carnaval .proximamente {
+    display: block;
+    background: linear-gradient(100deg, #b9842b 0%, #f7e3a1 25%, #dcae4c 40%, #fff6d6 50%, #dcae4c 60%, #f7e3a1 75%, #b9842b 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 900 clamp(2.2rem, 10vw, 3.6rem) / 1.1 var(--titulos);
+    filter: drop-shadow(0 2px 0 var(--granate-hondo));
+    animation: reflejo-c 5s linear infinite;
+}
+
+.tema-carnaval .aviso-reina {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--oro);
+    border-radius: 18px;
+    background: linear-gradient(110deg, var(--granate), var(--granate-hondo) 50%, var(--verde-hondo));
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), 0 0 28px rgb(227 185 89 / 0.25);
+    color: var(--marfil);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tema-carnaval .aviso-reina:hover {
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.5), 0 0 36px rgb(227 185 89 / 0.45);
+    transform: translateY(-4px);
+}
+
+.tema-carnaval .aviso-corona {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--metal);
+    font-size: 1.8rem;
+}
+
+.tema-carnaval .aviso-reina > span:nth-child(2) {
+    flex: 1;
+}
+
+.tema-carnaval .aviso-etiqueta {
+    display: block;
+    color: var(--oro);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.tema-carnaval .aviso-reina .proximamente {
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+}
+
+.tema-carnaval .aviso-flecha {
+    color: var(--oro);
+    font-size: 1.75rem;
+}
+
+.tema-carnaval .pie {
+    position: relative;
+    z-index: 2;
+    margin-top: 5rem;
+    padding: 3rem 1.25rem 1.5rem;
+    background: linear-gradient(180deg, rgb(38 6 13 / 0.6), rgb(3 12 14 / 0.95));
+    color: rgb(246 236 212 / 0.8);
+    font-size: 0.95rem;
+}
+
+.tema-carnaval .pie::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--rubi) 0 40px, var(--oro) 40px 80px, var(--esmeralda) 80px 120px, var(--marfil) 120px 160px);
+}
+
+.tema-carnaval .pie-contenido {
+    display: grid;
+    gap: 2rem;
+    max-width: 68rem;
+    margin-inline: auto;
+}
+
+.tema-carnaval .pie-marca {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.tema-carnaval .pie-marca img {
+    flex: none;
+    border: 2px solid var(--oro);
+    border-radius: 50%;
+}
+
+.tema-carnaval .pie-titulo {
+    color: var(--oro);
+    font: 900 1.6rem / 1.2 var(--titulos);
+}
+
+.tema-carnaval .pie-lema {
+    margin-top: 0.35rem;
+    color: var(--oro);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.tema-carnaval .pie-subtitulo {
+    margin-bottom: 0.5rem;
+    color: var(--oro);
+    font: 900 1rem / 1.2 var(--titulos);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tema-carnaval .pie ul {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tema-carnaval .pie a {
+    color: var(--marfil);
+    text-decoration: none;
+}
+
+.tema-carnaval .pie a:hover,
+.tema-carnaval .pie a[aria-current="page"] {
+    color: var(--oro);
+}
+
+.tema-carnaval .pie-final {
+    max-width: 68rem;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(227 185 89 / 0.25);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (min-width: 40rem) {
+.tema-carnaval .logo {
+        max-width: 36rem;
+        margin-inline: auto;
+    }
+
+.tema-carnaval .logo img {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent), linear-gradient(transparent, #000 8% 92%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent), linear-gradient(transparent, #000 8% 92%, transparent);
+        mask-composite: intersect;
+    }
+
+.tema-carnaval .historia {
+        max-width: 36rem;
+        margin-inline: auto;
+    }
+
+.tema-carnaval .franja span {
+        font-size: 1.35rem;
+    }
+
+.tema-carnaval .cinta {
+        font-size: 1.75rem;
+    }
+
+.tema-carnaval .tarjetas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem 1.25rem;
+    }
+
+.tema-carnaval .tarjeta:nth-child(n) {
+        --fondo: radial-gradient(circle at 50% 35%, var(--granate), var(--granate-hondo));
+        --gema: var(--esmeralda);
+        --brillo-gema: rgb(18 160 92 / 0.55);
+    }
+
+.tema-carnaval .tarjeta:nth-child(8n + 2),
+.tema-carnaval .tarjeta:nth-child(8n + 4),
+.tema-carnaval .tarjeta:nth-child(8n + 5),
+.tema-carnaval .tarjeta:nth-child(8n + 7) {
+        --fondo: radial-gradient(circle at 50% 35%, var(--verde), var(--verde-hondo));
+        --gema: var(--rubi);
+        --brillo-gema: rgb(211 18 43 / 0.55);
+    }
+
+.tema-carnaval .nombre {
+        font-size: 1.1875rem;
+    }
+
+.tema-carnaval .accesos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+.tema-carnaval .encabezado .cinta {
+        font-size: 2.25rem;
+    }
+
+.tema-carnaval .actividad {
+        gap: 1.5rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+.tema-carnaval .pie-contenido {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+}
+
+@media (min-width: 60rem) {
+.tema-carnaval .portada {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 2rem;
+        max-width: 76rem;
+        margin-inline: auto;
+        padding: 2rem 1.5rem 0;
+    }
+
+.tema-carnaval .logo {
+        max-width: none;
+    }
+
+.tema-carnaval .historia {
+        margin: 0;
+        padding: 0;
+    }
+
+.tema-carnaval .reina {
+        grid-template-columns: auto 1fr;
+        gap: 3rem;
+        align-items: center;
+        text-align: left;
+    }
+
+.tema-carnaval .reina-texto p:not(.etiqueta) {
+        margin-inline: 0;
+    }
+
+.tema-carnaval .accesos {
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+.tema-carnaval .boton-menu {
+        display: none;
+    }
+
+.tema-carnaval .enlaces,
+.tema-carnaval .abierto .enlaces {
+        display: flex;
+        flex-basis: auto;
+        gap: 0.25rem;
+        padding: 0;
+    }
+}
+
+
+/* Ajustes para que el estilo simple no se mezcle con el carnavalero */
+.tema-carnaval .barra::before {
+    display: none;
+}
+
+/* Los banderines se mecen: que no agranden la página hacia los costados */
+.tema-carnaval .barra {
+    overflow-x: clip;
+}
+
+.tema-carnaval .logo img,
+.tema-carnaval .marca img {
+    mix-blend-mode: normal;
+}
+
+.tema-carnaval .cinta::after {
+    margin: 0;
+    border-radius: 0;
+    animation: none;
+}
+
+.tema-carnaval .boton:not(.boton-claro) {
+    border: 0;
+}
+
+.tema-carnaval .boton:hover {
+    background: var(--metal);
+}
+
+.tema-carnaval .boton-claro:hover {
+    background: rgb(6 23 26 / 0.6);
+}
+
+.tema-carnaval .tarjeta {
+    border: 0;
+}
+
+.tema-carnaval .tarjeta:nth-child(n) .foto {
+    border-radius: 8px 8px 0 0;
+    background:
+        repeating-conic-gradient(from 0deg at 50% 40%, rgb(227 185 89 / 0.08) 0 10deg, transparent 10deg 20deg),
+        var(--fondo);
+}
+
+.tema-carnaval .tarjeta:nth-child(n) .inicial {
+    color: transparent;
+}
+
+.tema-carnaval .acceso:nth-child(n) .acceso-icono {
+    background: var(--metal);
+}
+
+.tema-carnaval .calendario {
+    border: 0;
+}
+
+.tema-carnaval .calendario .mes {
+    order: 0;
+    width: auto;
+    padding: 0;
+    background: none;
+    color: inherit;
+}
+
+.tema-carnaval .calendario .dia,
+.tema-carnaval .calendario .anio {
+    padding: 0;
+    color: inherit;
+}
+
+.tema-carnaval :is(.historia p, .texto p, .linea-tiempo p:not(.anio-hito), .actividad p:not(.detalles), .reina-texto p:not(.etiqueta)) {
+    color: inherit;
+}
+
+.tema-carnaval :is(.etiqueta, .aviso-etiqueta, .pie-lema) {
+    font-family: inherit;
+}
+
+.tema-carnaval .enlaces a[aria-current="page"] {
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.tema-carnaval .encabezado {
+    background: none;
+}
+
+.tema-carnaval .pie-marca img {
+    padding: 0;
+    background: none;
+}
+
+.tema-carnaval .reina-marco {
+    overflow: visible;
+    border: 0;
+}
+
+.tema-carnaval .reina-silueta {
+    border-radius: 999px 999px 14px 14px;
+}
+
+.tema-carnaval .tres-d:hover {
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.55), 0 0 24px rgb(227 185 89 / 0.35);
+}
+
+.tema-carnaval .tres-d::after {
+    background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 246 214 / 0.3), transparent 55%);
+}
+
+.tema-carnaval .boton-tema {
+    border-color: var(--oro);
+    background: var(--metal);
+    color: var(--granate-hondo);
+}

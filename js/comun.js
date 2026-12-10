@@ -38,10 +38,13 @@ function crearMenu() {
                 <img src="/images/logo.webp" width="40" height="40" alt="">
                 <span>Fastidiosos</span>
             </a>
-            <button class="boton-menu" type="button" aria-expanded="false" aria-controls="enlaces-menu">
+            <div class="acciones">
+                <button class="boton-tema" type="button"></button>
+                <button class="boton-menu" type="button" aria-expanded="false" aria-controls="enlaces-menu">
                 <span class="hamburguesa" aria-hidden="true"></span>
                 <span class="solo-lector">Abrir menú</span>
             </button>
+            </div>
             <ul class="enlaces" id="enlaces-menu">${enlacesMenu()}</ul>
         </nav>`;
 
@@ -106,6 +109,97 @@ function animarAlBajar(elementos) {
     });
 }
 
+// Temas: "simple" (el normal) y "carnaval" (el estilo anterior, más cargado).
+// La elección se guarda en el navegador y se mantiene al cambiar de página.
+// Los estilos del tema carnavalero están en tema-carnaval.css.
+function temaGuardado() {
+    return localStorage.getItem("tema") === "carnaval" ? "carnaval" : "simple";
+}
+
+function cambiarLogo(carnaval) {
+    const sufijo = carnaval ? "logo-carnaval" : "logo";
+    document.querySelectorAll('img[src*="/images/logo"], source[srcset*="/images/logo"]').forEach((elemento) => {
+        const atributo = elemento.tagName === "SOURCE" ? "srcset" : "src";
+        elemento.setAttribute(atributo, elemento.getAttribute(atributo).replace(/logo(-carnaval)?\./, `${sufijo}.`));
+    });
+}
+
+function cargarLetrasCarnaval() {
+    if (document.getElementById("letras-carnaval")) return;
+    const enlace = document.createElement("link");
+    enlace.id = "letras-carnaval";
+    enlace.rel = "stylesheet";
+    enlace.href = "https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cinzel:wght@700;900&display=swap";
+    document.head.append(enlace);
+}
+
+function crearConfeti() {
+    const capa = document.createElement("div");
+    capa.className = "confeti decoracion-carnaval";
+    capa.ariaHidden = "true";
+    const colores = ["#e3b959", "#d3122b", "#12a05c", "#f6ecd4", "#f7e3a1"];
+    const formas = ["cuadro", "tira", "circulo"];
+    const cantidad = window.innerWidth < 640 ? 28 : 50;
+
+    for (let i = 0; i < cantidad; i++) {
+        const pieza = document.createElement("i");
+        pieza.className = formas[i % formas.length];
+        pieza.style.left = `${Math.random() * 100}%`;
+        pieza.style.background = colores[i % colores.length];
+        pieza.style.animationDuration = `${7 + Math.random() * 8}s`;
+        pieza.style.animationDelay = `${-Math.random() * 15}s`;
+        pieza.style.setProperty("--deriva", `${(Math.random() - 0.5) * 160}px`);
+        pieza.style.setProperty("--giro", `${360 + Math.random() * 720}deg`);
+        capa.append(pieza);
+    }
+    document.body.append(capa);
+}
+
+function crearFranja() {
+    const portada = document.querySelector(".portada");
+    if (!portada) return;
+    const textos = ["Fastidiosos", "Coronadores", "Montero 2027", "¡Que viva el carnaval!"];
+    const franja = document.createElement("div");
+    franja.className = "franja decoracion-carnaval";
+    franja.ariaHidden = "true";
+    franja.innerHTML = `<div class="franja-pista">${[...textos, ...textos].map((t) => `<span>${t}</span>`).join("")}</div>`;
+    portada.after(franja);
+}
+
+function crearBanderines() {
+    const banderines = document.createElement("div");
+    banderines.className = "banderines decoracion-carnaval";
+    banderines.ariaHidden = "true";
+    document.querySelector(".barra").append(banderines);
+}
+
+function aplicarTema(tema) {
+    const carnaval = tema === "carnaval";
+    document.documentElement.classList.toggle("tema-carnaval", carnaval);
+    localStorage.setItem("tema", tema);
+
+    document.querySelectorAll(".decoracion-carnaval").forEach((elemento) => elemento.remove());
+    if (carnaval) {
+        cargarLetrasCarnaval();
+        crearBanderines();
+        crearFranja();
+        if (!sinMovimiento) crearConfeti();
+    }
+    cambiarLogo(carnaval);
+
+    const boton = document.querySelector(".boton-tema");
+    boton.innerHTML = carnaval
+        ? '<span aria-hidden="true">✨</span> <span class="boton-tema-texto">Tema simple</span>'
+        : '<span aria-hidden="true">🎭</span> <span class="boton-tema-texto">Tema carnavalero</span>';
+    boton.setAttribute("aria-label", carnaval ? "Cambiar al tema simple" : "Cambiar al tema carnavalero");
+}
+
+function activarBotonTema() {
+    document.querySelector(".boton-tema").addEventListener("click", () => {
+        aplicarTema(temaGuardado() === "carnaval" ? "simple" : "carnaval");
+    });
+}
+
 // Efecto 3D: la tarjeta se inclina siguiendo el mouse.
 // Solo en computadoras (con mouse); en el celular las tarjetas quedan quietas.
 const conMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -144,5 +238,7 @@ if (conMouse && !sinMovimiento) {
 
 crearMenu();
 crearPie();
+aplicarTema(temaGuardado());
+activarBotonTema();
 animarAlBajar(document.querySelectorAll(".aparecer"));
 efecto3d();

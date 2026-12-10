@@ -141,7 +141,51 @@ h3 {
 .abierto .hamburguesa::before { transform: translateY(6px) rotate(45deg); }
 .abierto .hamburguesa::after { transform: translateY(-6px) rotate(-45deg); }
 
+/* Botón de tema y botón de menú, juntos a la derecha */
+.acciones {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    order: 1;
+}
+
+.boton-tema {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--texto);
+    font: 700 0.85rem / 1 var(--titulos);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.boton-tema:hover {
+    border-color: var(--rojo);
+    color: var(--rojo);
+    transform: translateY(-1px);
+}
+
+/* En el celular, el botón muestra solo el ícono para que entre en la misma fila */
+@media (max-width: 39.99rem) {
+    .boton-tema {
+        width: 44px;
+        justify-content: center;
+        padding: 0;
+        font-size: 1.15rem;
+    }
+
+    .boton-tema-texto {
+        display: none;
+    }
+}
+
 .enlaces {
+    order: 2;
     display: none;
     flex-basis: 100%;
     padding: 0.5rem 0;
@@ -965,6 +1009,12 @@ main {
 @media (min-width: 64rem) {
     .boton-menu {
         display: none;
+    }
+
+    .enlaces {
+        order: 0;
+        margin-left: auto;
+        margin-right: 0.75rem;
     }
 
     .enlaces,
