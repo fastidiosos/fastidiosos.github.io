@@ -60,6 +60,14 @@ function crearMenu() {
 
 // Contador de visitas con GoatCounter (panel: https://ruddypazdem.goatcounter.com)
 const panelVisitas = "https://ruddypazdem.goatcounter.com";
+// Sin "start", GoatCounter da un total que tarda horas en actualizarse; con él, el número es al día.
+const desdeVisitas = "2026-12-01";
+
+// GoatCounter guarda las rutas sin la barra final: "/integrantes", no "/integrantes/"
+function rutaGoatcounter(ruta) {
+    const limpia = (ruta || "/").replace(/index\.html$/, "").replace(/\/+$/, "");
+    return limpia || "/";
+}
 
 function contarVisitas() {
     const script = document.createElement("script");
@@ -70,13 +78,13 @@ function contarVisitas() {
 
     // Número público de visitas de esta página, en el pie.
     // Si GoatCounter no lo permite o falla, simplemente no se muestra.
-    const ruta = encodeURIComponent(location.pathname || "/");
-    fetch(`${panelVisitas}/counter/${ruta}.json`)
+    const ruta = encodeURIComponent(rutaGoatcounter(location.pathname));
+    fetch(`${panelVisitas}/counter/${ruta}.json?start=${desdeVisitas}`)
         .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
         .then((datos) => {
             const visitas = document.querySelector(".pie-visitas");
             if (!datos?.count || !visitas) return;
-            visitas.innerHTML = ` · <a href="/visitas/">👁 ${datos.count} visitas</a>`;
+            visitas.innerHTML = ` · <a href="/visitas/">👁 ${datos.count} ${datos.count === "1" ? "visita" : "visitas"}</a>`;
             visitas.hidden = false;
         })
         .catch(() => {});

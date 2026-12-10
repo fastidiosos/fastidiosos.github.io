@@ -6,7 +6,7 @@ const formato = new Intl.NumberFormat("es-BO");
 
 async function contador(ruta) {
     try {
-        const respuesta = await fetch(`${panelVisitas}/counter/${encodeURIComponent(ruta)}.json`);
+        const respuesta = await fetch(`${panelVisitas}/counter/${encodeURIComponent(rutaGoatcounter(ruta))}.json?start=${desdeVisitas}`);
         if (!respuesta.ok) return { visitas: 0, personas: 0 };
         const datos = await respuesta.json();
         return { visitas: aNumero(datos.count), personas: aNumero(datos.count_unique) };
@@ -56,7 +56,7 @@ async function mostrarVisitas() {
         relleno.style.width = `${(fila.visitas / maximo) * 100}%`;
         barra.append(relleno);
         const porcentaje = total ? Math.round((fila.visitas / total) * 100) : 0;
-        item.setAttribute("aria-label", `${fila.nombre}: ${fila.visitas} visitas, ${porcentaje}%`);
+        item.setAttribute("aria-label", `${fila.nombre}: ${fila.visitas} ${fila.visitas === 1 ? "visita" : "visitas"}, ${porcentaje}%`);
         item.append(enlace, numero, barra);
         lista.append(item);
     }
