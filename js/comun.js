@@ -58,6 +58,30 @@ function crearMenu() {
     document.body.prepend(cabecera);
 }
 
+// Contador de visitas con GoatCounter (panel: https://ruddypazdem.goatcounter.com)
+const goatcounter = "https://ruddypazdem.goatcounter.com";
+
+function contarVisitas() {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "//gc.zgo.at/count.js";
+    script.dataset.goatcounter = `${goatcounter}/count`;
+    document.head.append(script);
+
+    // Número público de visitas de esta página, en el pie.
+    // Si GoatCounter no lo permite o falla, simplemente no se muestra.
+    const ruta = encodeURIComponent(location.pathname || "/");
+    fetch(`${goatcounter}/counter/${ruta}.json`)
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
+        .then((datos) => {
+            const visitas = document.querySelector(".pie-visitas");
+            if (!datos?.count || !visitas) return;
+            visitas.textContent = ` · 👁 ${datos.count} visitas`;
+            visitas.hidden = false;
+        })
+        .catch(() => {});
+}
+
 function crearPie() {
     const pie = document.createElement("footer");
     pie.className = "pie";
@@ -80,7 +104,7 @@ function crearPie() {
                 <ul>${redes.map(({ nombre, enlace }) => `<li><a href="${enlace}" target="_blank" rel="noopener">${nombre}</a></li>`).join("")}</ul>
             </div>
         </div>
-        <p class="pie-final">© ${new Date().getFullYear()} Fastidiosos · ¡Que viva el carnaval!</p>`;
+        <p class="pie-final">© ${new Date().getFullYear()} Fastidiosos · ¡Que viva el carnaval!<span class="pie-visitas" hidden></span></p>`;
     document.body.append(pie);
 }
 
@@ -238,6 +262,7 @@ if (conMouse && !sinMovimiento) {
 
 crearMenu();
 crearPie();
+contarVisitas();
 aplicarTema(temaGuardado());
 activarBotonTema();
 animarAlBajar(document.querySelectorAll(".aparecer"));
