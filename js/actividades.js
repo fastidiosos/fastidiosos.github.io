@@ -1,53 +1,193 @@
+// Cronograma Carnavalero 2027 de la AMCC (Asociación Montereña de Comparsas Carnavaleras).
 // Para agregar, cambiar o quitar una actividad, edita esta lista.
 // La página las ordena por fecha y separa las próximas de las pasadas.
 //
-// fecha: año-mes-día, por ejemplo "2027-02-06"
-// hora y lugar son opcionales: si no los sabes, bórralos.
-//
-// OJO: estas actividades son de EJEMPLO. Cámbialas por las reales.
+// fecha: año-mes-día, por ejemplo "2027-02-05"
+// hora, lugar y organizador son opcionales.
+// tentativa: true muestra la etiqueta "Tentativa" (fecha o lugar por confirmar).
+// destacada: true resalta la actividad (coronación, corso).
+// Si el organizador dice "Comparsa Coronadora", la tarjeta muestra que participa Fastidiosos.
 const actividades = [
+    // Actividades precarnavaleras, gestión 2026
     {
-        fecha: "2027-01-09",
-        titulo: "Presentación de la comparsa coronadora",
-        hora: "20:00",
-        lugar: "Plaza principal de Montero",
-        descripcion: "Presentamos a Fastidiosos como coronadores del carnaval 2027.",
+        fecha: "2026-12-09",
+        titulo: "Presentación oficial de la Comparsa Coronadora 2027 y Bora Bora auspiciador",
+        organizador: "AMCC, Comparsa Coronadora y Bora Bora",
+        hora: "18:00",
+        lugar: "Bora Bora",
+        tentativa: true,
+    },
+    {
+        fecha: "2026-12-12",
+        titulo: "Demostración cultural del Oriente boliviano",
+        organizador: "Ballets",
+        hora: "19:00",
+        lugar: "Plaza de La Floresta",
+    },
+    {
+        fecha: "2026-12-18",
+        titulo: "Presentación oficial de la Reina del Carnaval 2027",
+        organizador: "AMCC, Comparsa Coronadora y Bora Bora",
+        hora: "21:00",
+        lugar: "Bora Bora",
+        tentativa: true,
+        destacada: true,
+    },
+    {
+        fecha: "2026-12-21",
+        titulo: "Presentación del sponsor Fortaleza del Corso Montereño",
+        organizador: "AMCC y Fortaleza",
+        hora: "11:00",
+        lugar: "Oficinas de Fortaleza, Santa Cruz",
+    },
+
+    // Actividades precarnavaleras, gestión 2027
+    {
+        fecha: "2027-01-05",
+        titulo: "Rueda de prensa: Café de Reinas",
+        organizador: "La Esquina del Sabor",
+        hora: "16:00",
+        lugar: "Pollos Chuy",
+    },
+    {
+        fecha: "2027-01-06",
+        titulo: "Presentación del sponsor Hero Sport del Corso Montereño",
+        organizador: "AMCC y Hero Sport",
+        hora: "17:00",
+        lugar: "Oficinas de Hero Sport, Av. Circunvalación",
+    },
+    {
+        fecha: "2027-01-08",
+        titulo: "Café típico de Reinas",
+        organizador: "La Esquina del Sabor",
+        hora: "16:30",
+        lugar: "Pollos Chuy",
+    },
+    {
+        fecha: "2027-01-10",
+        titulo: "Festival del Churrasco",
+        organizador: "Testarudos",
+        hora: "10:00",
+        lugar: "Por definir",
+    },
+    {
+        fecha: "2027-01-11",
+        titulo: "Visita oficial institucional",
+        organizador: "AMCC y Comparsa Coronadora",
+        hora: "10:30",
+        lugar: "Alcaldía",
+    },
+    {
+        fecha: "2027-01-12",
+        titulo: "Visita oficial institucional",
+        organizador: "AMCC y Comparsa Coronadora",
+        hora: "16:30",
+        lugar: "Concejo Municipal",
+    },
+    {
+        fecha: "2027-01-13",
+        titulo: "Visita oficial institucional",
+        organizador: "AMCC y Comparsa Coronadora",
+        hora: "15:30",
+        lugar: "Subgobernación",
+    },
+    {
+        fecha: "2027-01-14",
+        titulo: "Visita oficial institucional",
+        organizador: "AMCC y Comparsa Coronadora",
+        hora: "16:30",
+        lugar: "Comités Cívicos",
+    },
+    {
+        fecha: "2027-01-16",
+        titulo: "Fiesta de Disfraces",
+        organizador: "Farsas",
+        hora: "21:00",
+        lugar: "Rony's Disco",
+    },
+    {
+        fecha: "2027-01-17",
+        titulo: "Festival del Cerdito",
+        organizador: "Holgazanes",
+        hora: "10:00",
+        lugar: "Bora Bora",
     },
     {
         fecha: "2027-01-23",
-        titulo: "Precarnavalera",
+        titulo: "Desfile Buffo",
+        organizador: "Ilegales",
         hora: "21:00",
-        lugar: "Por confirmar",
-        descripcion: "Música, baile y la primera gran fiesta antes del carnaval.",
+        lugar: "Salón Paty",
+    },
+    {
+        fecha: "2027-01-23",
+        titulo: "Coronación de la Reina del Carnaval de Saavedra",
+        organizador: "Comparsa Aribibis",
+        hora: "20:30",
+        lugar: "Plaza principal de Saavedra",
+    },
+    {
+        fecha: "2027-01-24",
+        titulo: "Carreras de motos",
+        organizador: "Comparsa Coronadora",
+        hora: "09:00",
+        lugar: "Circuito Quito Cardona",
+    },
+    {
+        fecha: "2027-01-30",
+        titulo: "Coronación 2027",
+        organizador: "AMCC y Comparsa Coronadora",
+        hora: "21:00",
+        lugar: "Bora Bora",
+        destacada: true,
     },
     {
         fecha: "2027-02-05",
-        titulo: "Coronación de la reina",
+        titulo: "Corso Central 2027",
+        organizador: "AMCC",
         hora: "21:00",
-        lugar: "Por confirmar",
-        descripcion: "La noche más importante: coronamos a la reina del carnaval de Montero.",
+        lugar: "Av. Monseñor Santisteban",
+        destacada: true,
     },
     {
         fecha: "2027-02-06",
-        titulo: "Corso de carnaval",
-        lugar: "Calles de Montero",
-        descripcion: "Salimos a las calles con toda la comparsa.",
+        titulo: "Coronación de la Reina del Carnaval de Mineros",
+        organizador: "Comparsa por confirmar",
+        hora: "20:30",
+        lugar: "Plaza principal de Mineros",
     },
 ];
 
 const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-function crearActividad({ fecha, titulo, hora, lugar, descripcion }) {
+function crearActividad({ fecha, titulo, hora, lugar, organizador, descripcion, tentativa, destacada }) {
     const [anio, mes, dia] = fecha.split("-").map(Number);
 
     const item = document.createElement("li");
-    item.className = "actividad aparecer";
+    item.className = destacada ? "actividad destacada aparecer" : "actividad aparecer";
 
     const calendario = document.createElement("p");
     calendario.className = "calendario";
     calendario.innerHTML = `<span class="dia">${dia}</span><span class="mes">${meses[mes - 1]}</span><span class="anio">${anio}</span>`;
 
     const texto = document.createElement("div");
+
+    const etiquetas = [];
+    if (destacada) etiquetas.push(["etiqueta-destacada", "⭐ Imperdible"]);
+    if (organizador && /comparsa coronadora/i.test(organizador)) etiquetas.push(["etiqueta-fastidiosos", "👑 Participa Fastidiosos"]);
+    if (tentativa) etiquetas.push(["etiqueta-tentativa", "Tentativa"]);
+    if (etiquetas.length) {
+        const fila = document.createElement("p");
+        fila.className = "insignias";
+        for (const [clase, nombre] of etiquetas) {
+            const insignia = document.createElement("span");
+            insignia.className = `insignia ${clase}`;
+            insignia.textContent = nombre;
+            fila.append(insignia);
+        }
+        texto.append(fila);
+    }
+
     const h3 = document.createElement("h3");
     h3.textContent = titulo;
     texto.append(h3);
@@ -57,6 +197,12 @@ function crearActividad({ fecha, titulo, hora, lugar, descripcion }) {
         const p = document.createElement("p");
         p.className = "detalles";
         p.textContent = detalles.join("   ·   ");
+        texto.append(p);
+    }
+    if (organizador) {
+        const p = document.createElement("p");
+        p.className = "organizador";
+        p.textContent = `Organiza: ${organizador}`;
         texto.append(p);
     }
     if (descripcion) {
@@ -69,7 +215,9 @@ function crearActividad({ fecha, titulo, hora, lugar, descripcion }) {
     return item;
 }
 
-const hoy = new Date().toISOString().slice(0, 10);
+// Fecha de hoy en la hora local (no en UTC), para que de noche no cambie de día antes de tiempo
+const ahora = new Date();
+const hoy = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
 const ordenadas = [...actividades].sort((a, b) => a.fecha.localeCompare(b.fecha));
 const proximas = ordenadas.filter((a) => a.fecha >= hoy);
 const pasadas = ordenadas.filter((a) => a.fecha < hoy).reverse();

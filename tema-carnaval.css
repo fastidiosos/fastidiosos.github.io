@@ -1236,3 +1236,27 @@ html.tema-carnaval {
     background: var(--metal);
     color: var(--granate-hondo);
 }
+
+.tema-carnaval .actividad.destacada {
+    border: 2px solid var(--oro);
+    box-shadow: 0 0 24px rgb(227 185 89 / 0.35), 0 8px 20px rgb(0 0 0 / 0.35);
+}
+
+.tema-carnaval .insignia {
+    font-family: inherit;
+}
+
+.tema-carnaval .etiqueta-destacada {
+    background: var(--metal);
+    color: var(--granate-hondo);
+}
+
+.tema-carnaval .etiqueta-fastidiosos {
+    background: rgb(18 160 92 / 0.25);
+    color: #9be3bd;
+}
+
+.tema-carnaval .etiqueta-tentativa {
+    background: rgb(227 185 89 / 0.2);
+    color: var(--oro);
+}
