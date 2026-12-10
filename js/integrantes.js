@@ -45,7 +45,7 @@ function rutaFoto(nombre) {
         .toLowerCase()
         .trim()
         .replace(/\s+/g, "-");
-    return `images/integrantes/${archivo}.jpg`;
+    return `/images/integrantes/${archivo}.jpg`;
 }
 
 function crearTarjeta(nombre) {
@@ -80,46 +80,4 @@ const tarjetas = [...integrantes]
 
 document.getElementById("integrantes").append(...tarjetas);
 
-// Las tarjetas aparecen una por una al bajar con el dedo
-const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (!sinMovimiento && "IntersectionObserver" in window) {
-    const observador = new IntersectionObserver((entradas) => {
-        for (const entrada of entradas) {
-            if (entrada.isIntersecting) {
-                entrada.target.classList.add("visible");
-                observador.unobserve(entrada.target);
-            }
-        }
-    }, { rootMargin: "0px 0px -10% 0px" });
-
-    tarjetas.forEach((tarjeta, i) => {
-        tarjeta.classList.add("oculta");
-        tarjeta.style.setProperty("--retraso", `${(i % 4) * 90}ms`);
-        observador.observe(tarjeta);
-    });
-}
-
-// Confeti con los colores del logo
-function lanzarConfeti() {
-    const capa = document.querySelector(".confeti");
-    const colores = ["#e3b959", "#d3122b", "#12a05c", "#f6ecd4", "#f7e3a1"];
-    const formas = ["cuadro", "tira", "circulo"];
-    const cantidad = window.innerWidth < 640 ? 28 : 50;
-
-    for (let i = 0; i < cantidad; i++) {
-        const pieza = document.createElement("i");
-        pieza.className = formas[i % formas.length];
-        pieza.style.left = `${Math.random() * 100}%`;
-        pieza.style.background = colores[i % colores.length];
-        pieza.style.animationDuration = `${7 + Math.random() * 8}s`;
-        pieza.style.animationDelay = `${-Math.random() * 15}s`;
-        pieza.style.setProperty("--deriva", `${(Math.random() - 0.5) * 160}px`);
-        pieza.style.setProperty("--giro", `${360 + Math.random() * 720}deg`);
-        capa.append(pieza);
-    }
-}
-
-if (!sinMovimiento) {
-    lanzarConfeti();
-}
+animarAlBajar(tarjetas);

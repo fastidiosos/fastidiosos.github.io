@@ -62,12 +62,12 @@ body::before {
 /* Banderines colgando en la parte de arriba */
 .banderines {
     position: absolute;
-    top: 0;
+    top: 100%;
     left: 0;
     right: 0;
-    z-index: 2;
-    height: 48px;
+    height: 40px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cpath d='M0 4 Q80 12 160 4' stroke='%23e3b959' stroke-width='2' fill='none'/%3E%3Cpath d='M4 5 L36 7 L19 40Z' fill='%23d3122b'/%3E%3Cpath d='M44 7 L76 8 L60 42Z' fill='%23e3b959'/%3E%3Cpath d='M84 8 L116 7 L100 42Z' fill='%2312a05c'/%3E%3Cpath d='M124 7 L156 5 L141 40Z' fill='%23f6ecd4'/%3E%3C/svg%3E") repeat-x;
+    background-size: 120px 36px;
     filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.45));
     transform-origin: top center;
     animation: mecer 4s ease-in-out infinite alternate;
@@ -118,7 +118,7 @@ body::before {
 /* Logo: los bordes se funden con el fondo de la página */
 .logo {
     position: relative;
-    padding-top: 1.5rem;
+    padding-top: 2.5rem;
 }
 
 /* Rayos dorados que giran detrás del logo */
@@ -172,13 +172,14 @@ body::before {
     text-transform: uppercase;
 }
 
-.historia h2 {
+.historia h1 {
     margin-bottom: 1rem;
     color: var(--oro);
     font: 700 clamp(1.6rem, 7.5vw, 2.6rem) / 1.15 var(--titulos);
 }
 
-.historia h2 span {
+.historia h1 span,
+.titulo-dorado span {
     display: block;
     text-wrap: balance;
 }
@@ -208,11 +209,45 @@ body::before {
     margin-top: 0.75rem;
 }
 
+/* Botones de la portada */
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.boton {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    background: var(--metal);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.4);
+    color: var(--granate-hondo);
+    font: 900 0.95rem / 1 var(--titulos);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.5), 0 0 18px rgb(227 185 89 / 0.45);
+}
+
+.boton-claro {
+    border: 2px solid var(--oro);
+    background: rgb(6 23 26 / 0.6);
+    color: var(--oro);
+}
+
 /* Franja que se desliza, como cartel de corso */
 .franja {
     position: relative;
     z-index: 2;
     margin: 3rem -1rem 0;
+    width: calc(100% + 2rem);
+    max-width: none;
     overflow: hidden;
     border-block: 3px solid var(--oro);
     background: linear-gradient(90deg, var(--rubi), var(--granate) 30%, var(--verde) 70%, var(--esmeralda));
@@ -248,6 +283,10 @@ body::before {
 main {
     position: relative;
     z-index: 2;
+    overflow-x: clip;
+}
+
+.contenido {
     max-width: 68rem;
     margin: 3.5rem auto 0;
     padding-inline: 1rem;
@@ -351,12 +390,12 @@ main {
 }
 
 /* Aparecen una por una al bajar (lo activa index.js) */
-.tarjeta.oculta {
+.oculta {
     opacity: 0;
     transform: translateY(30px) scale(0.95);
 }
 
-.tarjeta.oculta.visible {
+.oculta.visible {
     opacity: 1;
     transform: none;
     transition: opacity 0.6s ease var(--retraso), transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--retraso), box-shadow 0.3s ease;
@@ -424,15 +463,349 @@ main {
     overflow-wrap: anywhere;
 }
 
+/* Menú de arriba, siempre visible */
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 2px solid var(--oro);
+    background: rgb(6 23 26 / 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 0.5rem 1rem;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--oro);
+    font: 900 1.25rem / 1 var(--titulos);
+    text-decoration: none;
+}
+
+.marca img {
+    border: 2px solid var(--oro);
+    border-radius: 50%;
+}
+
+.boton-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--oro);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Tres rayitas que se vuelven una X */
+.hamburguesa,
+.hamburguesa::before,
+.hamburguesa::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--oro);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hamburguesa {
+    position: relative;
+}
+
+.hamburguesa::before,
+.hamburguesa::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.hamburguesa::before { top: -7px; }
+.hamburguesa::after { top: 7px; }
+
+.abierto .hamburguesa { background: transparent; }
+.abierto .hamburguesa::before { transform: translateY(7px) rotate(45deg); }
+.abierto .hamburguesa::after { transform: translateY(-7px) rotate(-45deg); }
+
+.enlaces {
+    display: none;
+    flex-basis: 100%;
+    padding: 0.5rem 0 0.75rem;
+    list-style: none;
+}
+
+.abierto .enlaces {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.enlaces a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    color: var(--marfil);
+    font: 700 1.05rem / 1 var(--titulos);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.enlaces a:hover {
+    background: rgb(227 185 89 / 0.15);
+    color: var(--oro);
+}
+
+.enlaces a[aria-current="page"] {
+    background: var(--metal);
+    color: var(--granate-hondo);
+}
+
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Encabezado de cada página */
+.encabezado {
+    padding: 4rem 1rem 0;
+    text-align: center;
+}
+
+.encabezado .cinta {
+    margin-bottom: 0;
+    font-size: 1.75rem;
+}
+
+.subtitulo {
+    margin-bottom: 1.25rem;
+    color: var(--oro);
+    font: 900 1.4rem / 1.2 var(--titulos);
+    text-align: center;
+}
+
+/* Texto largo (Historia) */
+.texto {
+    width: min(40rem, 100% - 2rem);
+    margin: 3rem auto 0;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid rgb(227 185 89 / 0.4);
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.6), rgb(5 42 26 / 0.6));
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+
+.titulo-dorado {
+    margin-bottom: 1rem;
+    color: var(--oro);
+    font: 700 clamp(1.5rem, 6vw, 2.2rem) / 1.15 var(--titulos);
+}
+
+.texto p + p {
+    margin-top: 0.9rem;
+}
+
+/* Línea de tiempo */
+.linea-tiempo {
+    position: relative;
+    max-width: 40rem;
+    margin-top: 0;
+    margin-inline: auto;
+    padding: 0 0 0 2rem;
+    list-style: none;
+}
+
+.linea-tiempo::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.45rem;
+    width: 3px;
+    background: linear-gradient(var(--rubi), var(--oro), var(--esmeralda));
+}
+
+.linea-tiempo li {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.linea-tiempo li::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    left: -2rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #f3d98c;
+    background: var(--rubi);
+    box-shadow: 0 0 10px rgb(211 18 43 / 0.6);
+    transform: rotate(45deg);
+}
+
+.linea-tiempo li:nth-child(even)::before {
+    background: var(--esmeralda);
+    box-shadow: 0 0 10px rgb(18 160 92 / 0.6);
+}
+
+.anio-hito {
+    color: var(--oro);
+    font: 900 0.95rem / 1.2 var(--titulos);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.linea-tiempo h3,
+.acceso h3,
+.actividad h3 {
+    margin: 0.2rem 0 0.35rem;
+    color: var(--marfil);
+    font: 700 1.25rem / 1.2 var(--titulos);
+}
+
+/* Tarjetas de acceso (Inicio e Info) */
+.accesos {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.acceso > a,
+.acceso > div {
+    display: block;
+    height: 100%;
+    padding: 1.5rem 1.25rem;
+    border: 2px solid rgb(227 185 89 / 0.55);
+    border-radius: 14px;
+    background: linear-gradient(160deg, var(--granate), var(--granate-hondo));
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+    color: var(--marfil);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.acceso:nth-child(even) > a,
+.acceso:nth-child(even) > div {
+    background: linear-gradient(160deg, var(--verde), var(--verde-hondo));
+}
+
+.acceso > a:hover {
+    border-color: var(--oro);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.5), 0 0 22px rgb(227 185 89 / 0.35);
+    transform: translateY(-5px);
+}
+
+.acceso-icono {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: var(--metal);
+    font-size: 1.6rem;
+}
+
+.acceso p {
+    color: rgb(246 236 212 / 0.85);
+    font-size: 1.05rem;
+}
+
+/* Actividades */
+.actividades {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 0;
+    list-style: none;
+}
+
+.actividad {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    border: 1px solid rgb(227 185 89 / 0.45);
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.75), rgb(38 6 13 / 0.75));
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+}
+
+.actividad:nth-child(even) {
+    background: linear-gradient(160deg, rgb(11 90 51 / 0.75), rgb(5 42 26 / 0.75));
+}
+
+/* Hoja de calendario dorada */
+.calendario {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4.75rem;
+    padding: 0.5rem 0;
+    border-radius: 10px;
+    background: var(--metal);
+    color: var(--granate-hondo);
+    font-family: var(--titulos);
+    line-height: 1;
+    text-align: center;
+}
+
+.calendario .dia {
+    font-size: 1.9rem;
+    font-weight: 900;
+}
+
+.calendario .mes {
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.calendario .anio {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.detalles {
+    margin-bottom: 0.3rem;
+    color: var(--oro);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.pasadas .actividad {
+    opacity: 0.6;
+}
+
 /* Pie de página */
 .pie {
     position: relative;
     z-index: 2;
-    margin-top: 4rem;
-    padding: 3.5rem 1.25rem 1rem;
-    color: rgb(246 236 212 / 0.75);
+    margin-top: 5rem;
+    padding: 3rem 1.25rem 1.5rem;
+    background: linear-gradient(180deg, rgb(38 6 13 / 0.6), rgb(3 12 14 / 0.95));
+    color: rgb(246 236 212 / 0.8);
     font-size: 0.95rem;
-    text-align: center;
 }
 
 /* Serpentina de colores en el borde de arriba */
@@ -446,18 +819,70 @@ main {
     background: repeating-linear-gradient(90deg, var(--rubi) 0 40px, var(--oro) 40px 80px, var(--esmeralda) 80px 120px, var(--marfil) 120px 160px);
 }
 
+.pie-contenido {
+    display: grid;
+    gap: 2rem;
+    max-width: 68rem;
+    margin-inline: auto;
+}
+
+.pie-marca {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.pie-marca img {
+    flex: none;
+    border: 2px solid var(--oro);
+    border-radius: 50%;
+}
+
 .pie-titulo {
-    margin-bottom: 0.25rem;
     color: var(--oro);
     font: 900 1.6rem / 1.2 var(--titulos);
 }
 
 .pie-lema {
-    margin-top: 0.5rem;
+    margin-top: 0.35rem;
     color: var(--oro);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+}
+
+.pie-subtitulo {
+    margin-bottom: 0.5rem;
+    color: var(--oro);
+    font: 900 1rem / 1.2 var(--titulos);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.pie ul {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0;
+    list-style: none;
+}
+
+.pie a {
+    color: var(--marfil);
+    text-decoration: none;
+}
+
+.pie a:hover,
+.pie a[aria-current="page"] {
+    color: var(--oro);
+}
+
+.pie-final {
+    max-width: 68rem;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(227 185 89 / 0.25);
+    font-size: 0.85rem;
+    text-align: center;
 }
 
 /* Tablet */
@@ -511,6 +936,23 @@ main {
     .nombre {
         font-size: 1.1875rem;
     }
+
+    .accesos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .encabezado .cinta {
+        font-size: 2.25rem;
+    }
+
+    .actividad {
+        gap: 1.5rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .pie-contenido {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
 }
 
 /* Computadora: logo y texto lado a lado */
@@ -532,6 +974,23 @@ main {
     .historia {
         margin: 0;
         padding: 0;
+    }
+
+    /* Menú en una sola fila, sin botón */
+    .boton-menu {
+        display: none;
+    }
+
+    .enlaces,
+    .abierto .enlaces {
+        display: flex;
+        flex-basis: auto;
+        gap: 0.25rem;
+        padding: 0;
+    }
+
+    .accesos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
