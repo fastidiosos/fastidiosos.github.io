@@ -1260,3 +1260,169 @@ html.tema-carnaval {
     background: rgb(227 185 89 / 0.2);
     color: var(--oro);
 }
+
+/* Calendario de actividades */
+.tema-carnaval .cal {
+    border: 1px solid rgb(227 185 89 / 0.45);
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.8), rgb(38 6 13 / 0.85));
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+}
+
+.tema-carnaval .cal-mes {
+    color: var(--oro);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .cal-flecha {
+    border-color: rgb(227 185 89 / 0.55);
+    background: transparent;
+    color: var(--oro);
+}
+
+.tema-carnaval .cal-flecha:hover:not(:disabled) {
+    background: rgb(227 185 89 / 0.15);
+}
+
+.tema-carnaval .cal-semana {
+    color: rgb(246 236 212 / 0.7);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .cal-celda {
+    color: rgb(246 236 212 / 0.75);
+}
+
+.tema-carnaval .cal-numero,
+.tema-carnaval .cal-item-fecha,
+.tema-carnaval .cal-lista-titulo,
+.tema-carnaval .evento-fecha,
+.tema-carnaval .evento-titulo,
+.tema-carnaval .evento-datos dt {
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .con-eventos .cal-celda {
+    background: rgb(227 185 89 / 0.16);
+    color: var(--oro);
+}
+
+.tema-carnaval .con-eventos .cal-celda:hover {
+    background: rgb(227 185 89 / 0.3);
+}
+
+.tema-carnaval .hoy .cal-celda {
+    box-shadow: inset 0 0 0 2px var(--esmeralda);
+}
+
+.tema-carnaval :is(.cal-celda, .cal-flecha, .cal-item, .evento-cerrar):focus-visible {
+    outline-color: var(--oro);
+}
+
+.tema-carnaval :is(.cal-puntos, .cal-leyenda) i {
+    background: var(--marfil);
+}
+
+.tema-carnaval :is(.cal-puntos, .cal-leyenda) .tipo-destacada {
+    background: var(--oro);
+}
+
+.tema-carnaval :is(.cal-puntos, .cal-leyenda) .tipo-fastidiosos {
+    background: var(--esmeralda);
+}
+
+.tema-carnaval .cal-leyenda {
+    color: rgb(246 236 212 / 0.75);
+}
+
+.tema-carnaval .cal-chip {
+    border-left-color: var(--marfil);
+    background: rgb(0 0 0 / 0.3);
+    color: var(--marfil);
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+
+.tema-carnaval .cal-chip.tipo-destacada {
+    border-left-color: var(--oro);
+}
+
+.tema-carnaval .cal-chip.tipo-fastidiosos {
+    border-left-color: var(--esmeralda);
+}
+
+.tema-carnaval .cal-lista {
+    border-top-color: rgb(227 185 89 / 0.3);
+}
+
+.tema-carnaval .cal-lista-titulo {
+    color: var(--oro);
+}
+
+.tema-carnaval .cal-item {
+    border-color: rgb(227 185 89 / 0.3);
+    border-left-color: var(--marfil);
+    background: rgb(0 0 0 / 0.25);
+    color: var(--marfil);
+}
+
+.tema-carnaval .cal-item:hover {
+    background: rgb(227 185 89 / 0.12);
+}
+
+.tema-carnaval .cal-item.tipo-destacada {
+    border-left-color: var(--oro);
+}
+
+.tema-carnaval .cal-item.tipo-fastidiosos {
+    border-left-color: var(--esmeralda);
+}
+
+.tema-carnaval .cal-item-fecha {
+    color: var(--oro);
+}
+
+.tema-carnaval :is(.cal-item-fecha small, .cal-item-meta) {
+    color: rgb(246 236 212 / 0.7);
+}
+
+/* Ventana con el detalle del evento */
+.tema-carnaval .evento-dialogo {
+    border: 2px solid var(--oro);
+    background: linear-gradient(160deg, var(--granate), var(--granate-hondo));
+    color: var(--marfil);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.6), 0 0 30px rgb(227 185 89 / 0.25);
+}
+
+.tema-carnaval .evento-dialogo::backdrop {
+    background: rgb(3 10 12 / 0.75);
+}
+
+.tema-carnaval .evento-cabecera {
+    background: var(--metal);
+    color: var(--granate-hondo);
+}
+
+.tema-carnaval .evento-cerrar {
+    background: rgb(38 6 13 / 0.12);
+    color: var(--granate-hondo);
+}
+
+.tema-carnaval .evento-cerrar:hover {
+    background: rgb(38 6 13 / 0.25);
+}
+
+.tema-carnaval .evento-perfil + .evento-perfil {
+    border-top-color: rgb(227 185 89 / 0.35);
+}
+
+.tema-carnaval .evento-titulo {
+    color: var(--oro);
+}
+
+.tema-carnaval .evento-datos dt {
+    color: rgb(246 236 212 / 0.65);
+}
+
+.tema-carnaval :is(.evento-descripcion, .evento-nota) {
+    color: rgb(246 236 212 / 0.85);
+}
