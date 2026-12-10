@@ -1,27 +1,12 @@
 // Tablero de visitas: cuántas veces se abrió cada página del menú.
-// Usa las secciones de js/comun.js y los contadores públicos de GoatCounter.
+// Usa las secciones de js/comun.js y el contador propio en Cloudflare (apiVisitas).
 
-const aNumero = (texto) => Number(String(texto ?? "0").replace(/\D/g, "")) || 0;
 const formato = new Intl.NumberFormat("es-BO");
 
-async function contador(ruta) {
+async function leerVisitas() {
+    if (!apiVisitas) return null;
     try {
-        const respuesta = await fetch(`${panelVisitas}/counter/${encodeURIComponent(rutaGoatcounter(ruta))}.json?start=${desdeVisitas}`);
-        if (!respuesta.ok) return { visitas: 0, personas: 0 };
-        const datos = await respuesta.json();
-        return { visitas: aNumero(datos.count), personas: aNumero(datos.count_unique) };
-    } catch {
-        return null;
-    }
-}
-
-// Copia de los contadores que guarda la acción "Copiar visitas" cada 30 minutos.
-// Se usa cuando el navegador bloquea goatcounter.com, como pasa en muchos iPhone.
-const copiaVisitas = "https://raw.githubusercontent.com/fastidiosos/fastidiosos.github.io/visitas-datos/visitas.json";
-
-async function leerCopia() {
-    try {
-        const respuesta = await fetch(copiaVisitas, { cache: "no-store" });
+        const respuesta = await fetch(`${apiVisitas}/visitas`, { cache: "no-store" });
         if (!respuesta.ok) return null;
         return await respuesta.json();
     } catch {
@@ -38,25 +23,22 @@ function crear(etiqueta, clase, texto) {
 
 async function mostrarVisitas() {
     const caja = document.getElementById("visitas");
-    let resultados = await Promise.all(secciones.map(async (seccion) => ({ ...seccion, ...(await contador(seccion.ruta)) })));
-    let notaCopia = "";
+    const datos = await leerVisitas();
 
-    // Si el navegador bloqueó GoatCounter, se usa la copia guardada en GitHub
-    if (resultados.every((r) => r.visitas === undefined)) {
-        const copia = await leerCopia();
-        if (copia?.paginas) {
-            resultados = secciones.map((seccion) => ({ ...seccion, ...(copia.paginas[seccion.ruta] ?? { visitas: 0, personas: 0 }) }));
-            const hora = new Date(copia.actualizado).toLocaleString("es-BO", { dateStyle: "short", timeStyle: "short" });
-            notaCopia = ` Estás viendo una copia guardada: ${hora}`;
-        }
-    }
-
-    if (resultados.every((r) => r.visitas === undefined)) {
-        caja.replaceChildren(crear("p", "visitas-cargando", "No pudimos cargar las visitas. Intenta de nuevo más tarde."));
+    if (!datos?.paginas) {
+        const mensaje = apiVisitas
+            ? "No pudimos cargar las visitas. Intenta de nuevo más tarde."
+            : "El contador de visitas todavía no está activado.";
+        caja.replaceChildren(crear("p", "visitas-cargando", mensaje));
         return;
     }
 
-    const filas = resultados.filter((r) => r.visitas !== undefined).sort((a, b) => b.visitas - a.visitas);
+    const resultados = secciones.map((seccion) => ({
+        ...seccion,
+        ...(datos.paginas[rutaVisitas(seccion.ruta)] ?? { visitas: 0, personas: 0 }),
+    }));
+
+    const filas = resultados.sort((a, b) => b.visitas - a.visitas);
     const total = filas.reduce((suma, r) => suma + r.visitas, 0);
     const maximo = Math.max(1, ...filas.map((r) => r.visitas));
 
@@ -86,7 +68,8 @@ async function mostrarVisitas() {
         lista.append(item);
     }
 
-    const nota = crear("p", "visitas-nota", `Cuenta desde el 10 de diciembre de 2026. Las cifras se actualizan cada pocos minutos.${notaCopia}`);
+    const desde = datos.desde ? new Date(`${datos.desde.replace(" ", "T")}Z`).toLocaleDateString("es-BO", { dateStyle: "long" }) : null;
+    const nota = crear("p", "visitas-nota", `${desde ? `Cuenta desde el ${desde}. ` : ""}Las cifras están al día.`);
     caja.replaceChildren(resumen, lista, nota);
 }
 
