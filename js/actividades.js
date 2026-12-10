@@ -7,6 +7,7 @@
 // tentativa: true muestra la etiqueta "Tentativa" (fecha o lugar por confirmar).
 // destacada: true resalta la actividad (coronación, corso).
 // Si el organizador dice "Comparsa Coronadora", la tarjeta muestra que participa Fastidiosos.
+// Mientras no haya próximas, la página avisa que pronto habrá fechas.
 const actividades = [
     // Actividades precarnavaleras, gestión 2026
     {
@@ -158,6 +159,9 @@ const actividades = [
     },
 ];
 
+// Adonde lleva el aviso mientras no hay fechas
+const grupoFacebook = "https://www.facebook.com/groups/229197970433723";
+
 const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 function crearActividad({ fecha, titulo, hora, lugar, organizador, descripcion, tentativa, destacada }) {
@@ -222,9 +226,31 @@ const ordenadas = [...actividades].sort((a, b) => a.fecha.localeCompare(b.fecha)
 const proximas = ordenadas.filter((a) => a.fecha >= hoy);
 const pasadas = ordenadas.filter((a) => a.fecha < hoy).reverse();
 
+function avisoSinFechas() {
+    const aviso = document.createElement("a");
+    aviso.className = "aviso-reina aparecer";
+    aviso.href = grupoFacebook;
+    aviso.target = "_blank";
+    aviso.rel = "noopener";
+    aviso.innerHTML = `
+        <span class="aviso-corona" aria-hidden="true">📅</span>
+        <span>
+            <span class="proximamente">Pronto publicaremos las fechas</span>
+            <span class="aviso-nota">Entérate primero en nuestro grupo de Facebook</span>
+        </span>
+        <span class="aviso-flecha" aria-hidden="true">→</span>`;
+    return aviso;
+}
+
 function llenar(id, lista) {
     const ul = document.getElementById(id);
     if (!ul) return;
+    if (lista.length === 0 && id === "proximas") {
+        const aviso = avisoSinFechas();
+        ul.replaceWith(aviso);
+        animarAlBajar([aviso]);
+        return;
+    }
     if (lista.length === 0) {
         ul.closest("section").hidden = true;
         return;

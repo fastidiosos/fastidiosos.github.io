@@ -748,6 +748,11 @@ main {
     font-size: clamp(1.4rem, 5vw, 1.9rem);
 }
 
+.aviso-nota {
+    display: block;
+    margin-top: 0.25rem;
+}
+
 .aviso-flecha {
     color: var(--rojo);
     font-size: 1.5rem;
