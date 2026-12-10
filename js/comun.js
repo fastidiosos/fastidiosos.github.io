@@ -8,12 +8,9 @@ const secciones = [
     { nombre: "Info", ruta: "/info/" },
 ];
 
-// Redes sociales del pie de página. Cambia "#" por el enlace real.
-// Si una red no se usa, bórrala de la lista.
+// Redes sociales del pie de página.
 const redes = [
-    { nombre: "Facebook", enlace: "#" },
-    { nombre: "Instagram", enlace: "#" },
-    { nombre: "TikTok", enlace: "#" },
+    { nombre: "Facebook", enlace: "https://www.facebook.com/groups/229197970433723" },
 ];
 
 function rutaActual() {
