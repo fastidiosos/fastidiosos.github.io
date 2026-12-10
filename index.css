@@ -1,0 +1,251 @@
+/* Colores tomados del logo */
+:root {
+    --noche: #06171a;
+    --granate: #4a0d18;
+    --granate-hondo: #26060d;
+    --verde: #0b5a33;
+    --verde-hondo: #052a1a;
+    --rubi: #d3122b;
+    --esmeralda: #12a05c;
+    --oro: #e3b959;
+    --marfil: #f6ecd4;
+    --metal: linear-gradient(180deg, #f7e3a1 0%, #dcae4c 45%, #b9842b 55%, #e8c873 100%);
+    --titulos: "Cinzel", "Times New Roman", serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Base: celular */
+body {
+    min-height: 100vh;
+    padding-bottom: 3rem;
+    background: var(--noche);
+    color: var(--marfil);
+    font-family: "Alegreya Sans", system-ui, sans-serif;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+}
+
+/* Logo: los bordes se funden con el fondo de la página */
+.logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(#000 90%, transparent);
+    mask-image: linear-gradient(#000 90%, transparent);
+}
+
+.historia {
+    padding: 1rem 1.25rem 0;
+}
+
+.historia h2 {
+    margin-bottom: 1rem;
+    color: var(--oro);
+    font: 700 clamp(1.6rem, 7.5vw, 2.6rem) / 1.15 var(--titulos);
+}
+
+.historia h2 span {
+    display: block;
+    text-wrap: balance;
+}
+
+.historia p {
+    max-width: 34rem;
+}
+
+.historia p + p {
+    margin-top: 0.75rem;
+}
+
+main {
+    max-width: 68rem;
+    margin: 3rem auto 0;
+    padding-inline: 1rem;
+}
+
+/* Cinta dorada, como la de "Coronadores" en el logo */
+.cinta {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin: 0 auto 2rem;
+    font: 900 1.375rem / 1 var(--titulos);
+}
+
+.cinta span {
+    display: block;
+    padding: 0.7rem 1.5rem;
+    background: var(--metal);
+    color: var(--granate-hondo);
+}
+
+.cinta::before,
+.cinta::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0.5rem;
+    width: 2.5rem;
+    height: 100%;
+    background: linear-gradient(180deg, #a97826, #7d5317);
+}
+
+.cinta::before {
+    right: calc(100% - 1rem);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+}
+
+.cinta::after {
+    left: calc(100% - 1rem);
+    clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* El fondo metálico asoma 3px y hace de marco dorado */
+.tarjeta {
+    --fondo: radial-gradient(circle at 50% 35%, var(--granate), var(--granate-hondo));
+    --gema: var(--esmeralda);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 6px;
+    background: var(--metal);
+}
+
+/* Granate y verde en damero, con 2 columnas */
+.tarjeta:nth-child(4n + 2),
+.tarjeta:nth-child(4n + 3) {
+    --fondo: radial-gradient(circle at 50% 35%, var(--verde), var(--verde-hondo));
+    --gema: var(--rubi);
+}
+
+.foto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px 4px 0 0;
+    background: var(--fondo);
+}
+
+.foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.inicial {
+    color: var(--oro);
+    font: 900 4.5rem / 1 var(--titulos);
+}
+
+/* Piedra entre la foto y el nombre */
+.foto::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: calc(50% - 7px);
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #f3d98c;
+    background: var(--gema);
+    transform: rotate(45deg);
+}
+
+.nombre {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 0.9rem 0.4rem 0.7rem;
+    border-radius: 0 0 4px 4px;
+    background: var(--granate-hondo);
+    color: var(--marfil);
+    font: 700 1.0625rem / 1.2 var(--titulos);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet */
+@media (min-width: 40rem) {
+    .logo {
+        max-width: 36rem;
+        margin-inline: auto;
+    }
+
+    .logo img {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent), linear-gradient(transparent, #000 8% 92%, transparent);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent), linear-gradient(transparent, #000 8% 92%, transparent);
+        mask-composite: intersect;
+    }
+
+    .historia {
+        max-width: 36rem;
+        margin-inline: auto;
+    }
+
+    .cinta {
+        font-size: 1.75rem;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+    }
+
+    /* Mismo damero, con 4 columnas */
+    .tarjeta:nth-child(n) {
+        --fondo: radial-gradient(circle at 50% 35%, var(--granate), var(--granate-hondo));
+        --gema: var(--esmeralda);
+    }
+
+    .tarjeta:nth-child(8n + 2),
+    .tarjeta:nth-child(8n + 4),
+    .tarjeta:nth-child(8n + 5),
+    .tarjeta:nth-child(8n + 7) {
+        --fondo: radial-gradient(circle at 50% 35%, var(--verde), var(--verde-hondo));
+        --gema: var(--rubi);
+    }
+
+    .nombre {
+        font-size: 1.1875rem;
+    }
+}
+
+/* Computadora: logo y texto lado a lado */
+@media (min-width: 60rem) {
+    .portada {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 2rem;
+        max-width: 76rem;
+        margin-inline: auto;
+        padding: 1rem 1.5rem 0;
+    }
+
+    .logo {
+        max-width: none;
+    }
+
+    .historia {
+        margin: 0;
+        padding: 0;
+    }
+}
