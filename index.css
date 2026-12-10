@@ -797,6 +797,149 @@ main {
     opacity: 0.6;
 }
 
+/* Carnaval 2027: la reina */
+.reina {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    width: min(56rem, 100% - 2rem);
+    margin: 3rem auto 0;
+    text-align: center;
+}
+
+/* Marco dorado con un halo que gira */
+.reina-marco {
+    position: relative;
+    width: min(16rem, 70vw);
+    aspect-ratio: 4 / 5;
+    padding: 4px;
+    border-radius: 999px 999px 18px 18px;
+    background: var(--metal);
+    box-shadow: 0 0 40px rgb(227 185 89 / 0.35), 0 14px 30px rgb(0 0 0 / 0.5);
+}
+
+.reina-marco::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgb(227 185 89 / 0.25) 0 6deg, transparent 6deg 18deg);
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    animation: girar 30s linear infinite;
+}
+
+.reina-silueta,
+.reina-foto {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px 999px 14px 14px;
+    background:
+        repeating-conic-gradient(from 0deg at 50% 45%, rgb(227 185 89 / 0.08) 0 10deg, transparent 10deg 20deg),
+        radial-gradient(circle at 50% 40%, var(--granate), var(--granate-hondo));
+    object-fit: cover;
+}
+
+.reina-silueta {
+    align-content: center;
+    gap: 0.25rem;
+}
+
+.reina-corona {
+    font-size: 3rem;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.reina-interrogacion {
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 900 6rem / 1 var(--titulos);
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.5));
+    animation: latir 2.4s ease-in-out infinite;
+}
+
+@keyframes latir {
+    50% { transform: scale(1.08); opacity: 0.8; }
+}
+
+.reina-texto p:not(.etiqueta) {
+    max-width: 32rem;
+    margin: 0.75rem auto 1.25rem;
+}
+
+/* Letras doradas con brillo, para "Próximamente" */
+.proximamente {
+    display: block;
+    background: linear-gradient(100deg, #b9842b 0%, #f7e3a1 25%, #dcae4c 40%, #fff6d6 50%, #dcae4c 60%, #f7e3a1 75%, #b9842b 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 900 clamp(2.2rem, 10vw, 3.6rem) / 1.1 var(--titulos);
+    filter: drop-shadow(0 2px 0 var(--granate-hondo));
+    animation: reflejo 5s linear infinite;
+}
+
+/* Aviso de la reina en Inicio */
+.aviso-reina {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--oro);
+    border-radius: 18px;
+    background: linear-gradient(110deg, var(--granate), var(--granate-hondo) 50%, var(--verde-hondo));
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), 0 0 28px rgb(227 185 89 / 0.25);
+    color: var(--marfil);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aviso-reina:hover {
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.5), 0 0 36px rgb(227 185 89 / 0.45);
+    transform: translateY(-4px);
+}
+
+.aviso-corona {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--metal);
+    font-size: 1.8rem;
+}
+
+.aviso-reina > span:nth-child(2) {
+    flex: 1;
+}
+
+.aviso-etiqueta {
+    display: block;
+    color: var(--oro);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.aviso-reina .proximamente {
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+}
+
+.aviso-flecha {
+    color: var(--oro);
+    font-size: 1.75rem;
+}
+
 /* Pie de página */
 .pie {
     position: relative;
@@ -976,7 +1119,25 @@ main {
         padding: 0;
     }
 
-    /* Menú en una sola fila, sin botón */
+    .reina {
+        grid-template-columns: auto 1fr;
+        gap: 3rem;
+        align-items: center;
+        text-align: left;
+    }
+
+    .reina-texto p:not(.etiqueta) {
+        margin-inline: 0;
+    }
+
+
+    .accesos {
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
+}
+
+/* Menú en una sola fila, sin botón (con 6 secciones necesita más ancho) */
+@media (min-width: 64rem) {
     .boton-menu {
         display: none;
     }
@@ -987,10 +1148,6 @@ main {
         flex-basis: auto;
         gap: 0.25rem;
         padding: 0;
-    }
-
-    .accesos {
-        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     }
 }
 
