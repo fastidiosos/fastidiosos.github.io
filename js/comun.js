@@ -43,8 +43,7 @@ function crearMenu() {
                 <span class="solo-lector">Abrir menú</span>
             </button>
             <ul class="enlaces" id="enlaces-menu">${enlacesMenu()}</ul>
-        </nav>
-        <div class="banderines" aria-hidden="true"></div>`;
+        </nav>`;
 
     const boton = cabecera.querySelector(".boton-menu");
     boton.addEventListener("click", () => {
@@ -66,7 +65,7 @@ function crearPie() {
                 <div>
                     <p class="pie-titulo">Fastidiosos</p>
                     <p>Comparsa tradicional de Montero, Santa Cruz, Bolivia</p>
-                    <p class="pie-lema">Coronadores del carnaval 2027</p>
+                    <p class="pie-lema">Reviviendo tradiciones</p>
                 </div>
             </div>
             <nav aria-label="Menú del pie">
@@ -82,30 +81,7 @@ function crearPie() {
     document.body.append(pie);
 }
 
-// Confeti con los colores del logo
 const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function lanzarConfeti() {
-    const capa = document.createElement("div");
-    capa.className = "confeti";
-    capa.ariaHidden = "true";
-    const colores = ["#e3b959", "#d3122b", "#12a05c", "#f6ecd4", "#f7e3a1"];
-    const formas = ["cuadro", "tira", "circulo"];
-    const cantidad = window.innerWidth < 640 ? 28 : 50;
-
-    for (let i = 0; i < cantidad; i++) {
-        const pieza = document.createElement("i");
-        pieza.className = formas[i % formas.length];
-        pieza.style.left = `${Math.random() * 100}%`;
-        pieza.style.background = colores[i % colores.length];
-        pieza.style.animationDuration = `${7 + Math.random() * 8}s`;
-        pieza.style.animationDelay = `${-Math.random() * 15}s`;
-        pieza.style.setProperty("--deriva", `${(Math.random() - 0.5) * 160}px`);
-        pieza.style.setProperty("--giro", `${360 + Math.random() * 720}deg`);
-        capa.append(pieza);
-    }
-    document.body.append(capa);
-}
 
 // Elementos con la clase "aparecer" entran uno por uno al bajar
 function animarAlBajar(elementos) {
@@ -129,5 +105,4 @@ function animarAlBajar(elementos) {
 
 crearMenu();
 crearPie();
-if (!sinMovimiento) lanzarConfeti();
 animarAlBajar(document.querySelectorAll(".aparecer"));
