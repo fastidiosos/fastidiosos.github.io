@@ -3,6 +3,7 @@
 const secciones = [
     { nombre: "Inicio", ruta: "/" },
     { nombre: "Historia", ruta: "/historia/" },
+    { nombre: "Carnaval 2027", ruta: "/carnaval-2027/" },
     { nombre: "Integrantes", ruta: "/integrantes/" },
     { nombre: "Actividades", ruta: "/actividades/" },
     { nombre: "Info", ruta: "/info/" },
