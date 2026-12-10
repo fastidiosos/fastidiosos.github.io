@@ -18,28 +18,158 @@
     margin: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 /* Base: celular */
 body {
+    position: relative;
     min-height: 100vh;
-    padding-bottom: 3rem;
-    background: var(--noche);
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse 80% 50% at 0% 0%, rgb(74 13 24 / 0.75), transparent 70%),
+        radial-gradient(ellipse 80% 50% at 100% 35%, rgb(11 90 51 / 0.55), transparent 70%),
+        radial-gradient(ellipse 90% 40% at 50% 100%, rgb(74 13 24 / 0.6), transparent 70%),
+        var(--noche);
+    background-attachment: fixed;
     color: var(--marfil);
     font-family: "Alegreya Sans", system-ui, sans-serif;
     font-size: 1.1875rem;
     line-height: 1.5;
 }
 
+/* Destellos dorados de fondo, como los fuegos artificiales del logo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle, rgb(227 185 89 / 0.5) 1px, transparent 1.5px),
+        radial-gradient(circle, rgb(246 236 212 / 0.35) 1px, transparent 1.5px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 0 0, 45px 70px;
+    animation: titilar 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes titilar {
+    from { opacity: 0.35; }
+    to { opacity: 0.9; }
+}
+
+/* Banderines colgando en la parte de arriba */
+.banderines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 48px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cpath d='M0 4 Q80 12 160 4' stroke='%23e3b959' stroke-width='2' fill='none'/%3E%3Cpath d='M4 5 L36 7 L19 40Z' fill='%23d3122b'/%3E%3Cpath d='M44 7 L76 8 L60 42Z' fill='%23e3b959'/%3E%3Cpath d='M84 8 L116 7 L100 42Z' fill='%2312a05c'/%3E%3Cpath d='M124 7 L156 5 L141 40Z' fill='%23f6ecd4'/%3E%3C/svg%3E") repeat-x;
+    filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.45));
+    transform-origin: top center;
+    animation: mecer 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes mecer {
+    from { transform: skewX(-2deg) scaleY(0.96); }
+    to { transform: skewX(2deg) scaleY(1.04); }
+}
+
+/* Confeti que cae por toda la página */
+.confeti {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confeti i {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 12px;
+    opacity: 0.85;
+    animation: caer linear infinite;
+}
+
+.confeti .tira {
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+}
+
+.confeti .circulo {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+@keyframes caer {
+    to {
+        transform: translate(var(--deriva), 110vh) rotate(var(--giro));
+    }
+}
+
 /* Logo: los bordes se funden con el fondo de la página */
+.logo {
+    position: relative;
+    padding-top: 1.5rem;
+}
+
+/* Rayos dorados que giran detrás del logo */
+.logo::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgb(227 185 89 / 0.22) 0 6deg, transparent 6deg 18deg);
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+    animation: girar 40s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(1turn); }
+}
+
 .logo img {
     display: block;
     width: 100%;
     height: auto;
     -webkit-mask-image: linear-gradient(#000 90%, transparent);
     mask-image: linear-gradient(#000 90%, transparent);
+    animation: flotar 6s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    50% { transform: translateY(-8px); }
 }
 
 .historia {
+    position: relative;
+    z-index: 2;
     padding: 1rem 1.25rem 0;
+}
+
+/* Etiqueta tipo pulsera de fiesta */
+.etiqueta {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid rgb(227 185 89 / 0.6);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(211 18 43 / 0.35), rgb(18 160 92 / 0.35));
+    color: var(--oro);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .historia h2 {
@@ -53,6 +183,23 @@ body {
     text-wrap: balance;
 }
 
+/* Letras doradas con un brillo que las recorre */
+.brillo {
+    background: linear-gradient(100deg, #b9842b 0%, #f7e3a1 25%, #dcae4c 40%, #fff6d6 50%, #dcae4c 60%, #f7e3a1 75%, #b9842b 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.15em;
+    filter: drop-shadow(0 2px 0 var(--granate-hondo));
+    animation: reflejo 5s linear infinite;
+}
+
+@keyframes reflejo {
+    from { background-position: 100% 0; }
+    to { background-position: -150% 0; }
+}
+
 .historia p {
     max-width: 34rem;
 }
@@ -61,9 +208,48 @@ body {
     margin-top: 0.75rem;
 }
 
+/* Franja que se desliza, como cartel de corso */
+.franja {
+    position: relative;
+    z-index: 2;
+    margin: 3rem -1rem 0;
+    overflow: hidden;
+    border-block: 3px solid var(--oro);
+    background: linear-gradient(90deg, var(--rubi), var(--granate) 30%, var(--verde) 70%, var(--esmeralda));
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+    transform: rotate(-2deg);
+}
+
+.franja-pista {
+    display: flex;
+    width: max-content;
+    animation: deslizar 22s linear infinite;
+}
+
+.franja span {
+    padding: 0.7rem 1.25rem;
+    color: var(--marfil);
+    font: 900 1.1rem / 1 var(--titulos);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.franja span::after {
+    content: "✦";
+    margin-left: 2.5rem;
+    color: var(--oro);
+}
+
+@keyframes deslizar {
+    to { transform: translateX(-50%); }
+}
+
 main {
+    position: relative;
+    z-index: 2;
     max-width: 68rem;
-    margin: 3rem auto 0;
+    margin: 3.5rem auto 0;
     padding-inline: 1rem;
 }
 
@@ -74,6 +260,7 @@ main {
     width: fit-content;
     margin: 0 auto 2rem;
     font: 900 1.375rem / 1 var(--titulos);
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.5));
 }
 
 .cinta span {
@@ -81,6 +268,7 @@ main {
     padding: 0.7rem 1.5rem;
     background: var(--metal);
     color: var(--granate-hondo);
+    letter-spacing: 0.05em;
 }
 
 .cinta::before,
@@ -116,12 +304,17 @@ main {
 .tarjeta {
     --fondo: radial-gradient(circle at 50% 35%, var(--granate), var(--granate-hondo));
     --gema: var(--esmeralda);
+    --brillo-gema: rgb(18 160 92 / 0.55);
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 3px;
     padding: 3px;
-    border-radius: 6px;
+    overflow: hidden;
+    border-radius: 10px;
     background: var(--metal);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Granate y verde en damero, con 2 columnas */
@@ -129,6 +322,49 @@ main {
 .tarjeta:nth-child(4n + 3) {
     --fondo: radial-gradient(circle at 50% 35%, var(--verde), var(--verde-hondo));
     --gema: var(--rubi);
+    --brillo-gema: rgb(211 18 43 / 0.55);
+}
+
+/* Destello que cruza la tarjeta al pasar el mouse */
+.tarjeta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 246 214 / 0.45) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.55), 0 0 24px var(--brillo-gema);
+}
+
+.tarjeta:nth-child(even):hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+.tarjeta:hover::after {
+    transform: translateX(120%);
+}
+
+/* Aparecen una por una al bajar (lo activa index.js) */
+.tarjeta.oculta {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+}
+
+.tarjeta.oculta.visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease var(--retraso), transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--retraso), box-shadow 0.3s ease;
+}
+
+.tarjeta.oculta.visible:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .foto {
@@ -136,8 +372,10 @@ main {
     display: grid;
     place-items: center;
     aspect-ratio: 4 / 5;
-    border-radius: 4px 4px 0 0;
-    background: var(--fondo);
+    border-radius: 8px 8px 0 0;
+    background:
+        repeating-conic-gradient(from 0deg at 50% 40%, rgb(227 185 89 / 0.08) 0 10deg, transparent 10deg 20deg),
+        var(--fondo);
 }
 
 .foto img {
@@ -150,8 +388,12 @@ main {
 }
 
 .inicial {
-    color: var(--oro);
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     font: 900 4.5rem / 1 var(--titulos);
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.5));
 }
 
 /* Piedra entre la foto y el nombre */
@@ -165,6 +407,7 @@ main {
     height: 14px;
     border: 2px solid #f3d98c;
     background: var(--gema);
+    box-shadow: 0 0 10px var(--brillo-gema);
     transform: rotate(45deg);
 }
 
@@ -173,12 +416,48 @@ main {
     flex: 1;
     place-items: center;
     padding: 0.9rem 0.4rem 0.7rem;
-    border-radius: 0 0 4px 4px;
-    background: var(--granate-hondo);
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, var(--granate-hondo), #14030a);
     color: var(--marfil);
     font: 700 1.0625rem / 1.2 var(--titulos);
     text-align: center;
     overflow-wrap: anywhere;
+}
+
+/* Pie de página */
+.pie {
+    position: relative;
+    z-index: 2;
+    margin-top: 4rem;
+    padding: 3.5rem 1.25rem 1rem;
+    color: rgb(246 236 212 / 0.75);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* Serpentina de colores en el borde de arriba */
+.pie::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--rubi) 0 40px, var(--oro) 40px 80px, var(--esmeralda) 80px 120px, var(--marfil) 120px 160px);
+}
+
+.pie-titulo {
+    margin-bottom: 0.25rem;
+    color: var(--oro);
+    font: 900 1.6rem / 1.2 var(--titulos);
+}
+
+.pie-lema {
+    margin-top: 0.5rem;
+    color: var(--oro);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 /* Tablet */
@@ -200,19 +479,24 @@ main {
         margin-inline: auto;
     }
 
+    .franja span {
+        font-size: 1.35rem;
+    }
+
     .cinta {
         font-size: 1.75rem;
     }
 
     .tarjetas {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem 1rem;
+        gap: 1.5rem 1.25rem;
     }
 
     /* Mismo damero, con 4 columnas */
     .tarjeta:nth-child(n) {
         --fondo: radial-gradient(circle at 50% 35%, var(--granate), var(--granate-hondo));
         --gema: var(--esmeralda);
+        --brillo-gema: rgb(18 160 92 / 0.55);
     }
 
     .tarjeta:nth-child(8n + 2),
@@ -221,6 +505,7 @@ main {
     .tarjeta:nth-child(8n + 7) {
         --fondo: radial-gradient(circle at 50% 35%, var(--verde), var(--verde-hondo));
         --gema: var(--rubi);
+        --brillo-gema: rgb(211 18 43 / 0.55);
     }
 
     .nombre {
@@ -237,7 +522,7 @@ main {
         gap: 2rem;
         max-width: 76rem;
         margin-inline: auto;
-        padding: 1rem 1.5rem 0;
+        padding: 2rem 1.5rem 0;
     }
 
     .logo {
@@ -247,5 +532,19 @@ main {
     .historia {
         margin: 0;
         padding: 0;
+    }
+}
+
+/* Quien prefiere menos movimiento ve la página quieta */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
     }
 }
