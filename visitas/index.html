@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitas · Fastidiosos</title>
+    <meta name="description" content="Cuántas personas visitan cada página de Fastidiosos.">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Vista previa al compartir el enlace -->
+    <meta property="og:title" content="Visitas · Fastidiosos">
+    <meta property="og:description" content="Cuántas personas visitan cada página de Fastidiosos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fastidiosos.github.io/visitas/">
+    <meta property="og:image" content="https://fastidiosos.github.io/images/logo.jpg">
+
+    <link rel="icon" href="/images/logo.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/tema-carnaval.css">
+    <!-- Si la persona eligió el tema carnavalero, se aplica antes de mostrar la página -->
+    <script>
+        if (localStorage.getItem("tema") === "carnaval") document.documentElement.classList.add("tema-carnaval");
+    </script>
+</head>
+<body>
+    <!-- El menú y el pie de página los agrega js/comun.js -->
+    <main>
+        <header class="encabezado">
+            <p class="etiqueta">Estadísticas</p>
+            <h1 class="cinta"><span>Visitas</span></h1>
+        </header>
+
+        <!-- Los números vienen de GoatCounter; los arma js/visitas.js -->
+        <section class="contenido">
+            <div id="visitas" class="visitas">
+                <p class="visitas-cargando">Cargando visitas…</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/comun.js"></script>
+    <script src="/js/visitas.js"></script>
+</body>
+</html>

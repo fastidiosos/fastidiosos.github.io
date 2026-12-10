@@ -59,24 +59,24 @@ function crearMenu() {
 }
 
 // Contador de visitas con GoatCounter (panel: https://ruddypazdem.goatcounter.com)
-const goatcounter = "https://ruddypazdem.goatcounter.com";
+const panelVisitas = "https://ruddypazdem.goatcounter.com";
 
 function contarVisitas() {
     const script = document.createElement("script");
     script.async = true;
     script.src = "//gc.zgo.at/count.js";
-    script.dataset.goatcounter = `${goatcounter}/count`;
+    script.dataset.goatcounter = `${panelVisitas}/count`;
     document.head.append(script);
 
     // Número público de visitas de esta página, en el pie.
     // Si GoatCounter no lo permite o falla, simplemente no se muestra.
     const ruta = encodeURIComponent(location.pathname || "/");
-    fetch(`${goatcounter}/counter/${ruta}.json`)
+    fetch(`${panelVisitas}/counter/${ruta}.json`)
         .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
         .then((datos) => {
             const visitas = document.querySelector(".pie-visitas");
             if (!datos?.count || !visitas) return;
-            visitas.textContent = ` · 👁 ${datos.count} visitas`;
+            visitas.innerHTML = ` · <a href="/visitas/">👁 ${datos.count} visitas</a>`;
             visitas.hidden = false;
         })
         .catch(() => {});

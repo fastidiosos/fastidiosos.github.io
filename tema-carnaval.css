@@ -1426,3 +1426,40 @@ html.tema-carnaval {
 .tema-carnaval :is(.evento-descripcion, .evento-nota) {
     color: rgb(246 236 212 / 0.85);
 }
+
+/* Tablero de visitas */
+.tema-carnaval :is(.visitas-resumen p, .visitas-fila) {
+    border-color: rgb(227 185 89 / 0.4);
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.8), rgb(38 6 13 / 0.85));
+    color: rgb(246 236 212 / 0.8);
+}
+
+.tema-carnaval .visitas-resumen strong {
+    color: var(--oro);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval :is(.visitas-nombre, .visitas-numero) {
+    color: var(--marfil);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .visitas-nombre:hover {
+    color: var(--oro);
+}
+
+.tema-carnaval .visitas-barra {
+    background: rgb(0 0 0 / 0.35);
+}
+
+.tema-carnaval .visitas-barra span {
+    background: var(--metal);
+}
+
+.tema-carnaval .visitas-fila:first-child .visitas-barra span {
+    background: var(--esmeralda);
+}
+
+.tema-carnaval :is(.visitas-nota, .visitas-cargando) {
+    color: rgb(246 236 212 / 0.7);
+}
