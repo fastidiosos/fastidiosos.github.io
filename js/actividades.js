@@ -1,39 +1,20 @@
 // Para agregar, cambiar o quitar una actividad, edita esta lista.
 // La página las ordena por fecha y separa las próximas de las pasadas.
+// Mientras no haya próximas, la página avisa que pronto habrá fechas.
 //
-// fecha: año-mes-día, por ejemplo "2027-02-06"
-// hora y lugar son opcionales: si no los sabes, bórralos.
-//
-// OJO: estas actividades son de EJEMPLO. Cámbialas por las reales.
-const actividades = [
-    {
-        fecha: "2027-01-09",
-        titulo: "Presentación de la comparsa coronadora",
-        hora: "20:00",
-        lugar: "Plaza principal de Montero",
-        descripcion: "Presentamos a Fastidiosos como coronadores del carnaval 2027.",
-    },
-    {
-        fecha: "2027-01-23",
-        titulo: "Precarnavalera",
-        hora: "21:00",
-        lugar: "Por confirmar",
-        descripcion: "Música, baile y la primera gran fiesta antes del carnaval.",
-    },
-    {
-        fecha: "2027-02-05",
-        titulo: "Coronación de la reina",
-        hora: "21:00",
-        lugar: "Por confirmar",
-        descripcion: "La noche más importante: coronamos a la reina del carnaval de Montero.",
-    },
-    {
-        fecha: "2027-02-06",
-        titulo: "Corso de carnaval",
-        lugar: "Calles de Montero",
-        descripcion: "Salimos a las calles con toda la comparsa.",
-    },
-];
+// fecha: año-mes-día. hora y lugar son opcionales: si no los sabes, bórralos.
+// Ejemplo:
+//    {
+//        fecha: "2027-02-05",
+//        titulo: "Coronación de la reina",
+//        hora: "21:00",
+//        lugar: "Plaza principal de Montero",
+//        descripcion: "Coronamos a la reina del carnaval de Montero.",
+//    },
+const actividades = [];
+
+// Adonde lleva el aviso mientras no hay fechas
+const grupoFacebook = "https://www.facebook.com/groups/229197970433723";
 
 const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
@@ -74,9 +55,31 @@ const ordenadas = [...actividades].sort((a, b) => a.fecha.localeCompare(b.fecha)
 const proximas = ordenadas.filter((a) => a.fecha >= hoy);
 const pasadas = ordenadas.filter((a) => a.fecha < hoy).reverse();
 
+function avisoSinFechas() {
+    const aviso = document.createElement("a");
+    aviso.className = "aviso-reina aparecer";
+    aviso.href = grupoFacebook;
+    aviso.target = "_blank";
+    aviso.rel = "noopener";
+    aviso.innerHTML = `
+        <span class="aviso-corona" aria-hidden="true">📅</span>
+        <span>
+            <span class="proximamente">Pronto publicaremos las fechas</span>
+            <span class="aviso-nota">Entérate primero en nuestro grupo de Facebook</span>
+        </span>
+        <span class="aviso-flecha" aria-hidden="true">→</span>`;
+    return aviso;
+}
+
 function llenar(id, lista) {
     const ul = document.getElementById(id);
     if (!ul) return;
+    if (lista.length === 0 && id === "proximas") {
+        const aviso = avisoSinFechas();
+        ul.replaceWith(aviso);
+        animarAlBajar([aviso]);
+        return;
+    }
     if (lista.length === 0) {
         ul.closest("section").hidden = true;
         return;
