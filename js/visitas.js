@@ -187,6 +187,14 @@ async function mostrarVisitas() {
         ...(datos.paginas[rutaVisitas(seccion.ruta)] ?? { visitas: 0, personas: 0 }),
     }));
 
+    // Páginas que no están en el menú (como esta de Visitas) también suman, para que la lista cuadre con el gráfico
+    const delMenu = new Set(secciones.map((seccion) => rutaVisitas(seccion.ruta)));
+    const nombresExtra = { "/visitas/": "Visitas" };
+    for (const [ruta, cifras] of Object.entries(datos.paginas)) {
+        if (delMenu.has(ruta) || !cifras?.visitas) continue;
+        resultados.push({ nombre: nombresExtra[ruta] ?? ruta, ruta, ...cifras });
+    }
+
     const filas = resultados.sort((a, b) => b.visitas - a.visitas);
     const total = filas.reduce((suma, r) => suma + r.visitas, 0);
     const maximo = Math.max(1, ...filas.map((r) => r.visitas));
