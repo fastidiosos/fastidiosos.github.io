@@ -1048,8 +1048,8 @@ main {
     }
 }
 
-/* Menú en una sola fila, sin botón (con 6 secciones necesita más ancho) */
-@media (min-width: 64rem) {
+/* Menú en una sola fila, sin botón (con 8 secciones necesita más ancho) */
+@media (min-width: 72rem) {
     .boton-menu {
         display: none;
     }
@@ -1066,6 +1066,12 @@ main {
         flex-basis: auto;
         gap: 0.25rem;
         padding: 0;
+    }
+
+    .enlaces a {
+        padding-inline: 0.55rem;
+        font-size: 0.95rem;
+        white-space: nowrap;
     }
 
     .enlaces a[aria-current="page"] {
@@ -1829,4 +1835,115 @@ body:has(.evento-dialogo[open]) {
     margin: 0.75rem 0 0;
     color: var(--texto-suave);
     font-size: 0.85rem;
+}
+
+/* Vestimenta */
+.prendas {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 64rem;
+    margin-inline: auto;
+}
+
+.prenda {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--sombra);
+}
+
+.prenda-pronto {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.25rem;
+    aspect-ratio: 4 / 3;
+    background: var(--rojo-suave);
+}
+
+.prenda-icono {
+    font-size: 2.5rem;
+}
+
+.prenda-interrogacion {
+    color: var(--rojo);
+    font: 800 4.5rem / 1 var(--titulos);
+}
+
+.prenda-foto {
+    display: block;
+    background: #f1f1f1;
+}
+
+.prenda-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.prenda-foto:hover img {
+    transform: scale(1.02);
+}
+
+.prenda-texto {
+    padding: 1.1rem 1.25rem 1.4rem;
+}
+
+.prenda-texto h2 {
+    margin: 0.4rem 0 0.35rem;
+    color: var(--texto);
+    font: 800 1.35rem / 1.2 var(--titulos);
+}
+
+.prenda-texto p {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.prenda-estado {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--rojo-suave);
+    color: var(--rojo);
+    font: 700 0.75rem / 1.4 var(--titulos);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.prenda-estado.listo {
+    background: var(--verde-suave);
+    color: var(--verde);
+}
+
+/* En pantallas anchas: la casaca disponible arriba y grande, las que vienen debajo lado a lado */
+@media (min-width: 48rem) {
+    .prendas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .prenda-destacada {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        grid-template-columns: 3fr 2fr;
+        align-items: center;
+    }
+
+    .prenda-destacada .prenda-texto {
+        padding: 2rem;
+    }
+
+    .prenda-destacada h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Las que vienen, de a tres en pantallas grandes */
+@media (min-width: 60rem) {
+    .prendas {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
