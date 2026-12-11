@@ -61,7 +61,7 @@ function crearMenu() {
 // Contador de visitas propio, en Cloudflare (código en la carpeta cloudflare/).
 // Pega aquí la dirección del Worker, por ejemplo "https://fastidiosos-api.tu-cuenta.workers.dev".
 // Mientras esté vacía, la página no cuenta visitas.
-const apiVisitas = "";
+const apiVisitas = "https://fastidiosos-api.ruddypazd.workers.dev";
 
 // "/integrantes/index.html" y "/integrantes" cuentan como "/integrantes/"
 function rutaVisitas(ruta) {
