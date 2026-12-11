@@ -372,7 +372,7 @@ async function mostrarVisitas() {
         lista.append(item);
     }
 
-    const desde = datos.desde ? new Date(`${datos.desde.replace(" ", "T")}Z`).toLocaleDateString("es-BO", { dateStyle: "long" }) : null;
+    const desde = datos.desde ? new Date(datos.desde.length === 10 ? `${datos.desde}T12:00:00Z` : `${datos.desde.replace(" ", "T")}Z`).toLocaleDateString("es-BO", { dateStyle: "long", timeZone: "America/La_Paz" }) : null;
     const nota = crear("p", "visitas-nota", `${desde ? `Cuenta desde el ${desde}. ` : ""}Las cifras están al día.`);
     const partes = [resumen];
     if (Array.isArray(datos.dias)) partes.push(crearGrafico(datos.dias, datos.hoy ?? new Date().toISOString().slice(0, 10), caja.clientWidth - 34));

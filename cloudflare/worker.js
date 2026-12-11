@@ -3,7 +3,7 @@
 //   POST /visita   cuerpo {"ruta": "/integrantes/", "nueva": true}
 //                  suma una visita a esa página ("nueva" suma también una persona)
 //                  y responde {"ruta", "visitas", "personas"}
-//   GET  /visitas  responde {"paginas": {"/": {"visitas", "personas"}, ...}, "total", "desde",
+//   GET  /visitas  responde {"paginas": {"/": {"visitas", "personas"}, ...}, "total", "desde" (día),
 //                  "hoy", "dias": [{"dia": "2026-12-10", "visitas", "personas"}, ...]  (últimos 60 días),
 //                  "reportes": {"origen": [{"valor": "Facebook", "visitas"}, ...], "pais", "ciudad",
 //                               "dispositivo", "sistema", "navegador", "hora"}}  (últimos 30 días)
@@ -163,7 +163,11 @@ async function sumarVisita(peticion, env, origen) {
 async function listarVisitas(env, origen) {
     // Las tres lecturas van juntas, así ven exactamente las mismas visitas y los números cuadran
     const [{ results }, { results: dias }, { results: detalle }] = await env.DB.batch([
-        env.DB.prepare("SELECT ruta, visitas, personas, desde FROM visitas ORDER BY visitas DESC"),
+        // Los totales por página salen de la misma tabla por día que el gráfico: así cuadran siempre
+        env.DB.prepare(
+            `SELECT ruta, SUM(visitas) AS visitas, SUM(personas) AS personas, MIN(dia) AS desde
+             FROM visitas_dia GROUP BY ruta ORDER BY visitas DESC`
+        ),
         env.DB.prepare(
             `SELECT dia, SUM(visitas) AS visitas, SUM(personas) AS personas FROM visitas_dia
              WHERE dia >= date('now', '${HORA_BOLIVIA}', '-59 days')
