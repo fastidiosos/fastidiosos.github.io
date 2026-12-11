@@ -1,0 +1,11 @@
+# Solo hace falta si se publica con la línea de comandos (npx wrangler deploy).
+# Con el panel web de Cloudflare no se usa: ver cloudflare/LEEME.md.
+name = "fastidiosos-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fastidiosos-visitas"
+# Pega aquí el "Database ID" que muestra Cloudflare al crear la base
+database_id = "PEGAR-AQUI-EL-ID"

@@ -18,8 +18,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/index.css">
-    <link rel="stylesheet" href="/tema-carnaval.css">
+    <link rel="stylesheet" href="/index.css?v=12">
+    <link rel="stylesheet" href="/tema-carnaval.css?v=12">
     <!-- Si la persona eligió el tema carnavalero, se aplica antes de mostrar la página -->
     <script>
         if (localStorage.getItem("tema") === "carnaval") document.documentElement.classList.add("tema-carnaval");
@@ -33,7 +33,7 @@
             <h1 class="cinta"><span>Visitas</span></h1>
         </header>
 
-        <!-- Los números vienen de GoatCounter; los arma js/visitas.js -->
+        <!-- Los números vienen del contador en Cloudflare (carpeta cloudflare/); los arma js/visitas.js -->
         <section class="contenido">
             <div id="visitas" class="visitas">
                 <p class="visitas-cargando">Cargando visitas…</p>
@@ -41,7 +41,7 @@
         </section>
     </main>
 
-    <script src="/js/comun.js"></script>
-    <script src="/js/visitas.js"></script>
+    <script src="/js/comun.js?v=15"></script>
+    <script src="/js/visitas.js?v=15"></script>
 </body>
 </html>
