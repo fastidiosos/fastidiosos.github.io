@@ -91,7 +91,7 @@ function contarVisitas() {
     const ruta = rutaVisitas(location.pathname);
 
     // La primera vez que este navegador abre la página, cuenta también como persona nueva
-    const clave = `visto:${ruta}`;
+    const clave = `visto2:${ruta}`; // "visto2" desde que se reiniciaron los contadores
     const nueva = !localStorage.getItem(clave);
     if (nueva) localStorage.setItem(clave, "1");
 
