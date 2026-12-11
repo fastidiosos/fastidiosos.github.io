@@ -1463,3 +1463,50 @@ html.tema-carnaval {
 .tema-carnaval :is(.visitas-nota, .visitas-cargando) {
     color: rgb(246 236 212 / 0.7);
 }
+
+/* Gráfico de visitas por día en el tema carnavalero */
+.tema-carnaval .grafico-dias {
+    border-color: rgb(227 185 89 / 0.45);
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.75), rgb(38 6 13 / 0.75));
+}
+
+.tema-carnaval .grafico-titulo {
+    color: var(--oro);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .grafico-subtitulo,
+.tema-carnaval .grafico-tabla summary {
+    color: rgb(246 236 212 / 0.75);
+    font-family: "Alegreya Sans", system-ui, sans-serif;
+}
+
+.tema-carnaval .grafico-guia {
+    stroke: rgb(246 236 212 / 0.12);
+}
+
+.tema-carnaval .grafico-base {
+    stroke: rgb(246 236 212 / 0.3);
+}
+
+.tema-carnaval .grafico-eje {
+    fill: rgb(246 236 212 / 0.7);
+}
+
+.tema-carnaval .grafico-valor {
+    fill: var(--marfil);
+}
+
+.tema-carnaval .grafico-barra {
+    fill: var(--oro);
+}
+
+.tema-carnaval .grafico-aviso {
+    background: var(--marfil);
+    color: var(--granate-hondo);
+}
+
+.tema-carnaval .grafico-tabla th,
+.tema-carnaval .grafico-tabla td {
+    border-color: rgb(246 236 212 / 0.15);
+}

@@ -3,12 +3,16 @@
 //   POST /visita   cuerpo {"ruta": "/integrantes/", "nueva": true}
 //                  suma una visita a esa página ("nueva" suma también una persona)
 //                  y responde {"ruta", "visitas", "personas"}
-//   GET  /visitas  responde {"paginas": {"/": {"visitas", "personas"}, ...}, "total", "desde"}
+//   GET  /visitas  responde {"paginas": {"/": {"visitas", "personas"}, ...}, "total", "desde",
+//                  "hoy", "dias": [{"dia": "2026-12-10", "visitas", "personas"}, ...]}  (últimos 60 días)
 //
 // Necesita la base D1 conectada con el nombre DB (ver cloudflare/LEEME.md).
 
 // Páginas desde las que se aceptan visitas
 const ORIGENES = ["https://fastidiosos.github.io", "http://localhost:8123"];
+
+// Bolivia está en UTC-4 todo el año: los días se cuentan en esa hora
+const HORA_BOLIVIA = "-4 hours";
 
 // Solo rutas cortas del sitio, como "/", "/historia/" o "/carnaval-2027/"
 const RUTA_VALIDA = /^\/([a-z0-9-]{1,40}\/)?$/;
@@ -17,6 +21,11 @@ function normalizarRuta(ruta) {
     let limpia = String(ruta || "/").toLowerCase().split(/[?#]/)[0].replace(/index\.html$/, "");
     if (!limpia.endsWith("/")) limpia += "/";
     return RUTA_VALIDA.test(limpia) ? limpia : null;
+}
+
+// Fecha de hoy en Bolivia, como "2026-12-10"
+function diaBolivia() {
+    return new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 function cabeceras(origen) {
@@ -50,15 +59,19 @@ async function sumarVisita(peticion, env, origen) {
     if (!ruta) return responder({ error: "ruta inválida" }, origen, 400);
 
     const persona = cuerpo.nueva === true ? 1 : 0;
-    const fila = await env.DB.prepare(
-        `INSERT INTO visitas (ruta, visitas, personas) VALUES (?1, 1, ?2)
-         ON CONFLICT(ruta) DO UPDATE SET visitas = visitas + 1, personas = personas + ?2
-         RETURNING ruta, visitas, personas`
-    )
-        .bind(ruta, persona)
-        .first();
+    const [total] = await env.DB.batch([
+        env.DB.prepare(
+            `INSERT INTO visitas (ruta, visitas, personas) VALUES (?1, 1, ?2)
+             ON CONFLICT(ruta) DO UPDATE SET visitas = visitas + 1, personas = personas + ?2
+             RETURNING ruta, visitas, personas`
+        ).bind(ruta, persona),
+        env.DB.prepare(
+            `INSERT INTO visitas_dia (dia, ruta, visitas, personas) VALUES (date('now', '${HORA_BOLIVIA}'), ?1, 1, ?2)
+             ON CONFLICT(dia, ruta) DO UPDATE SET visitas = visitas + 1, personas = personas + ?2`
+        ).bind(ruta, persona),
+    ]);
 
-    return responder(fila, origen);
+    return responder(total.results[0], origen);
 }
 
 async function listarVisitas(env, origen) {
@@ -71,7 +84,13 @@ async function listarVisitas(env, origen) {
         total += fila.visitas;
         if (!desde || fila.desde < desde) desde = fila.desde;
     }
-    return responder({ paginas, total, desde }, origen);
+    const { results: dias } = await env.DB.prepare(
+        `SELECT dia, SUM(visitas) AS visitas, SUM(personas) AS personas FROM visitas_dia
+         WHERE dia >= date('now', '${HORA_BOLIVIA}', '-59 days')
+         GROUP BY dia ORDER BY dia`
+    ).all();
+
+    return responder({ paginas, total, desde, hoy: diaBolivia(), dias }, origen);
 }
 
 export default {
