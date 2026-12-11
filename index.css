@@ -1940,3 +1940,10 @@ body:has(.evento-dialogo[open]) {
         font-size: 1.8rem;
     }
 }
+
+/* Las que vienen, de a tres en pantallas grandes */
+@media (min-width: 60rem) {
+    .prendas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
