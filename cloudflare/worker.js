@@ -161,7 +161,20 @@ async function sumarVisita(peticion, env, origen) {
 }
 
 async function listarVisitas(env, origen) {
-    const { results } = await env.DB.prepare("SELECT ruta, visitas, personas, desde FROM visitas ORDER BY visitas DESC").all();
+    // Las tres lecturas van juntas, así ven exactamente las mismas visitas y los números cuadran
+    const [{ results }, { results: dias }, { results: detalle }] = await env.DB.batch([
+        env.DB.prepare("SELECT ruta, visitas, personas, desde FROM visitas ORDER BY visitas DESC"),
+        env.DB.prepare(
+            `SELECT dia, SUM(visitas) AS visitas, SUM(personas) AS personas FROM visitas_dia
+             WHERE dia >= date('now', '${HORA_BOLIVIA}', '-59 days')
+             GROUP BY dia ORDER BY dia`
+        ),
+        env.DB.prepare(
+            `SELECT tipo, valor, SUM(visitas) AS visitas FROM visitas_detalle
+             WHERE dia >= date('now', '${HORA_BOLIVIA}', '-29 days')
+             GROUP BY tipo, valor ORDER BY visitas DESC`
+        ),
+    ]);
     const paginas = {};
     let total = 0;
     let desde = null;
@@ -170,17 +183,7 @@ async function listarVisitas(env, origen) {
         total += fila.visitas;
         if (!desde || fila.desde < desde) desde = fila.desde;
     }
-    const { results: dias } = await env.DB.prepare(
-        `SELECT dia, SUM(visitas) AS visitas, SUM(personas) AS personas FROM visitas_dia
-         WHERE dia >= date('now', '${HORA_BOLIVIA}', '-59 days')
-         GROUP BY dia ORDER BY dia`
-    ).all();
 
-    const { results: detalle } = await env.DB.prepare(
-        `SELECT tipo, valor, SUM(visitas) AS visitas FROM visitas_detalle
-         WHERE dia >= date('now', '${HORA_BOLIVIA}', '-29 days')
-         GROUP BY tipo, valor ORDER BY visitas DESC`
-    ).all();
     const reportes = Object.fromEntries(REPORTES.map((tipo) => [tipo, []]));
     for (const fila of detalle) reportes[fila.tipo]?.push({ valor: fila.valor, visitas: fila.visitas });
 

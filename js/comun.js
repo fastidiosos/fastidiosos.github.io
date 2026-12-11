@@ -88,7 +88,7 @@ function dominioAnterior() {
 }
 
 function contarVisitas() {
-    if (!apiVisitas) return;
+    if (!apiVisitas) return Promise.resolve();
     const ruta = rutaVisitas(location.pathname);
 
     // La primera vez que este navegador abre la página, cuenta también como persona nueva
@@ -96,7 +96,7 @@ function contarVisitas() {
     const nueva = !localStorage.getItem(clave);
     if (nueva) localStorage.setItem(clave, "1");
 
-    fetch(`${apiVisitas}/visita`, {
+    return fetch(`${apiVisitas}/visita`, {
         method: "POST",
         // text/plain evita una consulta previa extra del navegador
         headers: { "Content-Type": "text/plain" },
@@ -288,7 +288,8 @@ if (conMouse && !sinMovimiento) {
 
 crearMenu();
 crearPie();
-contarVisitas();
+// La página de Visitas espera a que se cuente esta visita antes de leer los números, así todo cuadra
+const visitaContada = contarVisitas();
 aplicarTema(temaGuardado());
 activarBotonTema();
 animarAlBajar(document.querySelectorAll(".aparecer"));
