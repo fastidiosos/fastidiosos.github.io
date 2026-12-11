@@ -1107,9 +1107,15 @@ html.tema-carnaval {
     }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 72rem) {
 .tema-carnaval .boton-menu {
         display: none;
+    }
+
+.tema-carnaval .enlaces a {
+        padding-inline: 0.5rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
     }
 
 .tema-carnaval .enlaces,
@@ -1542,4 +1548,48 @@ html.tema-carnaval {
 
 .tema-carnaval .reporte-barra span {
     background: var(--oro);
+}
+
+/* Vestimenta en el tema carnavalero */
+.tema-carnaval .prenda {
+    border-color: rgb(227 185 89 / 0.45);
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.8), rgb(38 6 13 / 0.85));
+}
+
+.tema-carnaval .prenda-pronto {
+    background:
+        repeating-conic-gradient(from 0deg at 50% 45%, rgb(227 185 89 / 0.08) 0 10deg, transparent 10deg 20deg),
+        radial-gradient(circle at 50% 40%, var(--granate), var(--granate-hondo));
+}
+
+.tema-carnaval .prenda-icono {
+    animation: flotar-c 4s ease-in-out infinite;
+}
+
+.tema-carnaval .prenda-interrogacion {
+    background: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 900;
+}
+
+.tema-carnaval .prenda-texto h2 {
+    color: var(--oro);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .prenda-texto p {
+    color: rgb(246 236 212 / 0.85);
+}
+
+.tema-carnaval .prenda-estado {
+    background: rgb(227 185 89 / 0.15);
+    color: var(--oro);
+    font-family: "Alegreya Sans", system-ui, sans-serif;
+}
+
+.tema-carnaval .prenda-estado.listo {
+    background: rgb(16 122 70 / 0.3);
+    color: #9ee6bd;
 }
