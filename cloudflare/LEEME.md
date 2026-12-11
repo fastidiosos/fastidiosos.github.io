@@ -34,6 +34,13 @@ El gráfico de visitas por día necesita una tabla más. Si la base se creó ant
 
 Hazlo en ese orden: si se publica el Worker nuevo antes de crear la tabla, las visitas no se cuentan hasta que exista.
 
+## Activar los reportes (de dónde llegan, país, celular...)
+
+1. En **D1 → fastidiosos-visitas → Console**, pega [`agregar-reportes.sql`](agregar-reportes.sql) y pulsa **Execute**. Hazlo **una sola vez**.
+2. En el Worker, **Edit code**, reemplaza todo por el nuevo [`worker.js`](worker.js) y pulsa **Deploy**.
+
+Igual que antes, primero la tabla y después el Worker. Los reportes empiezan a llenarse desde ese momento: las visitas anteriores no tienen estos datos.
+
 ## Publicarlo con la línea de comandos (opcional)
 
 ```sh
@@ -46,5 +53,6 @@ npx wrangler deploy
 ## Qué guarda
 
 Una fila por página con el total de visitas y de personas, y otra por día y página (hora de Bolivia) para el gráfico: la primera vez que un navegador abre una página, cuenta como persona nueva.
+Para los reportes guarda, por día, cuántas visitas hubo de cada origen (Facebook, Google, WhatsApp...), país y ciudad aproximados (los da Cloudflare), tipo de dispositivo, sistema, navegador y hora. Son solo totales: no se puede saber qué visita hizo cada persona.
 No guarda direcciones IP, cookies ni datos personales.
 El Worker solo acepta visitas que vienen de `https://fastidiosos.github.io`.
