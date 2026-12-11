@@ -318,6 +318,7 @@ function crear(etiqueta, clase, texto) {
 
 async function mostrarVisitas() {
     const caja = document.getElementById("visitas");
+    await visitaContada;
     const datos = await leerVisitas();
 
     if (!datos?.paginas) {
