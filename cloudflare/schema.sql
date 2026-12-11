@@ -5,3 +5,12 @@ CREATE TABLE IF NOT EXISTS visitas (
     personas INTEGER NOT NULL DEFAULT 0,
     desde TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Visitas por día (hora de Bolivia), para el gráfico de la página de Visitas.
+CREATE TABLE IF NOT EXISTS visitas_dia (
+    dia TEXT NOT NULL,
+    ruta TEXT NOT NULL,
+    visitas INTEGER NOT NULL DEFAULT 0,
+    personas INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (dia, ruta)
+);

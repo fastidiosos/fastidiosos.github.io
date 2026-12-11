@@ -24,6 +24,16 @@ No usa servicios de estadísticas de terceros, así que los bloqueadores del cel
    - Para probarla, abre esa dirección seguida de `/visitas`. Debe mostrar `{"paginas":{},"total":0,"desde":null}`.
    - Pega la dirección en `js/comun.js`, en `const apiVisitas = "";`.
 
+## Actualizar a visitas por día (si la base ya existía)
+
+El gráfico de visitas por día necesita una tabla más. Si la base se creó antes de esta versión:
+
+1. En **D1 → fastidiosos-visitas → Console**, pega [`agregar-visitas-por-dia.sql`](agregar-visitas-por-dia.sql) y pulsa **Execute**.
+   Crea la tabla y pasa a ella las visitas que ya estaban contadas. Hazlo **una sola vez**.
+2. En el Worker, **Edit code**, reemplaza todo por el nuevo [`worker.js`](worker.js) y pulsa **Deploy**.
+
+Hazlo en ese orden: si se publica el Worker nuevo antes de crear la tabla, las visitas no se cuentan hasta que exista.
+
 ## Publicarlo con la línea de comandos (opcional)
 
 ```sh
@@ -35,6 +45,6 @@ npx wrangler deploy
 
 ## Qué guarda
 
-Una fila por página con el total de visitas y de personas: la primera vez que un navegador abre una página, cuenta como persona nueva.
+Una fila por página con el total de visitas y de personas, y otra por día y página (hora de Bolivia) para el gráfico: la primera vez que un navegador abre una página, cuenta como persona nueva.
 No guarda direcciones IP, cookies ni datos personales.
 El Worker solo acepta visitas que vienen de `https://fastidiosos.github.io`.
