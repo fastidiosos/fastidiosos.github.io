@@ -77,6 +77,15 @@ function mostrarVisitasPie(visitas) {
     caja.hidden = false;
 }
 
+// Solo el dominio de la página anterior (por ejemplo "m.facebook.com"), para el reporte "De dónde llegan"
+function dominioAnterior() {
+    try {
+        return document.referrer ? new URL(document.referrer).hostname : "";
+    } catch {
+        return "";
+    }
+}
+
 function contarVisitas() {
     if (!apiVisitas) return;
     const ruta = rutaVisitas(location.pathname);
@@ -90,7 +99,7 @@ function contarVisitas() {
         method: "POST",
         // text/plain evita una consulta previa extra del navegador
         headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ ruta, nueva }),
+        body: JSON.stringify({ ruta, nueva, de: dominioAnterior() }),
         keepalive: true,
     })
         .then((respuesta) => (respuesta.ok ? respuesta.json() : null))

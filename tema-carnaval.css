@@ -1510,3 +1510,36 @@ html.tema-carnaval {
 .tema-carnaval .grafico-tabla td {
     border-color: rgb(246 236 212 / 0.15);
 }
+
+/* Más reportes de visitas en el tema carnavalero */
+.tema-carnaval .reportes-titulo {
+    color: var(--oro);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval :is(.reportes-subtitulo, .reporte-subtitulo, .reporte-vacio, .reporte-numero) {
+    color: rgb(246 236 212 / 0.75);
+    font-family: "Alegreya Sans", system-ui, sans-serif;
+}
+
+.tema-carnaval .reporte {
+    border-color: rgb(227 185 89 / 0.45);
+    background: linear-gradient(160deg, rgb(74 13 24 / 0.75), rgb(38 6 13 / 0.75));
+}
+
+.tema-carnaval .reporte-titulo {
+    color: var(--oro);
+    font-family: var(--titulos);
+}
+
+.tema-carnaval .reporte-nombre {
+    color: var(--marfil);
+}
+
+.tema-carnaval .reporte-barra {
+    background: rgb(0 0 0 / 0.35);
+}
+
+.tema-carnaval .reporte-barra span {
+    background: var(--oro);
+}
