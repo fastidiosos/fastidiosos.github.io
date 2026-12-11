@@ -58,35 +58,43 @@ function crearMenu() {
     document.body.prepend(cabecera);
 }
 
-// Contador de visitas con GoatCounter (panel: https://ruddypazdem.goatcounter.com)
-const panelVisitas = "https://ruddypazdem.goatcounter.com";
-// Sin "start", GoatCounter da un total que tarda horas en actualizarse; con él, el número es al día.
-const desdeVisitas = "2026-12-01";
+// Contador de visitas propio, en Cloudflare (código en la carpeta cloudflare/).
+// Pega aquí la dirección del Worker, por ejemplo "https://fastidiosos-api.tu-cuenta.workers.dev".
+// Mientras esté vacía, la página no cuenta visitas.
+const apiVisitas = "https://fastidiosos-api.ruddypazd.workers.dev";
 
-// GoatCounter guarda las rutas sin la barra final: "/integrantes", no "/integrantes/"
-function rutaGoatcounter(ruta) {
-    const limpia = (ruta || "/").replace(/index\.html$/, "").replace(/\/+$/, "");
-    return limpia || "/";
+// "/integrantes/index.html" y "/integrantes" cuentan como "/integrantes/"
+function rutaVisitas(ruta) {
+    let limpia = (ruta || "/").replace(/index\.html$/, "");
+    if (!limpia.endsWith("/")) limpia += "/";
+    return limpia;
+}
+
+function mostrarVisitasPie(visitas) {
+    const caja = document.querySelector(".pie-visitas");
+    if (!caja || !visitas) return;
+    caja.innerHTML = ` · <a href="/visitas/">👁 ${visitas} ${visitas === 1 ? "visita" : "visitas"}</a>`;
+    caja.hidden = false;
 }
 
 function contarVisitas() {
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "//gc.zgo.at/count.js";
-    script.dataset.goatcounter = `${panelVisitas}/count`;
-    document.head.append(script);
+    if (!apiVisitas) return;
+    const ruta = rutaVisitas(location.pathname);
 
-    // Número público de visitas de esta página, en el pie.
-    // Si GoatCounter no lo permite o falla, simplemente no se muestra.
-    const ruta = encodeURIComponent(rutaGoatcounter(location.pathname));
-    fetch(`${panelVisitas}/counter/${ruta}.json?start=${desdeVisitas}`)
+    // La primera vez que este navegador abre la página, cuenta también como persona nueva
+    const clave = `visto:${ruta}`;
+    const nueva = !localStorage.getItem(clave);
+    if (nueva) localStorage.setItem(clave, "1");
+
+    fetch(`${apiVisitas}/visita`, {
+        method: "POST",
+        // text/plain evita una consulta previa extra del navegador
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ ruta, nueva }),
+        keepalive: true,
+    })
         .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
-        .then((datos) => {
-            const visitas = document.querySelector(".pie-visitas");
-            if (!datos?.count || !visitas) return;
-            visitas.innerHTML = ` · <a href="/visitas/">👁 ${datos.count} ${datos.count === "1" ? "visita" : "visitas"}</a>`;
-            visitas.hidden = false;
-        })
+        .then((datos) => mostrarVisitasPie(datos?.visitas))
         .catch(() => {});
 }
 
