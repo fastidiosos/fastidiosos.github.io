@@ -27,12 +27,11 @@ const actividades = [
         lugar: "Plaza de La Floresta",
     },
     {
-        fecha: "2026-12-18",
+        fecha: "2026-12-19",
         titulo: "Presentación oficial de la Reina del Carnaval 2027",
         organizador: "AMCC, Comparsa Coronadora y Bora Bora",
         hora: "21:00",
         lugar: "Bora Bora",
-        tentativa: true,
         destacada: true,
     },
     {
