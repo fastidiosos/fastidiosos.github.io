@@ -1,0 +1,620 @@
+/* Tema "Coronadores 2027": el tema principal, hecho con los colores del logo del Carnaval 2027
+   (rojo, blanco y dorado, máscaras, corona, banderines, serpentinas y confeti).
+   Está activo cuando <html> tiene la clase "tema-coronadores". Lo eligen el <head> de cada página
+   y el botón "Tema" del menú (js/comun.js). La decoración (banderines, confeti, serpentinas,
+   fuegos artificiales) la agrega js/comun.js con la clase "decoracion-tema". */
+
+html.tema-coronadores {
+    --rojo: #c8102e;
+    --rojo-hondo: #8e0a1e;
+    --rojo-noche: #5a0612;
+    --rojo-suave: #fdecee;
+    /* En este tema el "verde" del sitio pasa a ser dorado, como en el logo */
+    --verde: #8a6100;
+    --verde-oscuro: var(--rojo-noche);
+    --verde-suave: #fbf1d6;
+    --dorado: #e0b13a;
+    --oro: linear-gradient(180deg, #fff1b8 0%, #f2c94c 40%, #c8961c 60%, #f5d77a 100%);
+    --texto: #2a1215;
+    --texto-suave: #6b4a4e;
+    --fondo: #fffaf3;
+    --fondo-alterno: #fbf1e4;
+    --borde: #f0d9c4;
+    --sombra: 0 1px 2px rgb(90 6 18 / 0.06), 0 6px 18px rgb(90 6 18 / 0.08);
+    --letras-fiesta: "Rye", "Georgia", serif;
+}
+
+/* Fondo crema con un patrón suave de rombos, como un papel de fiesta */
+.tema-coronadores body {
+    background-color: var(--fondo);
+    background-image:
+        radial-gradient(circle at 20% 30%, rgb(224 177 58 / 0.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 80%, rgb(200 16 46 / 0.12) 0 2px, transparent 3px);
+    background-size: 120px 120px, 160px 160px;
+}
+
+/* --- Menú --- */
+.tema-coronadores .barra {
+    border-bottom: 0;
+    background: rgb(255 250 243 / 0.95);
+}
+
+.tema-coronadores .barra::before {
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--rojo) 0 24px, #fff 24px 48px);
+}
+
+.tema-coronadores .marca {
+    color: var(--rojo);
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+    text-shadow: 1px 1px 0 #f2c94c;
+}
+
+.tema-coronadores .marca img {
+    mix-blend-mode: normal;
+    width: 46px;
+    height: 46px;
+    filter: drop-shadow(0 2px 3px rgb(90 6 18 / 0.25));
+    transition: transform 0.3s ease;
+}
+
+.tema-coronadores .marca:hover img {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+.tema-coronadores .boton-tema {
+    border: 2px solid #c8961c;
+    background: var(--oro);
+    color: var(--rojo-noche);
+}
+
+.tema-coronadores .boton-tema:hover {
+    border-color: var(--rojo);
+    color: var(--rojo-noche);
+}
+
+.tema-coronadores .enlaces a:hover {
+    background: var(--rojo-suave);
+}
+
+/* Guirnalda de banderines rojos y blancos bajo el menú */
+.tema-coronadores .guirnalda {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    height: 22px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tema-coronadores .guirnalda::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #c8961c;
+}
+
+.tema-coronadores .guirnalda i {
+    flex: none;
+    width: 22px;
+    height: 20px;
+    margin-inline: 6px;
+    background: var(--rojo);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0;
+    animation: mecer 2.6s ease-in-out infinite;
+    animation-delay: calc(var(--n) * -0.23s);
+}
+
+.tema-coronadores .guirnalda i:nth-child(even) {
+    background: #fff;
+    filter: drop-shadow(0 1px 0 #e8c3c9);
+}
+
+.tema-coronadores .guirnalda i:nth-child(5n) {
+    background: #e0b13a;
+}
+
+@keyframes mecer {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+
+/* --- Portada de Inicio: banda roja de lado a lado con rayos que giran --- */
+.tema-coronadores .portada {
+    position: relative;
+    isolation: isolate;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    color: #fff;
+}
+
+.tema-coronadores .portada::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -2;
+    background:
+        radial-gradient(ellipse 60% 70% at 50% 40%, #d61a35 0%, var(--rojo) 35%, var(--rojo-hondo) 75%, var(--rojo-noche) 100%);
+    box-shadow: inset 0 -6px 0 #c8961c;
+}
+
+/* Borde de abajo con picos, como los banderines */
+.tema-coronadores .portada::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    bottom: -14px;
+    z-index: -1;
+    height: 14px;
+    background: conic-gradient(from -45deg at 50% 100%, #c8961c 90deg, transparent 0) 0 0 / 28px 14px;
+}
+
+.tema-coronadores .logo {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Rayos de sol detrás del logo */
+.tema-coronadores .logo::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: 150%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgb(255 236 170 / 0.45) 0%, rgb(255 236 170 / 0.12) 35%, transparent 62%),
+        repeating-conic-gradient(rgb(255 255 255 / 0.09) 0 8deg, transparent 8deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%);
+    mask: radial-gradient(circle, #000 30%, transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: girar 60s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: translate(-50%, -50%) rotate(1turn); }
+}
+
+.tema-coronadores .logo img {
+    mix-blend-mode: normal;
+    width: min(100%, 32rem);
+    filter: drop-shadow(0 0 18px rgb(255 255 255 / 0.35)) drop-shadow(0 14px 24px rgb(40 0 6 / 0.45));
+}
+
+/* Destellos ✦ que titilan alrededor del logo, y uno grande sobre la corona */
+.tema-coronadores .fuegos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.tema-coronadores .destello {
+    position: absolute;
+    color: #ffe9a3;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    line-height: 1;
+    text-shadow: 0 0 10px #fff2c2;
+    transform: translate(-50%, -50%);
+    animation: titilar 2.4s ease-in-out infinite;
+}
+
+.tema-coronadores .destello-corona {
+    color: #fff;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    text-shadow: 0 0 12px #fff, 0 0 26px #ffd75e;
+    animation-duration: 3s;
+}
+
+@keyframes titilar {
+    0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+    45%, 55% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(90deg); }
+}
+
+/* Fuegos artificiales: chispas que salen de un punto y se apagan */
+.tema-coronadores .fuego {
+    position: absolute;
+    width: 0;
+    height: 0;
+    animation: estallar 4.8s ease-out infinite;
+}
+
+.tema-coronadores .fuego b {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe08a;
+    box-shadow: 0 0 6px #ffd75e;
+    transform: rotate(var(--a)) translateY(0);
+    animation: inherit;
+    animation-name: chispa;
+}
+
+.tema-coronadores .fuego b:nth-child(odd) {
+    background: #fff;
+}
+
+@keyframes estallar {
+    0% { opacity: 0; }
+    4% { opacity: 1; }
+    40%, 100% { opacity: 0; }
+}
+
+@keyframes chispa {
+    0% { transform: rotate(var(--a)) translateY(0) scale(1); }
+    40%, 100% { transform: rotate(var(--a)) translateY(-56px) scale(0.3); }
+}
+
+/* Textos de la portada en blanco y dorado */
+.tema-coronadores .portada .etiqueta {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--oro);
+    color: var(--rojo-noche);
+}
+
+.tema-coronadores .historia h1 {
+    color: #fff;
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+    font-size: clamp(2rem, 7vw, 3.1rem);
+    letter-spacing: 0.01em;
+    text-shadow: 0 3px 0 var(--rojo-noche), 0 6px 14px rgb(0 0 0 / 0.3);
+}
+
+/* Parte destacada en dorado con un brillo que pasa */
+.tema-coronadores .portada .brillo,
+.tema-coronadores .encabezado .brillo {
+    background: linear-gradient(100deg, #f2c94c 0%, #f2c94c 40%, #fff8dc 50%, #f2c94c 60%, #f2c94c 100%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 3px 0 var(--rojo-noche));
+    animation: brillar 4s ease-in-out infinite;
+}
+
+@keyframes brillar {
+    0% { background-position: 100% 0; }
+    60%, 100% { background-position: -50% 0; }
+}
+
+.tema-coronadores .historia p {
+    color: rgb(255 255 255 / 0.9);
+}
+
+.tema-coronadores .portada .boton {
+    border-color: #c8961c;
+    background: var(--oro);
+    color: var(--rojo-noche);
+    box-shadow: 0 4px 0 #8a6100;
+}
+
+.tema-coronadores .portada .boton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8a6100;
+}
+
+.tema-coronadores .portada .boton-claro {
+    border-color: #fff;
+    background: transparent;
+    color: #fff;
+    box-shadow: none;
+}
+
+.tema-coronadores .portada .boton-claro:hover {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    box-shadow: none;
+}
+
+/* --- Encabezado de cada página: la misma banda roja --- */
+.tema-coronadores .encabezado {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-bottom: 3rem;
+    background: radial-gradient(ellipse 70% 120% at 50% 0%, #d61a35 0%, var(--rojo) 40%, var(--rojo-hondo) 100%);
+    box-shadow: inset 0 -5px 0 #c8961c;
+    color: #fff;
+}
+
+.tema-coronadores .encabezado::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: 160vmax;
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(rgb(255 255 255 / 0.06) 0 6deg, transparent 6deg 15deg);
+    transform: translate(-50%, -50%);
+    animation: girar 90s linear infinite;
+}
+
+.tema-coronadores .encabezado .etiqueta {
+    color: #ffe08a;
+}
+
+.tema-coronadores .encabezado .cinta {
+    color: #fff;
+    background: none;
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+    text-shadow: 0 3px 0 var(--rojo-noche), 0 6px 14px rgb(0 0 0 / 0.3);
+}
+
+.tema-coronadores .encabezado .cinta::after {
+    background: var(--oro);
+}
+
+.tema-coronadores .encabezado p:not(.etiqueta) {
+    color: rgb(255 255 255 / 0.9);
+}
+
+/* --- Títulos de sección: cinta roja con puntas, como "CARNAVAL 2027" en el logo --- */
+.tema-coronadores .contenido .cinta,
+.tema-coronadores main > section > .cinta {
+    position: relative;
+    padding: 0.55rem 2.4rem 0.6rem;
+    background: linear-gradient(180deg, #d61a35, var(--rojo) 55%, var(--rojo-hondo));
+    color: #fff;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 50%, 100% 100%, 0 100%, 1rem 50%);
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.2), inset 0 -3px 0 rgb(0 0 0 / 0.15);
+}
+
+.tema-coronadores .contenido .cinta::after,
+.tema-coronadores main > section > .cinta::after {
+    display: none;
+}
+
+.tema-coronadores .subtitulo,
+.tema-coronadores .titulo-dorado {
+    color: var(--rojo-hondo);
+}
+
+/* --- Tarjetas --- */
+.tema-coronadores .acceso > a,
+.tema-coronadores .acceso > div,
+.tema-coronadores .tarjeta,
+.tema-coronadores .actividad,
+.tema-coronadores .prenda {
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--rojo);
+    background: #fff;
+}
+
+.tema-coronadores .acceso:nth-child(even) > a,
+.tema-coronadores .acceso:nth-child(even) > div,
+.tema-coronadores .tarjeta:nth-child(even) {
+    border-top-color: #e0b13a;
+}
+
+.tema-coronadores .acceso > a:hover,
+.tema-coronadores .tarjeta:hover {
+    border-color: var(--rojo);
+    border-top-color: var(--rojo);
+}
+
+.tema-coronadores .acceso-icono {
+    border: 2px solid #f2c94c;
+    border-radius: 50%;
+    background: var(--rojo-suave);
+}
+
+.tema-coronadores .acceso h3,
+.tema-coronadores .nombre {
+    color: var(--rojo-hondo);
+}
+
+.tema-coronadores .tres-d:hover {
+    box-shadow: 0 2px 4px rgb(90 6 18 / 0.08), 0 18px 40px rgb(90 6 18 / 0.2);
+}
+
+.tema-coronadores .tres-d::after {
+    background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 236 170 / 0.4), transparent 55%);
+}
+
+/* Botones del resto de la página */
+.tema-coronadores .boton {
+    box-shadow: 0 3px 0 var(--rojo-noche);
+}
+
+/* --- Aviso de la reina: rojo con borde dorado y corona que brilla --- */
+.tema-coronadores .aviso-reina {
+    border: 2px solid #e0b13a;
+    background: linear-gradient(120deg, var(--rojo-hondo), var(--rojo) 55%, #d61a35);
+    color: #fff;
+    box-shadow: 0 10px 28px rgb(90 6 18 / 0.25);
+}
+
+.tema-coronadores .aviso-etiqueta {
+    color: #ffe08a;
+}
+
+.tema-coronadores .aviso-reina .proximamente,
+.tema-coronadores .aviso-flecha {
+    color: #fff;
+}
+
+.tema-coronadores .aviso-reina .proximamente {
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+}
+
+.tema-coronadores .aviso-corona {
+    background: var(--oro);
+    box-shadow: 0 0 0 0 rgb(255 224 138 / 0.7);
+    animation: balancear 3s ease-in-out infinite, aura 2.4s ease-out infinite;
+}
+
+@keyframes aura {
+    0% { box-shadow: 0 0 0 0 rgb(255 224 138 / 0.7); }
+    100% { box-shadow: 0 0 0 16px rgb(255 224 138 / 0); }
+}
+
+.tema-coronadores .proximamente {
+    color: var(--rojo);
+}
+
+.tema-coronadores .reina-marco {
+    border-color: #e0b13a;
+}
+
+/* --- Pie de página rojo oscuro --- */
+.tema-coronadores .pie {
+    position: relative;
+    margin-top: 6rem;
+    background: linear-gradient(180deg, var(--rojo-hondo), var(--rojo-noche));
+    box-shadow: inset 0 5px 0 #c8961c;
+}
+
+.tema-coronadores .pie::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+    background: conic-gradient(from 135deg at 50% 0, #c8961c 90deg, transparent 0) 0 0 / 28px 14px;
+}
+
+.tema-coronadores .pie-marca img {
+    padding: 0;
+    background: none;
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
+}
+
+.tema-coronadores .pie-titulo {
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.tema-coronadores .pie-lema {
+    color: #f2c94c;
+}
+
+/* --- Confeti y serpentinas que caen (no tapan los clics) --- */
+.tema-coronadores .lluvia {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tema-coronadores .lluvia i {
+    position: absolute;
+    top: -12vh;
+    display: block;
+    background: var(--color);
+    opacity: 0.85;
+    animation-name: caer;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.tema-coronadores .lluvia .cuadro {
+    width: 9px;
+    height: 9px;
+}
+
+.tema-coronadores .lluvia .tira {
+    width: 5px;
+    height: 15px;
+    border-radius: 2px;
+}
+
+.tema-coronadores .lluvia .circulo {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tema-coronadores .lluvia .estrella {
+    width: 12px;
+    height: 12px;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* El confeti blanco lleva un borde suave para verse sobre el fondo claro */
+.tema-coronadores .lluvia i[style*="#ffffff"] {
+    filter: drop-shadow(0 0 1px rgb(142 10 30 / 0.6));
+}
+
+.tema-coronadores .lluvia .serpentina {
+    width: 24px;
+    height: 72px;
+    background: none;
+    opacity: 0.8;
+}
+
+.tema-coronadores .lluvia .serpentina svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: ondear 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes caer {
+    from { transform: translate3d(0, 0, 0) rotate(0deg); }
+    to { transform: translate3d(var(--deriva), 125vh, 0) rotate(var(--giro)); }
+}
+
+@keyframes ondear {
+    from { transform: scaleX(1) skewY(-6deg); }
+    to { transform: scaleX(-1) skewY(6deg); }
+}
+
+/* Computadora: un poco más de aire en la portada */
+@media (min-width: 60rem) {
+    .tema-coronadores .portada {
+        padding-top: 3.5rem;
+        padding-bottom: 4rem;
+    }
+}
+
+/* Quien prefiere menos movimiento ve todo quieto, sin confeti ni fuegos */
+@media (prefers-reduced-motion: reduce) {
+    .tema-coronadores .fuego,
+    .tema-coronadores .destello:not(.destello-corona) {
+        display: none;
+    }
+
+    .tema-coronadores .destello-corona {
+        opacity: 1;
+    }
+
+    .tema-coronadores .portada .brillo {
+        background-position: 50% 0;
+    }
+}
+
+/* Títulos grandes sobre fondo claro (Historia, Carnaval 2027) */
+.tema-coronadores .titulo-dorado {
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+    text-shadow: 2px 2px 0 #f2c94c;
+}
+
+.tema-coronadores .titulo-dorado .brillo {
+    color: var(--rojo);
+}

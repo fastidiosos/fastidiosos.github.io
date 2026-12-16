@@ -170,6 +170,90 @@ h3 {
     transform: translateY(-1px);
 }
 
+/* Lista de temas que abre el botón "Tema" (js/comun.js) */
+.acciones {
+    position: relative;
+}
+
+.lista-temas {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 60;
+    display: grid;
+    gap: 0.25rem;
+    min-width: 15rem;
+    padding: 0.6rem;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+    color: #1f2328;
+    animation: abrir-temas 0.18s ease-out;
+}
+
+.lista-temas[hidden] {
+    display: none;
+}
+
+@keyframes abrir-temas {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+}
+
+.lista-temas-titulo {
+    padding: 0.2rem 0.5rem 0.4rem;
+    color: #5b616b;
+    font: 700 0.75rem / 1.2 "Montserrat", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.opcion-tema {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.6rem 0.65rem;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: none;
+    color: #1f2328;
+    font: 700 0.95rem / 1.2 "Montserrat", system-ui, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.opcion-tema:hover {
+    background: #f7f5f0;
+}
+
+.opcion-tema[aria-checked="true"] {
+    border-color: #c8102e;
+    background: #fdecee;
+}
+
+.opcion-tema[aria-checked="true"]::after {
+    content: "✓";
+    margin-left: auto;
+    color: #c8102e;
+}
+
+.opcion-icono {
+    font-size: 1.25rem;
+}
+
+.opcion-tema small {
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: #d4a017;
+    color: #fff;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: 0.15em;
+}
+
 /* En el celular, el botón muestra solo el ícono para que entre en la misma fila */
 @media (max-width: 39.99rem) {
     .boton-tema {

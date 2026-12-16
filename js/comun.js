@@ -37,7 +37,7 @@ function crearMenu() {
     cabecera.innerHTML = `
         <nav class="menu" aria-label="Menú principal">
             <a class="marca" href="/">
-                <img src="/images/logo.webp" width="40" height="40" alt="">
+                <img src="/images/logo-2027.webp" width="40" height="40" alt="">
                 <span>Fastidiosos</span>
             </a>
             <div class="acciones">
@@ -115,7 +115,7 @@ function crearPie() {
     pie.innerHTML = `
         <div class="pie-contenido">
             <div class="pie-marca">
-                <img src="/images/logo.webp" width="96" height="96" alt="" loading="lazy">
+                <img src="/images/logo-2027.webp" width="96" height="96" alt="" loading="lazy">
                 <div>
                     <p class="pie-titulo">Fastidiosos</p>
                     <p>Comparsa tradicional de Montero, Santa Cruz, Bolivia</p>
@@ -160,18 +160,29 @@ function animarAlBajar(elementos) {
     });
 }
 
-// Temas: "simple" (el normal) y "carnaval" (el estilo anterior, más cargado).
+// Temas de la página. El primero es el predeterminado.
+// - "coronadores": el tema del logo Carnaval 2027 (tema-coronadores.css), con animaciones
+// - "simple": fondo blanco, rojo y verde (index.css)
+// - "carnaval": el estilo carnavalero anterior (tema-carnaval.css)
 // La elección se guarda en el navegador y se mantiene al cambiar de página.
-// Los estilos del tema carnavalero están en tema-carnaval.css.
+// El <head> de cada página repite esta lectura para aplicar el tema antes de mostrarla.
+const temas = [
+    { id: "coronadores", nombre: "Coronadores 2027", icono: "👑", logo: "logo-2027" },
+    { id: "simple", nombre: "Simple", icono: "✨", logo: "logo" },
+    { id: "carnaval", nombre: "Carnavalero", icono: "🎭", logo: "logo-carnaval" },
+];
+
 function temaGuardado() {
-    return localStorage.getItem("tema") === "carnaval" ? "carnaval" : "simple";
+    const elegido = localStorage.getItem("tema-elegido");
+    if (temas.some((tema) => tema.id === elegido)) return elegido;
+    // Quien había elegido el tema carnavalero antes lo conserva
+    return localStorage.getItem("tema") === "carnaval" ? "carnaval" : temas[0].id;
 }
 
-function cambiarLogo(carnaval) {
-    const sufijo = carnaval ? "logo-carnaval" : "logo";
+function cambiarLogo(archivo) {
     document.querySelectorAll('img[src*="/images/logo"], source[srcset*="/images/logo"]').forEach((elemento) => {
         const atributo = elemento.tagName === "SOURCE" ? "srcset" : "src";
-        elemento.setAttribute(atributo, elemento.getAttribute(atributo).replace(/logo(-carnaval)?\./, `${sufijo}.`));
+        elemento.setAttribute(atributo, elemento.getAttribute(atributo).replace(/logo(-carnaval|-2027)?\./, `${archivo}.`));
     });
 }
 
@@ -224,30 +235,147 @@ function crearBanderines() {
     document.querySelector(".barra").append(banderines);
 }
 
-function aplicarTema(tema) {
-    const carnaval = tema === "carnaval";
-    document.documentElement.classList.toggle("tema-carnaval", carnaval);
-    localStorage.setItem("tema", tema);
+// --- Decoración del tema Coronadores 2027 ---
 
-    document.querySelectorAll(".decoracion-carnaval").forEach((elemento) => elemento.remove());
-    if (carnaval) {
+// Guirnalda de banderines rojos y blancos, como en el logo
+function crearGuirnalda() {
+    const guirnalda = document.createElement("div");
+    guirnalda.className = "guirnalda decoracion-tema";
+    guirnalda.ariaHidden = "true";
+    const cantidad = Math.ceil(window.innerWidth / 34) + 2;
+    guirnalda.innerHTML = Array.from({ length: cantidad }, (_, i) => `<i style="--n:${i}"></i>`).join("");
+    document.querySelector(".barra").append(guirnalda);
+}
+
+// Serpentina con forma de rulo (dibujo SVG)
+function serpentina(color) {
+    return `<svg viewBox="0 0 40 120" aria-hidden="true"><path d="M20 2c14 8 14 18 0 26S6 46 20 54s14 18 0 26-14 18 0 26 8 8 8 12" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"/></svg>`;
+}
+
+// Confeti y serpentinas que caen por toda la página
+function crearLluvia() {
+    const capa = document.createElement("div");
+    capa.className = "lluvia decoracion-tema";
+    capa.ariaHidden = "true";
+    const colores = ["#c8102e", "#e0b13a", "#ffffff", "#8e0a1e", "#f4d47c"];
+    const celular = window.innerWidth < 640;
+    const piezas = celular ? 22 : 40;
+    const serpentinas = celular ? 4 : 8;
+
+    for (let i = 0; i < piezas + serpentinas; i++) {
+        const pieza = document.createElement("i");
+        const color = colores[i % colores.length];
+        if (i < piezas) {
+            pieza.className = ["cuadro", "tira", "circulo", "estrella"][i % 4];
+            pieza.style.setProperty("--color", color);
+        } else {
+            pieza.className = "serpentina";
+            pieza.innerHTML = serpentina(colores[i % 3 === 2 ? 1 : i % 2]);
+        }
+        pieza.style.left = `${Math.random() * 100}%`;
+        pieza.style.animationDuration = `${(i < piezas ? 8 : 12) + Math.random() * 8}s`;
+        pieza.style.animationDelay = `${-Math.random() * 16}s`;
+        pieza.style.setProperty("--deriva", `${(Math.random() - 0.5) * 180}px`);
+        pieza.style.setProperty("--giro", `${(Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 540)}deg`);
+        capa.append(pieza);
+    }
+    document.body.append(capa);
+}
+
+// Fuegos artificiales y destellos alrededor del logo de la portada
+function crearFuegos() {
+    const logo = document.querySelector(".portada .logo");
+    if (!logo) return;
+    const capa = document.createElement("div");
+    capa.className = "fuegos decoracion-tema";
+    capa.ariaHidden = "true";
+    const fuegos = [
+        { x: 8, y: 20, retraso: 0 },
+        { x: 90, y: 14, retraso: 1.4 },
+        { x: 14, y: 78, retraso: 2.6 },
+        { x: 86, y: 70, retraso: 3.6 },
+    ];
+    const chispas = Array.from({ length: 12 }, (_, i) => `<b style="--a:${i * 30}deg"></b>`).join("");
+    capa.innerHTML =
+        fuegos.map(({ x, y, retraso }) => `<span class="fuego" style="left:${x}%;top:${y}%;animation-delay:${retraso}s">${chispas}</span>`).join("") +
+        // Destellos ✦ que titilan; el primero brilla sobre la corona
+        [[50, 17, 0], [22, 40, 0.8], [79, 38, 1.6], [30, 92, 2.2], [72, 90, 1.1]]
+            .map(([x, y, r], i) => `<span class="destello${i === 0 ? " destello-corona" : ""}" style="left:${x}%;top:${y}%;animation-delay:${r}s">✦</span>`)
+            .join("");
+    logo.append(capa);
+}
+
+function aplicarTema(id) {
+    const tema = temas.find((t) => t.id === id) || temas[0];
+    const raiz = document.documentElement;
+    temas.forEach((t) => raiz.classList.toggle(`tema-${t.id}`, t.id === tema.id && t.id !== "simple"));
+
+    document.querySelectorAll(".decoracion-carnaval, .decoracion-tema").forEach((elemento) => elemento.remove());
+    if (tema.id === "carnaval") {
         cargarLetrasCarnaval();
         crearBanderines();
         crearFranja();
         if (!sinMovimiento) crearConfeti();
     }
-    cambiarLogo(carnaval);
+    if (tema.id === "coronadores") {
+        crearGuirnalda();
+        crearFuegos();
+        if (!sinMovimiento) crearLluvia();
+    }
+    cambiarLogo(tema.logo);
 
     const boton = document.querySelector(".boton-tema");
-    boton.innerHTML = carnaval
-        ? '<span aria-hidden="true">✨</span> <span class="boton-tema-texto">Tema simple</span>'
-        : '<span aria-hidden="true">🎭</span> <span class="boton-tema-texto">Tema carnavalero</span>';
-    boton.setAttribute("aria-label", carnaval ? "Cambiar al tema simple" : "Cambiar al tema carnavalero");
+    boton.innerHTML = `<span aria-hidden="true">${tema.icono}</span> <span class="boton-tema-texto">Tema</span>`;
+    boton.setAttribute("aria-label", `Cambiar tema (ahora: ${tema.nombre})`);
+    document.querySelectorAll(".opcion-tema").forEach((opcion) => {
+        opcion.setAttribute("aria-checked", String(opcion.dataset.tema === tema.id));
+    });
 }
 
+// El botón "Tema" abre una lista con todos los temas
 function activarBotonTema() {
-    document.querySelector(".boton-tema").addEventListener("click", () => {
-        aplicarTema(temaGuardado() === "carnaval" ? "simple" : "carnaval");
+    const boton = document.querySelector(".boton-tema");
+    const lista = document.createElement("div");
+    lista.className = "lista-temas";
+    lista.id = "lista-temas";
+    lista.setAttribute("role", "menu");
+    lista.hidden = true;
+    lista.innerHTML =
+        `<p class="lista-temas-titulo">Elige el tema</p>` +
+        temas
+            .map(({ id, nombre, icono }, i) => `
+                <button class="opcion-tema" type="button" role="menuitemradio" data-tema="${id}" aria-checked="false">
+                    <span class="opcion-icono" aria-hidden="true">${icono}</span>
+                    <span>${nombre}${i === 0 ? ' <small>principal</small>' : ""}</span>
+                </button>`)
+            .join("");
+    boton.after(lista);
+    boton.setAttribute("aria-haspopup", "menu");
+    boton.setAttribute("aria-controls", "lista-temas");
+    boton.setAttribute("aria-expanded", "false");
+
+    const abrir = (abierta) => {
+        lista.hidden = !abierta;
+        boton.setAttribute("aria-expanded", String(abierta));
+    };
+
+    boton.addEventListener("click", () => abrir(lista.hidden));
+    lista.addEventListener("click", (evento) => {
+        const opcion = evento.target.closest(".opcion-tema");
+        if (!opcion) return;
+        localStorage.setItem("tema-elegido", opcion.dataset.tema);
+        aplicarTema(opcion.dataset.tema);
+        abrir(false);
+        boton.focus();
+    });
+    document.addEventListener("click", (evento) => {
+        if (!lista.hidden && !evento.target.closest(".acciones")) abrir(false);
+    });
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && !lista.hidden) {
+            abrir(false);
+            boton.focus();
+        }
     });
 }
 
@@ -291,7 +419,7 @@ crearMenu();
 crearPie();
 // La página de Visitas espera a que se cuente esta visita antes de leer los números, así todo cuadra
 const visitaContada = contarVisitas();
-aplicarTema(temaGuardado());
 activarBotonTema();
+aplicarTema(temaGuardado());
 animarAlBajar(document.querySelectorAll(".aparecer"));
 efecto3d();
