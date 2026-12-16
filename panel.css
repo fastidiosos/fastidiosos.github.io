@@ -1,0 +1,183 @@
+/* Panel privado de los integrantes (js/panel.js).
+   Usa los colores del tema elegido; todo va dentro de .panel para ganar a los estilos base de cada tema. */
+.panel {
+    --p-caja: #fff;
+    --p-texto: var(--texto);
+    --p-suave: var(--texto-suave);
+    --p-borde: var(--borde);
+    --p-campo: #fff;
+    --p-acento: var(--rojo);
+    --p-sobre-acento: #fff;
+    --p-ingreso: #0a7a3c;
+    --p-gasto: #b80d29;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    max-width: 44rem;
+    margin-inline: auto;
+    color: var(--p-texto);
+    font-size: 1rem;
+}
+
+.tema-carnaval .panel {
+    --p-caja: #2c0a12;
+    --p-texto: #f6ecd4;
+    --p-suave: #cfc0a4;
+    --p-borde: rgb(227 185 89 / 0.4);
+    --p-campo: #16060a;
+    --p-acento: #e3b959;
+    --p-sobre-acento: #26060d;
+    --p-ingreso: #55d596;
+    --p-gasto: #ff8d9b;
+    color-scheme: dark;
+}
+
+.panel [hidden] { display: none; }
+.panel ul { margin: 0; padding: 0; list-style: none; }
+.panel small { color: var(--p-suave); font-size: 0.85rem; }
+
+.panel .panel-contenido,
+.panel .panel-lista,
+.panel .panel-formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+.panel .panel-caja {
+    padding: 1rem;
+    border: 1px solid var(--p-borde);
+    border-radius: 14px;
+    background: var(--p-caja);
+    overflow-wrap: anywhere;
+}
+
+.panel .panel-entrada { width: 100%; max-width: 24rem; margin-inline: auto; }
+.panel .panel-entrada h2 { margin-bottom: 1rem; font-size: 1.3rem; }
+.panel .panel-titulo { color: var(--p-texto); font: 700 1.1rem / 1.3 var(--titulos); }
+.panel .panel-nota { color: var(--p-suave); font-size: 0.9rem; }
+.panel .panel-entrada .panel-nota { margin-top: 1rem; }
+.panel .panel-vacio { padding: 1rem; color: var(--p-suave); text-align: center; }
+.panel .panel-error { color: var(--p-gasto); font-weight: 600; }
+
+/* Cabecera y pestañas */
+.panel .panel-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.panel .panel-debo { border-left: 5px solid var(--p-acento); font-weight: 600; }
+.panel .panel-pestanas { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.panel .panel-pestanas button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--p-borde);
+    border-radius: 999px;
+    background: var(--p-caja);
+    color: var(--p-texto);
+    font: 600 0.9rem / 1.2 var(--titulos);
+    cursor: pointer;
+}
+
+.panel .panel-pestanas button[aria-current] {
+    border-color: var(--p-acento);
+    background: var(--p-acento);
+    color: var(--p-sobre-acento);
+}
+
+/* Botones y campos */
+.panel .panel-boton {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--p-borde);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--p-texto);
+    font: 600 0.95rem / 1.2 var(--titulos);
+    cursor: pointer;
+}
+
+.panel .panel-boton:hover { border-color: var(--p-acento); }
+.panel .panel-boton:disabled { opacity: 0.6; cursor: wait; }
+.panel .panel-boton-chico { min-height: 36px; padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+.panel .panel-boton-principal { border-color: var(--p-acento); background: var(--p-acento); color: var(--p-sobre-acento); }
+.panel :is(button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--p-acento); outline-offset: 2px; }
+
+.panel .panel-campo { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.9rem; }
+
+.panel :is(.panel-campo, .panel-pagar) :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--p-borde);
+    border-radius: 10px;
+    background: var(--p-campo);
+    color: var(--p-texto);
+    font: 400 1rem / 1.4 "Open Sans", system-ui, sans-serif; /* 16px: el iPhone no hace zoom */
+}
+
+.panel .panel-casilla { display: flex; align-items: center; gap: 0.5rem; min-height: 36px; cursor: pointer; }
+.panel .panel-casilla input { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--p-acento); }
+.panel .panel-opciones { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; min-width: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--p-borde); border-radius: 10px; }
+.panel .panel-opciones legend { padding-inline: 0.3rem; font-weight: 600; font-size: 0.9rem; }
+.panel .panel-quienes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.panel .panel-acciones { grid-column: 1 / -1; display: flex; gap: 0.5rem; }
+.panel .panel-opciones-nuevas { display: grid; gap: 0.75rem; }
+
+.panel summary { cursor: pointer; font: 700 1rem / 1.4 var(--titulos); }
+.panel .panel-desplegable[open] > summary { margin-bottom: 1rem; }
+.panel .panel-usuario > .panel-boton { margin-top: 0.75rem; }
+.panel :is(.panel-usuario summary, .panel-yo) small { display: block; font-family: "Open Sans", system-ui, sans-serif; font-weight: 400; }
+.panel .panel-yo { font: 700 1rem / 1.4 var(--titulos); }
+
+/* Cuentas */
+.panel .panel-resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.panel .panel-dato { display: grid; padding: 0.75rem 1rem; border: 1px solid var(--p-borde); border-radius: 14px; background: var(--p-caja); }
+.panel .panel-dato span { color: var(--p-suave); font-size: 0.9rem; }
+.panel .panel-dato strong { font: 800 1.2rem / 1.3 var(--titulos); }
+.panel .panel-saldo { grid-column: 1 / -1; }
+.panel .panel-saldo strong { font-size: 1.8rem; }
+.panel .panel-ingreso { color: var(--p-ingreso); }
+.panel .panel-gasto { color: var(--p-gasto); }
+.panel .panel-movimiento { display: flex; justify-content: space-between; gap: 1rem; }
+.panel .panel-movimiento-texto { display: grid; gap: 0.1rem; min-width: 0; }
+.panel .panel-persona { font-size: 0.95rem; }
+.panel .panel-movimiento-lado { display: grid; justify-items: end; align-content: start; gap: 0.5rem; flex: none; white-space: nowrap; }
+.panel .panel-anulado { opacity: 0.7; }
+.panel .panel-anulado strong { text-decoration: line-through; }
+
+/* Cobros y votaciones */
+.panel .panel-avance-texto { margin-top: 0.5rem; font-weight: 600; }
+.panel .panel-avance { display: block; width: 100%; height: 10px; margin: 0.4rem 0; overflow: hidden; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--p-suave) 25%, transparent); -webkit-appearance: none; appearance: none; }
+.panel .panel-avance::-webkit-progress-bar { background: transparent; }
+.panel .panel-avance::-webkit-progress-value { background: var(--p-ingreso); }
+.panel .panel-avance::-moz-progress-bar { background: var(--p-ingreso); }
+.panel .panel-grupo { margin-block: 0.75rem; }
+.panel .panel-grupo li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--p-borde); }
+.panel .panel-pagar { display: flex; align-items: center; gap: 0.4rem; }
+.panel .panel-pagar input { width: 9.5rem; min-height: 36px; padding: 0.2rem 0.5rem; }
+.panel .panel-pagado { display: flex; align-items: center; gap: 0.6rem; color: var(--p-ingreso); font-weight: 600; font-size: 0.9rem; }
+
+.panel .panel-votos { display: grid; gap: 0.6rem; margin-block: 0.75rem; }
+.panel .panel-voto { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; border: 1px solid var(--p-borde); border-radius: 10px; background: transparent; color: var(--p-texto); font: 400 1rem / 1.4 "Open Sans", system-ui, sans-serif; text-align: left; cursor: pointer; }
+.panel .panel-voto .panel-avance { grid-column: 1 / -1; height: 6px; }
+.panel .panel-voto:disabled { cursor: default; }
+.panel .panel-voto-mio { border: 2px solid var(--p-ingreso); font-weight: 600; }
+.panel .panel-voto + small { display: block; padding: 0.2rem 0.8rem 0; }
+.panel article > .panel-boton { margin-top: 0.5rem; }
+
+.panel .panel-comentario-autor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.panel .panel-comentario-texto { margin-block: 0.25rem 0.5rem; white-space: pre-wrap; }
+
+/* Aviso flotante (va en el body, fuera de .panel) */
+body > .panel-aviso { position: fixed; left: 50%; bottom: 1.25rem; z-index: 100; width: max-content; max-width: calc(100vw - 2rem); padding: 0.75rem 1.25rem; border-radius: 12px; background: #14532d; color: #fff; font-weight: 600; translate: -50% 0; }
+body > .panel-aviso-error { background: #8e0a1e; }
+
+@media (min-width: 40rem) {
+    .panel .panel-resumen { grid-template-columns: repeat(3, 1fr); }
+    .panel .panel-saldo { grid-column: auto; }
+    .panel .panel-dato strong { font-size: 1.4rem; }
+}
+
+/* Aquí se leen y escriben cuentas: sin confeti por encima */
+body:has(.panel) :is(.lluvia, .confeti) { display: none; }

@@ -64,6 +64,33 @@ DELETE FROM integrantes WHERE codigo = 'F31';
 
 Las fotos siguen en `images/integrantes/` del repositorio; la base guarda solo su ruta.
 
+## Panel de integrantes (`/panel/`)
+
+Página privada con cuentas, cobros, votaciones y comentarios. Cada integrante entra con su usuario y contraseña; quien no los tiene, no entra.
+
+Para activarlo, en este orden:
+
+1. En **D1 → fastidiosos-visitas → Console**, pega [`agregar-panel.sql`](agregar-panel.sql) y pulsa **Execute**.
+   Al final muestra `codigo_primer_admin`: cópialo. Si no aparece, ejecuta `SELECT valor FROM ajustes WHERE clave = 'codigo_inicial';`.
+2. En el Worker, **Edit code**, reemplaza todo por el nuevo [`worker.js`](worker.js) y pulsa **Deploy**.
+3. Abre `https://fastidiosos.github.io/panel/#primer-admin`, pega el código, elige tu nombre y crea tu usuario y contraseña. El código sirve una sola vez; no lo compartas.
+4. En la pestaña **Usuarios**, crea el acceso de los demás y marca quiénes son administradores.
+
+Si todos los administradores pierden su contraseña, repite los pasos 1 y 3: se genera otro código y no se borra ningún dato.
+
+| | Integrante | Administrador |
+|---|---|---|
+| Ver cuentas, cobros, votaciones y comentarios | Sí | Sí |
+| Comentar, votar y crear votaciones | Sí | Sí |
+| Agregar o anular ingresos y gastos | No | Sí |
+| Crear cobros y registrar pagos | No | Sí |
+| Crear usuarios y contraseñas | No | Sí |
+
+- Registrar el pago de un cobro agrega solo el ingreso en la bitácora. **No lo agregues también a mano**, porque se contaría dos veces.
+- Los movimientos no se borran: se anulan y quedan tachados, con el nombre de quien los anuló.
+- Las contraseñas no se guardan: solo un código derivado de ellas, que no permite leerlas.
+- Tras 8 intentos fallidos, ese usuario espera 15 minutos.
+
 ## Publicarlo con la línea de comandos (opcional)
 
 ```sh

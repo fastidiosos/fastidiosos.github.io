@@ -9,6 +9,7 @@ const secciones = [
     { nombre: "Actividades", ruta: "/actividades/" },
     { nombre: "Info", ruta: "/info/" },
     { nombre: "Visitas", ruta: "/visitas/" },
+    { nombre: "Panel", ruta: "/panel/" },
 ];
 
 // Redes sociales del pie de página.
