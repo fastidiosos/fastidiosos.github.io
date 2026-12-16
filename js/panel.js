@@ -1,4 +1,4 @@
-// Panel privado de los integrantes: cuentas, cobros, votaciones y comentarios.
+// Panel privado de los integrantes: cuentas, cobros, votaciones, comentarios y visitas.
 // El servidor es el Worker de Cloudflare (cloudflare/worker.js, rutas /panel/...).
 // Los permisos se revisan allí; aquí solo se esconden los botones que no corresponden.
 // Todo texto escrito por personas se agrega como texto, nunca como HTML.
@@ -9,7 +9,7 @@
     const MIN_CLAVE = 8;
 
     let datos = null;
-    let pestana = "cuentas";
+    let pestana = location.hash === "#visitas" ? "visitas" : "cuentas"; // /visitas/ lleva a /panel/#visitas
 
     // ---------- Ayudas ----------
 
@@ -406,6 +406,17 @@
         ];
     }
 
+    // ---------- Visitas (el tablero lo dibuja js/visitas.js) ----------
+
+    function verVisitas() {
+        const tablero = crear("div", { class: "visitas" }, vacio("Cargando visitas…"));
+        visitaContada
+            .then(() => pedir("visitas"))
+            .then((cifras) => tablero.isConnected && mostrarVisitas(tablero, cifras))
+            .catch((error) => tablero.replaceChildren(vacio(error.message)));
+        return tablero;
+    }
+
     // ---------- Usuarios (solo administradores) ----------
 
     function verUsuarios() {
@@ -476,6 +487,7 @@
             ["cobros", "Cobros", verCobros],
             ["votaciones", "Votaciones", verVotaciones],
             ["comentarios", "Comentarios", verComentarios],
+            ["visitas", "Visitas", verVisitas],
             ...(datos.yo.admin ? [["usuarios", "Usuarios", verUsuarios]] : []),
         ];
         const actual = pestanas.find(([id]) => id === pestana) ?? pestanas[0];

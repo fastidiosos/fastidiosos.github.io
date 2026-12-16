@@ -1,18 +1,8 @@
 // Tablero de visitas: cuántas veces se abrió cada página del menú.
-// Usa las secciones de js/comun.js y el contador propio en Cloudflare (apiVisitas).
+// Se muestra en la pestaña Visitas del panel (js/panel.js), que pide los datos: solo para integrantes.
+// Usa las secciones de js/comun.js.
 
 const formato = new Intl.NumberFormat("es-BO");
-
-async function leerVisitas() {
-    if (!apiVisitas) return null;
-    try {
-        const respuesta = await fetch(`${apiVisitas}/visitas`, { cache: "no-store" });
-        if (!respuesta.ok) return null;
-        return await respuesta.json();
-    } catch {
-        return null;
-    }
-}
 
 // ---------- Gráfico de visitas por día ----------
 
@@ -316,27 +306,16 @@ function crear(etiqueta, clase, texto) {
     return nodo;
 }
 
-async function mostrarVisitas() {
-    const caja = document.getElementById("visitas");
-    await visitaContada;
-    const datos = await leerVisitas();
-
-    if (!datos?.paginas) {
-        const mensaje = apiVisitas
-            ? "No pudimos cargar las visitas. Intenta de nuevo más tarde."
-            : "El contador de visitas todavía no está activado.";
-        caja.replaceChildren(crear("p", "visitas-cargando", mensaje));
-        return;
-    }
-
+// datos: la respuesta de /panel/visitas. La caja ya debe estar en la página, porque el gráfico usa su ancho.
+function mostrarVisitas(caja, datos) {
     const resultados = secciones.map((seccion) => ({
         ...seccion,
         ...(datos.paginas[rutaVisitas(seccion.ruta)] ?? { visitas: 0, personas: 0 }),
     }));
 
-    // Páginas que no están en el menú (como esta de Visitas) también suman, para que la lista cuadre con el gráfico
+    // Páginas que no están en el menú (como la antigua de Visitas) también suman, para que la lista cuadre con el gráfico
     const delMenu = new Set(secciones.map((seccion) => rutaVisitas(seccion.ruta)));
-    const nombresExtra = { "/visitas/": "Visitas" };
+    const nombresExtra = { "/visitas/": "Visitas (página anterior)" };
     for (const [ruta, cifras] of Object.entries(datos.paginas)) {
         if (delMenu.has(ruta) || !cifras?.visitas) continue;
         resultados.push({ nombre: nombresExtra[ruta] ?? ruta, ruta, ...cifras });
@@ -380,5 +359,3 @@ async function mostrarVisitas() {
     if (datos.reportes) partes.push(crearReportes(datos.reportes, caja.clientWidth - 34));
     caja.replaceChildren(...partes, nota);
 }
-
-mostrarVisitas();

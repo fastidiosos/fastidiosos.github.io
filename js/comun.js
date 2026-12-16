@@ -8,7 +8,6 @@ const secciones = [
     { nombre: "Integrantes", ruta: "/integrantes/" },
     { nombre: "Actividades", ruta: "/actividades/" },
     { nombre: "Info", ruta: "/info/" },
-    { nombre: "Visitas", ruta: "/visitas/" },
     { nombre: "Panel", ruta: "/panel/" },
 ];
 
@@ -73,13 +72,6 @@ function rutaVisitas(ruta) {
     return limpia;
 }
 
-function mostrarVisitasPie(visitas) {
-    const caja = document.querySelector(".pie-visitas");
-    if (!caja || !visitas) return;
-    caja.innerHTML = ` · <a href="/visitas/">👁 ${visitas} ${visitas === 1 ? "visita" : "visitas"}</a>`;
-    caja.hidden = false;
-}
-
 // Solo el dominio de la página anterior (por ejemplo "m.facebook.com"), para el reporte "De dónde llegan"
 function dominioAnterior() {
     try {
@@ -104,10 +96,7 @@ function contarVisitas() {
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({ ruta, nueva, de: dominioAnterior() }),
         keepalive: true,
-    })
-        .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
-        .then((datos) => mostrarVisitasPie(datos?.visitas))
-        .catch(() => {});
+    }).catch(() => {});
 }
 
 function crearPie() {
@@ -132,7 +121,7 @@ function crearPie() {
                 <ul>${redes.map(({ nombre, enlace }) => `<li><a href="${enlace}" target="_blank" rel="noopener">${nombre}</a></li>`).join("")}</ul>
             </div>
         </div>
-        <p class="pie-final">© ${new Date().getFullYear()} Fastidiosos · ¡Que viva el carnaval!<span class="pie-visitas" hidden></span></p>`;
+        <p class="pie-final">© ${new Date().getFullYear()} Fastidiosos · ¡Que viva el carnaval!</p>`;
     document.body.append(pie);
 }
 
@@ -418,7 +407,7 @@ if (conMouse && !sinMovimiento) {
 
 crearMenu();
 crearPie();
-// La página de Visitas espera a que se cuente esta visita antes de leer los números, así todo cuadra
+// Las visitas (en el panel) esperan a que se cuente esta visita antes de leer los números, así todo cuadra
 const visitaContada = contarVisitas();
 activarBotonTema();
 aplicarTema(temaGuardado());

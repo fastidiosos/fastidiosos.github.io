@@ -21,7 +21,7 @@ No usa servicios de estadísticas de terceros, así que los bloqueadores del cel
 
 4. **Copiar la dirección**
    - Arriba del Worker aparece su dirección, por ejemplo `https://fastidiosos-api.tu-cuenta.workers.dev`.
-   - Para probarla, abre esa dirección seguida de `/visitas`. Debe mostrar `{"paginas":{},"total":0,"desde":null}`.
+   - Para probarla, abre esa dirección seguida de `/integrantes`. Debe mostrar la lista de integrantes (si ya la cargaste).
    - Pega la dirección en `js/comun.js`, en `const apiVisitas = "";`.
 
 ## Actualizar a visitas por día (si la base ya existía)
@@ -66,7 +66,7 @@ Las fotos siguen en `images/integrantes/` del repositorio; la base guarda solo s
 
 ## Panel de integrantes (`/panel/`)
 
-Página privada con cuentas, cobros, votaciones y comentarios. Cada integrante entra con su usuario y contraseña; quien no los tiene, no entra.
+Página privada con cuentas, cobros, votaciones, comentarios y visitas. Cada integrante entra con su usuario y contraseña; quien no los tiene, no entra.
 
 Para activarlo, en este orden:
 
@@ -80,7 +80,7 @@ Si todos los administradores pierden su contraseña, repite los pasos 1 y 3: se 
 
 | | Integrante | Administrador |
 |---|---|---|
-| Ver cuentas, cobros, votaciones y comentarios | Sí | Sí |
+| Ver cuentas, cobros, votaciones, comentarios y visitas | Sí | Sí |
 | Comentar, votar y crear votaciones | Sí | Sí |
 | Agregar o anular ingresos y gastos | No | Sí |
 | Crear cobros y registrar pagos | No | Sí |

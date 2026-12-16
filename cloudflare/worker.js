@@ -2,8 +2,8 @@
 //
 //   POST /visita   cuerpo {"ruta": "/integrantes/", "nueva": true}
 //                  suma una visita a esa página ("nueva" suma también una persona)
-//                  y responde {"ruta", "visitas", "personas"}
-//   GET  /visitas  responde {"paginas": {"/": {"visitas", "personas"}, ...}, "total", "desde" (día),
+//                  y responde {"ok": true}; los números solo se ven dentro del panel
+//   GET  /panel/visitas  (solo integrantes)  responde {"paginas": {"/": {"visitas", "personas"}, ...}, "total", "desde" (día),
 //                  "hoy", "dias": [{"dia": "2026-12-10", "visitas", "personas"}, ...]  (últimos 60 días),
 //                  "reportes": {"origen": [{"valor": "Facebook", "visitas"}, ...], "pais", "ciudad",
 //                               "dispositivo", "sistema", "navegador", "hora"}}  (últimos 30 días)
@@ -143,11 +143,10 @@ async function sumarVisita(peticion, env, origen) {
 
     const persona = cuerpo.nueva === true ? 1 : 0;
     const detalle = datosReporte(peticion, cuerpo);
-    const [total] = await env.DB.batch([
+    await env.DB.batch([
         env.DB.prepare(
             `INSERT INTO visitas (ruta, visitas, personas) VALUES (?1, 1, ?2)
-             ON CONFLICT(ruta) DO UPDATE SET visitas = visitas + 1, personas = personas + ?2
-             RETURNING ruta, visitas, personas`
+             ON CONFLICT(ruta) DO UPDATE SET visitas = visitas + 1, personas = personas + ?2`
         ).bind(ruta, persona),
         env.DB.prepare(
             `INSERT INTO visitas_dia (dia, ruta, visitas, personas) VALUES (date('now', '${HORA_BOLIVIA}'), ?1, 1, ?2)
@@ -161,7 +160,7 @@ async function sumarVisita(peticion, env, origen) {
         ),
     ]);
 
-    return responder(total.results[0], origen);
+    return responder({ ok: true }, origen);
 }
 
 async function listarVisitas(env, origen) {
@@ -565,6 +564,10 @@ async function atenderPanel(peticion, env, origen, accion) {
     if (accion === "datos" && peticion.method === "GET") {
         return responder(await leerPanel(env, await quienEs(peticion, env)), origen);
     }
+    if (accion === "visitas" && peticion.method === "GET") {
+        await quienEs(peticion, env);
+        return await listarVisitas(env, origen);
+    }
     if (peticion.method !== "POST") throw new Fallo("no encontrado", 404);
 
     let datos;
@@ -598,7 +601,6 @@ export default {
 
         try {
             if (pathname === "/visita" && peticion.method === "POST") return await sumarVisita(peticion, env, origen);
-            if (pathname === "/visitas" && peticion.method === "GET") return await listarVisitas(env, origen);
             if (pathname === "/integrantes" && peticion.method === "GET") return await listarIntegrantes(env, origen);
             if (pathname.startsWith("/panel/")) return await atenderPanel(peticion, env, origen, pathname.slice(7));
             return responder({ error: "no encontrado" }, origen, 404);

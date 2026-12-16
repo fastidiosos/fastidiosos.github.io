@@ -1811,10 +1811,6 @@ body:has(.evento-dialogo[open]) {
     text-align: center;
 }
 
-.pie-visitas a {
-    color: inherit;
-}
-
 /* Quien prefiere menos movimiento ve la página quieta */
 @media (prefers-reduced-motion: reduce) {
     *,
