@@ -12,17 +12,19 @@
     <meta property="og:description" content="Actividades de Fastidiosos para el carnaval de Montero 2027.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fastidiosos.github.io/actividades/">
-    <meta property="og:image" content="https://fastidiosos.github.io/images/logo.jpg">
+    <meta property="og:image" content="https://fastidiosos.github.io/images/logo-2027.jpg">
 
-    <link rel="icon" href="/images/logo.webp" type="image/webp">
+    <link rel="icon" href="/images/logo-2027.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap">
-    <link rel="stylesheet" href="/index.css?v=17">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
+    <link rel="stylesheet" href="/index.css?v=18">
     <link rel="stylesheet" href="/tema-carnaval.css?v=16">
-    <!-- Si la persona eligió el tema carnavalero, se aplica antes de mostrar la página -->
+    <link rel="stylesheet" href="/tema-coronadores.css?v=18">
+    <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
     <script>
-        if (localStorage.getItem("tema") === "carnaval") document.documentElement.classList.add("tema-carnaval");
+        var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
+        if (tema !== "simple") document.documentElement.classList.add("tema-" + tema);
     </script>
 </head>
 <body>
@@ -37,7 +39,7 @@
         <section class="contenido" id="calendario"></section>
     </main>
 
-    <script src="/js/comun.js?v=16"></script>
+    <script src="/js/comun.js?v=18"></script>
     <script src="/js/actividades.js?v=19"></script>
 </body>
 </html>
