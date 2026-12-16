@@ -33,6 +33,7 @@ const actividades = [
         hora: "21:00",
         lugar: "Bora Bora",
         destacada: true,
+        descripcion: "Vestimenta de Fastidiosos: casaca y pantalón blanco.",
     },
     {
         fecha: "2026-12-21",

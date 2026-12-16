@@ -2025,6 +2025,58 @@ body:has(.evento-dialogo[open]) {
     }
 }
 
+/* Vestimenta para una actividad (presentación de la reina): primera y a lo ancho */
+.prenda-ocasion .prenda-foto {
+    position: relative;
+}
+
+.prenda-mas {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.4rem 0.85rem;
+    border: 2px solid var(--rojo);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--rojo);
+    font: 800 0.95rem / 1.2 var(--titulos);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+
+.prenda-texto p + p {
+    margin-top: 0.6rem;
+}
+
+.prenda-texto strong {
+    color: var(--texto);
+}
+
+.prenda-lugar a {
+    color: var(--rojo);
+    font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+    .prenda-ocasion {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        grid-template-columns: 2fr 3fr;
+        align-items: center;
+    }
+
+    .prenda-ocasion ~ .prenda-destacada {
+        grid-row: 2;
+    }
+
+    .prenda-ocasion .prenda-texto {
+        padding: 2rem;
+    }
+
+    .prenda-ocasion h2 {
+        font-size: 1.8rem;
+    }
+}
+
 /* Las que vienen, de a tres en pantallas grandes */
 @media (min-width: 60rem) {
     .prendas {
