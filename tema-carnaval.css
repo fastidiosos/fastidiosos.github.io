@@ -1593,3 +1593,17 @@ html.tema-carnaval {
     background: rgb(16 122 70 / 0.3);
     color: #9ee6bd;
 }
+
+.tema-carnaval .prenda-mas {
+    border-color: var(--oro);
+    background: var(--granate-hondo);
+    color: var(--oro);
+}
+
+.tema-carnaval .prenda-texto strong {
+    color: #fff;
+}
+
+.tema-carnaval .prenda-lugar a {
+    color: var(--oro);
+}
