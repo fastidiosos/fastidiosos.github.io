@@ -23,3 +23,10 @@ CREATE TABLE IF NOT EXISTS visitas_detalle (
     visitas INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (dia, tipo, valor)
 );
+
+-- Integrantes de la comparsa. Los datos se cargan con agregar-integrantes.sql.
+CREATE TABLE IF NOT EXISTS integrantes (
+    codigo TEXT PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    foto TEXT NOT NULL DEFAULT ''
+);

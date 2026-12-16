@@ -8,6 +8,8 @@
 //                  "reportes": {"origen": [{"valor": "Facebook", "visitas"}, ...], "pais", "ciudad",
 //                               "dispositivo", "sistema", "navegador", "hora"}}  (últimos 30 días)
 //
+//   GET  /integrantes  responde {"integrantes": [{"codigo": "F01", "nombre", "foto"}, ...]}
+//
 // País y ciudad los da Cloudflare (aproximados, por la conexión). No se guarda la IP ni nada
 // que identifique a una persona: solo totales por día.
 //
@@ -194,6 +196,11 @@ async function listarVisitas(env, origen) {
     return responder({ paginas, total, desde, hoy: diaBolivia(), dias, reportes }, origen);
 }
 
+async function listarIntegrantes(env, origen) {
+    const { results } = await env.DB.prepare("SELECT codigo, nombre, foto FROM integrantes ORDER BY codigo").all();
+    return responder({ integrantes: results }, origen);
+}
+
 export default {
     async fetch(peticion, env) {
         const origen = peticion.headers.get("Origin") || "";
@@ -204,6 +211,7 @@ export default {
         try {
             if (pathname === "/visita" && peticion.method === "POST") return await sumarVisita(peticion, env, origen);
             if (pathname === "/visitas" && peticion.method === "GET") return await listarVisitas(env, origen);
+            if (pathname === "/integrantes" && peticion.method === "GET") return await listarIntegrantes(env, origen);
             return responder({ error: "no encontrado" }, origen, 404);
         } catch (error) {
             console.error(error);

@@ -1,5 +1,6 @@
-// Los integrantes están en /data.json: código, nombre y ruta de la foto.
-// Para agregar, cambiar o quitar a alguien, edita ese archivo.
+// Los integrantes están en la base de datos D1 de Cloudflare: código, nombre y ruta de la foto.
+// Para agregar, cambiar o quitar a alguien, ver "Integrantes" en cloudflare/LEEME.md.
+// La dirección del Worker (apiVisitas) está en js/comun.js.
 // El orden no importa: la página los ordena alfabéticamente.
 //
 // Las fotos van en images/integrantes/ con el nombre que figura en "foto".
@@ -35,8 +36,8 @@ async function mostrarIntegrantes() {
     const lista = document.getElementById("integrantes");
 
     try {
-        const respuesta = await fetch("/data.json");
-        if (!respuesta.ok) throw new Error(`data.json respondió ${respuesta.status}`);
+        const respuesta = await fetch(`${apiVisitas}/integrantes`);
+        if (!respuesta.ok) throw new Error(`/integrantes respondió ${respuesta.status}`);
 
         const { integrantes } = await respuesta.json();
         const tarjetas = integrantes

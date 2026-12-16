@@ -41,6 +41,29 @@ Hazlo en ese orden: si se publica el Worker nuevo antes de crear la tabla, las v
 
 Igual que antes, primero la tabla y después el Worker. Los reportes empiezan a llenarse desde ese momento: las visitas anteriores no tienen estos datos.
 
+## Integrantes
+
+La lista de la página de Integrantes está en la tabla `integrantes` de la misma base.
+
+Para activarla (una sola vez, en este orden):
+
+1. En **D1 → fastidiosos-visitas → Console**, pega [`agregar-integrantes.sql`](agregar-integrantes.sql) y pulsa **Execute**.
+2. En el Worker, **Edit code**, reemplaza todo por el nuevo [`worker.js`](worker.js) y pulsa **Deploy**.
+3. Abre la dirección del Worker seguida de `/integrantes`: debe mostrar la lista.
+
+Para cambiar la lista después, en la misma consola (los cambios se ven al actualizar la página):
+
+```sql
+-- Agregar
+INSERT INTO integrantes (codigo, nombre, foto) VALUES ('F31', 'Nombre Apellido', '/images/integrantes/nombre-apellido.jpg');
+-- Corregir
+UPDATE integrantes SET nombre = 'Nombre Corregido' WHERE codigo = 'F31';
+-- Quitar
+DELETE FROM integrantes WHERE codigo = 'F31';
+```
+
+Las fotos siguen en `images/integrantes/` del repositorio; la base guarda solo su ruta.
+
 ## Publicarlo con la línea de comandos (opcional)
 
 ```sh
