@@ -90,6 +90,7 @@ Si todos los administradores pierden su contraseña, repite los pasos 1 y 3: se 
 - Los movimientos no se borran: se anulan y quedan tachados, con el nombre de quien los anuló.
 - Las contraseñas no se guardan: solo un código derivado de ellas, que no permite leerlas.
 - Tras 8 intentos fallidos, ese usuario espera 15 minutos.
+- Las fotos del panel son miniaturas de `images/integrantes/mini/` (mismo nombre, en `.webp`, 128×128). Si falta una, se usa la foto original.
 
 ## Publicarlo con la línea de comandos (opcional)
 

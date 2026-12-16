@@ -364,7 +364,7 @@ async function quienEs(peticion, env) {
 
 async function leerPanel(env, yo) {
     const consultas = {
-        integrantes: "SELECT codigo, nombre FROM integrantes",
+        integrantes: "SELECT codigo, nombre, foto FROM integrantes",
         movimientos: "SELECT * FROM movimientos ORDER BY fecha DESC, id DESC",
         cobros: "SELECT * FROM cobros ORDER BY id DESC",
         pagos: "SELECT * FROM cobros_integrantes",

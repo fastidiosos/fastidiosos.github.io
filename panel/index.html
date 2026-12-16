@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="/index.css?v=19">
     <link rel="stylesheet" href="/tema-carnaval.css?v=19">
     <link rel="stylesheet" href="/tema-coronadores.css?v=18">
-    <link rel="stylesheet" href="/panel.css?v=1">
+    <link rel="stylesheet" href="/panel.css?v=2">
     <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
     <script>
         var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
@@ -32,21 +32,18 @@
 <body>
     <!-- El menú y el pie de página los agrega js/comun.js -->
     <main>
-        <header class="encabezado">
-            <p class="etiqueta">Solo integrantes</p>
-            <h1 class="cinta"><span>Panel</span></h1>
-        </header>
-
         <section class="contenido">
             <!-- Lo arma js/panel.js; los datos están en Cloudflare (ver cloudflare/LEEME.md) -->
+            <h1 class="solo-lector">Panel de integrantes</h1>
             <div id="panel" class="panel">
-                <p class="panel-vacio">Cargando…</p>
+                <div class="panel-cargando" role="status"><span class="solo-lector">Cargando…</span><i></i><i></i><i></i></div>
             </div>
         </section>
     </main>
 
     <script src="/js/comun.js?v=21"></script>
     <script src="/js/visitas.js?v=16"></script>
-    <script src="/js/panel.js?v=2"></script>
+    <script src="/js/panel-graficos.js?v=1"></script>
+    <script src="/js/panel.js?v=3"></script>
 </body>
 </html>
