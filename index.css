@@ -2115,3 +2115,253 @@ body:has(.evento-dialogo[open]) {
     object-position: 50% 12%;
     box-shadow: var(--sombra);
 }
+
+/* ---------- Inicio: rumbo al carnaval ---------- */
+.cuenta {
+    max-width: 40rem;
+    margin: 0 auto 1.5rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--rojo), var(--verde-oscuro));
+    box-shadow: var(--sombra);
+    color: #fff;
+    text-align: center;
+}
+
+.cuenta-etiqueta {
+    color: var(--dorado);
+    font: 800 0.8rem / 1.2 var(--titulos);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cuenta-titulo {
+    margin-top: 0.35rem;
+    font: 800 clamp(1.35rem, 5vw, 1.9rem) / 1.2 var(--titulos);
+}
+
+.cuenta-numeros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 1.25rem auto 1rem;
+    padding: 0;
+    max-width: 26rem;
+    list-style: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.cuenta-numeros li {
+    padding: 0.6rem 0.25rem 0.5rem;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.12);
+}
+
+.cuenta-numero {
+    display: block;
+    font: 800 clamp(1.6rem, 7vw, 2.4rem) / 1.1 var(--titulos);
+    font-variant-numeric: tabular-nums;
+}
+
+.cuenta-detalle {
+    color: rgb(255 255 255 / 0.85);
+    font-size: 0.95rem;
+}
+
+.cuenta-detalle::first-letter {
+    text-transform: uppercase;
+}
+
+.proxima > a {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.proxima-dia {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    padding: 0.4rem 0;
+    border-radius: 12px;
+    background: var(--rojo);
+    color: #fff;
+    font: 700 0.75rem / 1.1 var(--titulos);
+    text-transform: uppercase;
+}
+
+.proxima-dia strong {
+    font-size: 1.5rem;
+}
+
+.proxima h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+}
+
+.proxima p {
+    font-size: 0.9rem;
+}
+
+.ver-todo {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+/* ---------- Publicaciones ---------- */
+.acceso.publicacion > a {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.publicacion-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+}
+
+.publicacion-texto {
+    display: block;
+    padding: 1.1rem 1.25rem 1.4rem;
+}
+
+.publicacion-fecha {
+    color: var(--verde);
+    font: 800 0.75rem / 1.2 var(--titulos);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.acceso.publicacion h2 {
+    margin: 0.3rem 0 0.4rem;
+    color: var(--texto);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.acceso.publicacion p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* Página de una publicación */
+.titulo-articulo {
+    max-width: 44rem;
+    margin: 0 auto;
+    color: var(--texto);
+    font-size: clamp(1.7rem, 6vw, 2.5rem);
+    font-weight: 800;
+}
+
+.encabezado .etiqueta a {
+    color: inherit;
+}
+
+.articulo-imagen {
+    display: block;
+    width: min(46rem, 100% - 2.5rem);
+    height: auto;
+    margin: 2rem auto 0;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+.articulo-cuerpo {
+    font-size: 1.1rem;
+}
+
+.articulo-cuerpo h2 {
+    margin: 1.75rem 0 0.5rem;
+    color: var(--texto);
+    font-size: 1.35rem;
+}
+
+.articulo-cuerpo ul {
+    margin: 0.9rem 0;
+    color: var(--texto-suave);
+}
+
+.articulo-cuerpo strong {
+    color: var(--texto);
+}
+
+.compartir {
+    width: min(42rem, 100% - 2.5rem);
+    margin: 2.5rem auto 0;
+    padding: 1.25rem;
+    border: 1px dashed var(--borde);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.compartir .botones {
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+button.boton {
+    cursor: pointer;
+}
+
+.compartir-titulo {
+    color: var(--texto);
+    font: 800 1rem / 1.2 var(--titulos);
+}
+
+.volver {
+    width: min(42rem, 100% - 2.5rem);
+    margin: 2rem auto 0;
+    font-weight: 600;
+}
+
+/* ---------- Inicio: síguenos ---------- */
+.siguenos {
+    width: min(48rem, 100% - 2.5rem);
+    margin: 4rem auto 0;
+    padding: 2.25rem 1.5rem;
+    border-radius: 20px;
+    background: var(--fondo-alterno);
+    border: 1px solid var(--borde);
+    text-align: center;
+}
+
+.siguenos h2 {
+    margin-bottom: 0.5rem;
+    color: var(--texto);
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: 800;
+}
+
+.siguenos p:not(.etiqueta) {
+    color: var(--texto-suave);
+}
+
+.siguenos .botones {
+    justify-content: center;
+}
+
+@media (min-width: 40rem) {
+    .accesos.publicaciones {
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+
+    .accesos.proximas {
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
+}
+
+/* Con una sola publicación, la tarjeta queda centrada */
+.accesos.publicaciones:has(> .publicacion:only-child) {
+    max-width: 26rem;
+    margin-inline: auto;
+}

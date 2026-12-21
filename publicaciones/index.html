@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicaciones · Fastidiosos</title>
+    <meta name="description" content="Noticias y novedades de Fastidiosos, comparsa coronadora del Carnaval de Montero 2027.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://fastidiosos.github.io/publicaciones/">
+
+    <!-- Vista previa al compartir el enlace (Facebook, WhatsApp, Instagram, X) -->
+    <meta property="og:site_name" content="Fastidiosos">
+    <meta property="og:locale" content="es_LA">
+    <meta property="og:title" content="Publicaciones · Fastidiosos">
+    <meta property="og:description" content="Noticias y novedades de Fastidiosos, comparsa coronadora del Carnaval de Montero 2027.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fastidiosos.github.io/publicaciones/">
+    <meta property="og:image" content="https://fastidiosos.github.io/images/compartir.jpg">
+    <meta property="og:image:alt" content="Publicaciones · Fastidiosos">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/images/logo-2027.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
+    <link rel="stylesheet" href="/index.css?v=23">
+    <link rel="stylesheet" href="/tema-carnaval.css?v=20">
+    <link rel="stylesheet" href="/tema-coronadores.css?v=23">
+    <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
+    <script>
+        var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
+        if (tema !== "simple") document.documentElement.classList.add("tema-" + tema);
+    </script>
+</head>
+<body>
+    <!-- Página creada por herramientas/publicaciones.mjs. Para publicar, lee las instrucciones de ese archivo. -->
+    <!-- El menú y el pie de página los agrega js/comun.js -->
+    <main>
+        <header class="encabezado">
+            <p class="etiqueta">Noticias</p>
+            <h1 class="cinta"><span>Publicaciones</span></h1>
+        </header>
+
+        <section class="contenido">
+            <ul class="accesos publicaciones">
+                <li class="acceso aparecer publicacion">
+                    <a href="/publicaciones/bienvenidos/">
+                        <img class="publicacion-imagen" src="/images/publicaciones/bienvenidos.jpg" width="1200" height="630" alt="" loading="lazy">
+                        <span class="publicacion-texto">
+                            <time class="publicacion-fecha" datetime="2026-12-21">21 de diciembre de 2026</time>
+                            <h2>¡Bienvenidos a la página oficial de Fastidiosos!</h2>
+                            <p>Ya tenemos página oficial en Facebook. Síguenos para enterarte de todo rumbo al Carnaval de Montero 2027.</p>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="/js/comun.js?v=23"></script>
+</body>
+</html>
