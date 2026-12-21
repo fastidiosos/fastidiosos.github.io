@@ -93,13 +93,41 @@ function contarVisitas() {
     const nueva = !localStorage.getItem(clave);
     if (nueva) localStorage.setItem(clave, "1");
 
+    // La respuesta trae { vistas } en las publicaciones (la usa js/compartir.js)
     return fetch(`${apiVisitas}/visita`, {
         method: "POST",
         // text/plain evita una consulta previa extra del navegador
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({ ruta, nueva, de: dominioAnterior() }),
         keepalive: true,
-    }).catch(() => {});
+    })
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : {}))
+        .catch(() => ({}));
+}
+
+const formatoNumero = new Intl.NumberFormat("es-BO");
+const textoVistas = (n) => `${formatoNumero.format(n)} ${n === 1 ? "vista" : "vistas"}`;
+
+// Cantidad de vistas de las publicaciones: en la tarjeta ([data-vistas="/publicaciones/x/"])
+// y en la propia publicación ([data-vistas-esta], con el número que devuelve la visita recién contada)
+function mostrarVistas() {
+    const pintar = (nodo, n) => {
+        if (typeof n !== "number" || n < 1) return;
+        nodo.textContent = textoVistas(n);
+        nodo.hidden = false;
+    };
+
+    const esta = document.querySelector("[data-vistas-esta]");
+    if (esta) visitaContada.then((datos) => pintar(esta, datos?.vistas));
+
+    const tarjetas = [...document.querySelectorAll("[data-vistas]")];
+    if (!apiVisitas || !tarjetas.length) return;
+    const consulta = new URLSearchParams(tarjetas.map((t) => ["ruta", t.dataset.vistas]));
+    visitaContada
+        .then(() => fetch(`${apiVisitas}/vistas?${consulta}`))
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : {}))
+        .then((vistas) => tarjetas.forEach((t) => pintar(t, vistas[t.dataset.vistas])))
+        .catch(() => {});
 }
 
 function crearPie() {
@@ -410,8 +438,9 @@ if (conMouse && !sinMovimiento) {
 
 crearMenu();
 crearPie();
-// Las visitas (en el panel) esperan a que se cuente esta visita antes de leer los números, así todo cuadra
+// Las visitas (en el panel) y las vistas de las publicaciones esperan a que se cuente esta visita, así todo cuadra
 const visitaContada = contarVisitas();
+mostrarVistas();
 activarBotonTema();
 aplicarTema(temaGuardado());
 animarAlBajar(document.querySelectorAll(".aparecer"));
