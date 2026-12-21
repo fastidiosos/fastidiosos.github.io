@@ -4,23 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carnaval 2027 · Fastidiosos</title>
-    <meta name="description" content="Fastidiosos, comparsa coronadora del carnaval de Montero 2027. La reina se presenta muy pronto.">
+    <meta name="description" content="Jeans Karla Claudio Ferrufino es la Reina del Carnaval de Montero 2027, presentada por Fastidiosos, la comparsa coronadora.">
     <meta name="theme-color" content="#ffffff">
 
     <!-- Vista previa al compartir el enlace -->
     <meta property="og:title" content="Carnaval 2027 · Fastidiosos">
-    <meta property="og:description" content="Fastidiosos, comparsa coronadora del carnaval de Montero 2027. La reina se presenta muy pronto.">
+    <meta property="og:description" content="Jeans Karla Claudio Ferrufino es la Reina del Carnaval de Montero 2027, presentada por Fastidiosos, la comparsa coronadora.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fastidiosos.github.io/carnaval-2027/">
-    <meta property="og:image" content="https://fastidiosos.github.io/images/logo-2027.jpg">
+    <meta property="og:image" content="https://fastidiosos.github.io/images/reina-2027.jpg">
 
     <link rel="icon" href="/images/logo-2027.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
-    <link rel="stylesheet" href="/index.css?v=19">
+    <link rel="stylesheet" href="/index.css?v=22">
     <link rel="stylesheet" href="/tema-carnaval.css?v=19">
-    <link rel="stylesheet" href="/tema-coronadores.css?v=18">
+    <link rel="stylesheet" href="/tema-coronadores.css?v=22">
     <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
     <script>
         var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
@@ -35,23 +35,19 @@
             <h1 class="cinta"><span>Carnaval 2027</span></h1>
         </header>
 
-        <!-- Reina del carnaval. Cuando la presenten:
-             1. Cambia "Próximamente" por su nombre.
-             2. Guarda su foto en images/reina-2027.jpg y cambia el bloque
-                <div class="reina-silueta">…</div> por:
-                <img class="reina-foto" src="/images/reina-2027.jpg" alt="Reina del carnaval de Montero 2027">
-             3. Cambia el texto de abajo. -->
+        <!-- Reina del carnaval 2027. Foto en images/reina-2027.webp (y .jpg de respaldo). -->
         <section class="reina">
             <div class="reina-marco">
-                <div class="reina-silueta" aria-hidden="true">
-                    <span class="reina-corona">👑</span>
-                    <span class="reina-interrogacion">?</span>
-                </div>
+                <picture>
+                    <source srcset="/images/reina-2027.webp" type="image/webp">
+                    <img class="reina-foto" src="/images/reina-2027.jpg" width="900" height="1350" alt="Jeans Karla Claudio Ferrufino, Reina del Carnaval de Montero 2027, con un vestido dorado de pedrería.">
+                </picture>
             </div>
             <div class="reina-texto">
                 <p class="etiqueta">Reina del carnaval de Montero 2027</p>
-                <h2 class="proximamente">Próximamente</h2>
-                <p>Muy pronto presentaremos a la reina que coronaremos en el carnaval de Montero 2027. ¡Atentos a nuestras redes!</p>
+                <h2 class="proximamente reina-nombre">Jeans Karla Claudio Ferrufino</h2>
+                <p>Montero ya tiene a su reina. Jeans Karla fue presentada y proclamada oficialmente el 19 de diciembre en Bora Bora, en una noche de alegría organizada por Fastidiosos, la comparsa coronadora, junto a la Asociación Montereña de Comparsas Carnavaleras (AMCC).</p>
+                <p>Desde ahora representa la belleza, la tradición y el espíritu carnavalero de Montero. Nos acompañará en las actividades precarnavaleras de diciembre y enero, en las jornadas centrales de febrero y en el tradicional corso montereño. ¡Viva nuestra reina!</p>
                 <a class="boton" href="https://www.facebook.com/groups/229197970433723" target="_blank" rel="noopener">Síguenos en Facebook</a>
             </div>
         </section>
@@ -84,7 +80,7 @@
                     <div>
                         <span class="acceso-icono" aria-hidden="true">👑</span>
                         <h3>Reina</h3>
-                        <p>Próximamente.</p>
+                        <p>Jeans Karla Claudio Ferrufino.</p>
                     </div>
                 </li>
                 <li class="acceso aparecer">
