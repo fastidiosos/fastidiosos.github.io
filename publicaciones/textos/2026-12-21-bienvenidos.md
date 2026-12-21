@@ -1,12 +1,16 @@
 ---
 titulo: ¡Bienvenidos a la página oficial de Fastidiosos!
-resumen: Ya tenemos página oficial en Facebook. Síguenos para enterarte de todo rumbo al Carnaval de Montero 2027.
+resumen: Reviviendo tradiciones, rumbo al Carnaval de Montero 2027: mucha alegría para nuestro pueblo y los eventos carnavaleros tradicionales de siempre.
 imagen: /images/publicaciones/bienvenidos.jpg
 ---
 👑🎭 ¡Bienvenidos a la página oficial de **Fastidiosos**!
 
-Somos una comparsa tradicional de Montero, Santa Cruz, Bolivia, y en 2027 tenemos el honor de ser la **comparsa coronadora del Carnaval de Montero**. Recibimos este honor con gratitud: a Montero, a las comparsas que mantienen viva la fiesta y a cada fastidioso que llevó nuestros colores año tras año.
+Somos una comparsa tradicional de Montero, Santa Cruz, Bolivia, y en 2027 tenemos el honor de ser la **comparsa coronadora del Carnaval de Montero**.
 
-👸 Nuestra reina del carnaval 2027 es **Jeans Karla Claudio Ferrufino**. ¡Viva nuestra reina! [Conócela aquí](/carnaval-2027/).
+Llegamos **recordando y reviviendo nuestras tradiciones**, las de siempre, las que hacen del carnaval montereño una fiesta única.
 
-Síguenos en nuestra [página de Facebook](https://www.facebook.com/fastidiososmontero) para enterarte de las [actividades precarnavaleras](/actividades/), la [vestimenta](/vestimenta/) y todo lo que viene rumbo al corso. 🎉
+Vamos a traer **mucha alegría a este pueblo**, con muchos **eventos carnavaleros tradicionales del Carnaval de Montero**: precarnavaleros, la coronación, el corso y mucho más. 🎉
+
+Síguenos en nuestra [página de Facebook](https://www.facebook.com/fastidiososmontero) y revisa el [calendario de actividades](/actividades/) para no perderte ninguno.
+
+¡Que viva el carnaval montereño! 🥁

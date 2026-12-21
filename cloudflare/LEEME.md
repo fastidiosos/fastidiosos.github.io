@@ -41,6 +41,13 @@ Hazlo en ese orden: si se publica el Worker nuevo antes de crear la tabla, las v
 
 Igual que antes, primero la tabla y después el Worker. Los reportes empiezan a llenarse desde ese momento: las visitas anteriores no tienen estos datos.
 
+## Vistas de las publicaciones
+
+Cada publicación (`/publicaciones/.../`) muestra cuántas veces se vio. Las cifras de las demás páginas siguen siendo solo para el panel.
+
+No hace falta tocar la base: solo actualizar el Worker. En el Worker, **Edit code**, reemplaza todo por el nuevo [`worker.js`](worker.js) y pulsa **Deploy**.
+Hasta que se haga, las visitas a las publicaciones no se cuentan y el número no aparece.
+
 ## Integrantes
 
 La lista de la página de Integrantes está en la tabla `integrantes` de la misma base.

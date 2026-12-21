@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sitio = "https://fastidiosos.github.io";
 const imagenPorDefecto = "/images/compartir.jpg";
-const versiones = { css: 23, carnaval: 20, coronadores: 23, comun: 23, compartir: 1 };
+const versiones = { css: 24, carnaval: 21, coronadores: 24, comun: 25, compartir: 1 };
 
 const escapar = (texto) =>
     String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -132,7 +132,10 @@ function tarjeta(p, nivel = "h3") {
                     <a href="/publicaciones/${p.slug}/">
                         <img class="publicacion-imagen" src="${p.imagen}" width="1200" height="630" alt="" loading="lazy">
                         <span class="publicacion-texto">
-                            <time class="publicacion-fecha" datetime="${p.fecha}">${fechaLarga(p.fecha)}</time>
+                            <span class="publicacion-datos">
+                                <time class="publicacion-fecha" datetime="${p.fecha}">${fechaLarga(p.fecha)}</time>
+                                <span class="publicacion-vistas" data-vistas="/publicaciones/${p.slug}/" hidden></span>
+                            </span>
                             <${nivel}>${escapar(p.titulo)}</${nivel}>
                             <p>${escapar(p.resumen)}</p>
                         </span>
@@ -155,6 +158,7 @@ function paginaPublicacion(p) {
             <header class="encabezado">
                 <p class="etiqueta"><a href="/publicaciones/">Publicaciones</a> · <time datetime="${p.fecha}">${fechaLarga(p.fecha)}</time></p>
                 <h1 class="titulo-articulo">${escapar(p.titulo)}</h1>
+                <p class="articulo-vistas" data-vistas-esta hidden></p>
             </header>
 
             <img class="articulo-imagen" src="${p.imagen}" width="1200" height="630" alt="">

@@ -670,3 +670,12 @@ html.tema-coronadores {
     font-family: var(--letras-fiesta);
     font-weight: 400;
 }
+
+/* --- Grupos del menú --- */
+@media (min-width: 64rem) {
+    .tema-coronadores .submenu {
+        border: 2px solid #e0b13a;
+        border-top: 4px solid var(--rojo);
+        background: var(--fondo);
+    }
+}

@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
-    <link rel="stylesheet" href="/index.css?v=23">
-    <link rel="stylesheet" href="/tema-carnaval.css?v=20">
-    <link rel="stylesheet" href="/tema-coronadores.css?v=23">
+    <link rel="stylesheet" href="/index.css?v=24">
+    <link rel="stylesheet" href="/tema-carnaval.css?v=21">
+    <link rel="stylesheet" href="/tema-coronadores.css?v=24">
     <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
     <script>
         var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
@@ -47,9 +47,12 @@
                     <a href="/publicaciones/bienvenidos/">
                         <img class="publicacion-imagen" src="/images/publicaciones/bienvenidos.jpg" width="1200" height="630" alt="" loading="lazy">
                         <span class="publicacion-texto">
-                            <time class="publicacion-fecha" datetime="2026-12-21">21 de diciembre de 2026</time>
+                            <span class="publicacion-datos">
+                                <time class="publicacion-fecha" datetime="2026-12-21">21 de diciembre de 2026</time>
+                                <span class="publicacion-vistas" data-vistas="/publicaciones/bienvenidos/" hidden></span>
+                            </span>
                             <h2>¡Bienvenidos a la página oficial de Fastidiosos!</h2>
-                            <p>Ya tenemos página oficial en Facebook. Síguenos para enterarte de todo rumbo al Carnaval de Montero 2027.</p>
+                            <p>Reviviendo tradiciones, rumbo al Carnaval de Montero 2027: mucha alegría para nuestro pueblo y los eventos carnavaleros tradicionales de siempre.</p>
                         </span>
                     </a>
                 </li>
@@ -57,6 +60,6 @@
         </section>
     </main>
 
-    <script src="/js/comun.js?v=23"></script>
+    <script src="/js/comun.js?v=25"></script>
 </body>
 </html>

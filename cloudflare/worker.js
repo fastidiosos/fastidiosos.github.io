@@ -23,8 +23,11 @@ const ORIGENES = ["https://fastidiosos.github.io", "http://localhost:8123"];
 // Bolivia está en UTC-4 todo el año: los días se cuentan en esa hora
 const HORA_BOLIVIA = "-4 hours";
 
-// Solo rutas cortas del sitio, como "/", "/historia/" o "/carnaval-2027/"
-const RUTA_VALIDA = /^\/([a-z0-9-]{1,40}\/)?$/;
+// Solo rutas cortas del sitio, como "/", "/historia/" o "/publicaciones/bienvenidos/"
+const RUTA_VALIDA = /^\/([a-z0-9-]{1,40}\/){0,2}$/;
+
+// Las publicaciones muestran en público cuántas veces se vieron (el resto de las cifras es solo para el panel)
+const RUTA_PUBLICACION = /^\/publicaciones\/[a-z0-9-]{1,40}\/$/;
 
 function normalizarRuta(ruta) {
     let limpia = String(ruta || "/").toLowerCase().split(/[?#]/)[0].replace(/index\.html$/, "");
@@ -160,7 +163,27 @@ async function sumarVisita(peticion, env, origen) {
         ),
     ]);
 
+    // En una publicación, devuelve sus vistas ya contando esta
+    if (RUTA_PUBLICACION.test(ruta)) {
+        const vistas = await env.DB.prepare("SELECT SUM(visitas) AS vistas FROM visitas_dia WHERE ruta = ?1").bind(ruta).first("vistas");
+        return responder({ ok: true, vistas: vistas ?? 0 }, origen);
+    }
     return responder({ ok: true }, origen);
+}
+
+// Vistas de varias publicaciones a la vez (para las tarjetas del Inicio y de Publicaciones).
+// GET /vistas?ruta=/publicaciones/a/&ruta=/publicaciones/b/  →  { "/publicaciones/a/": 12, ... }
+async function listarVistas(peticion, origen, env) {
+    const rutas = [...new Set(new URL(peticion.url).searchParams.getAll("ruta").map(normalizarRuta))]
+        .filter((ruta) => ruta && RUTA_PUBLICACION.test(ruta))
+        .slice(0, 30);
+    if (!rutas.length) return responder({}, origen);
+    const { results } = await env.DB.prepare(
+        `SELECT ruta, SUM(visitas) AS vistas FROM visitas_dia WHERE ruta IN (${rutas.map((_, i) => `?${i + 1}`).join(", ")}) GROUP BY ruta`
+    ).bind(...rutas).all();
+    const vistas = Object.fromEntries(rutas.map((ruta) => [ruta, 0]));
+    for (const fila of results) vistas[fila.ruta] = fila.vistas;
+    return responder(vistas, origen);
 }
 
 async function listarVisitas(env, origen) {
@@ -602,6 +625,7 @@ export default {
         try {
             if (pathname === "/visita" && peticion.method === "POST") return await sumarVisita(peticion, env, origen);
             if (pathname === "/integrantes" && peticion.method === "GET") return await listarIntegrantes(env, origen);
+            if (pathname === "/vistas" && peticion.method === "GET") return await listarVistas(peticion, origen, env);
             if (pathname.startsWith("/panel/")) return await atenderPanel(peticion, env, origen, pathname.slice(7));
             return responder({ error: "no encontrado" }, origen, 404);
         } catch (error) {

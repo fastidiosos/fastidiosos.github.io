@@ -18,20 +18,65 @@ const redes = [
     { nombre: "Grupo de Facebook", enlace: "https://www.facebook.com/groups/229197970433723" },
 ];
 
+// Menú de arriba: algunas secciones van juntas en "La comparsa" para que todo entre en una fila.
+// El pie de página sigue mostrando todas sueltas. Cada ruta debe estar en "secciones".
+const menuPrincipal = [
+    "/",
+    "/carnaval-2027/",
+    "/actividades/",
+    "/publicaciones/",
+    { nombre: "La comparsa", rutas: ["/historia/", "/integrantes/", "/vestimenta/", "/panel/"] },
+    "/info/",
+];
+
 function rutaActual() {
     const ruta = location.pathname.replace(/index\.html$/, "");
     return ruta.endsWith("/") ? ruta : `${ruta}/`;
 }
 
+const esActual = (ruta, actual = rutaActual()) => ruta === actual || (ruta !== "/" && actual.startsWith(ruta));
+const seccion = (ruta) => secciones.find((s) => s.ruta === ruta) ?? { nombre: ruta, ruta };
+
+function enlace({ nombre, ruta }) {
+    const activo = esActual(ruta) ? ' aria-current="page"' : "";
+    return `<li><a href="${ruta}"${activo}>${nombre}</a></li>`;
+}
+
+// Todas las secciones sueltas (pie de página)
 function enlacesMenu() {
-    const actual = rutaActual();
-    return secciones
-        .map(({ nombre, ruta }) => {
-            const dentro = ruta === actual || (ruta !== "/" && actual.startsWith(ruta));
-            const activo = dentro ? ' aria-current="page"' : "";
-            return `<li><a href="${ruta}"${activo}>${nombre}</a></li>`;
+    return secciones.map(enlace).join("");
+}
+
+// Menú de arriba, con grupos
+function enlacesMenuPrincipal() {
+    return menuPrincipal
+        .map((item, i) => {
+            if (typeof item === "string") return enlace(seccion(item));
+            const hijos = item.rutas.map(seccion);
+            const activo = hijos.some((h) => esActual(h.ruta)) ? " activo" : "";
+            return `<li class="grupo">
+                <button class="grupo-boton${activo}" type="button" aria-expanded="false" aria-controls="submenu-${i}">${item.nombre}</button>
+                <ul class="submenu" id="submenu-${i}">${hijos.map(enlace).join("")}</ul>
+            </li>`;
         })
         .join("");
+}
+
+function activarGrupos(cabecera) {
+    const botones = [...cabecera.querySelectorAll(".grupo-boton")];
+    const cerrar = (excepto) => botones.forEach((b) => b !== excepto && b.setAttribute("aria-expanded", "false"));
+    botones.forEach((boton) =>
+        boton.addEventListener("click", () => {
+            cerrar(boton);
+            boton.setAttribute("aria-expanded", String(boton.getAttribute("aria-expanded") !== "true"));
+        }),
+    );
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".grupo")) cerrar();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") cerrar();
+    });
 }
 
 function crearMenu() {
@@ -50,7 +95,7 @@ function crearMenu() {
                 <span class="solo-lector">Abrir menú</span>
             </button>
             </div>
-            <ul class="enlaces" id="enlaces-menu">${enlacesMenu()}</ul>
+            <ul class="enlaces" id="enlaces-menu">${enlacesMenuPrincipal()}</ul>
         </nav>`;
 
     const boton = cabecera.querySelector(".boton-menu");
@@ -60,6 +105,7 @@ function crearMenu() {
         cabecera.classList.toggle("abierto", !abierto);
     });
 
+    activarGrupos(cabecera);
     document.body.prepend(cabecera);
 }
 
@@ -93,13 +139,41 @@ function contarVisitas() {
     const nueva = !localStorage.getItem(clave);
     if (nueva) localStorage.setItem(clave, "1");
 
+    // La respuesta trae { vistas } en las publicaciones (la usa js/compartir.js)
     return fetch(`${apiVisitas}/visita`, {
         method: "POST",
         // text/plain evita una consulta previa extra del navegador
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({ ruta, nueva, de: dominioAnterior() }),
         keepalive: true,
-    }).catch(() => {});
+    })
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : {}))
+        .catch(() => ({}));
+}
+
+const formatoNumero = new Intl.NumberFormat("es-BO");
+const textoVistas = (n) => `${formatoNumero.format(n)} ${n === 1 ? "vista" : "vistas"}`;
+
+// Cantidad de vistas de las publicaciones: en la tarjeta ([data-vistas="/publicaciones/x/"])
+// y en la propia publicación ([data-vistas-esta], con el número que devuelve la visita recién contada)
+function mostrarVistas() {
+    const pintar = (nodo, n) => {
+        if (typeof n !== "number" || n < 1) return;
+        nodo.textContent = textoVistas(n);
+        nodo.hidden = false;
+    };
+
+    const esta = document.querySelector("[data-vistas-esta]");
+    if (esta) visitaContada.then((datos) => pintar(esta, datos?.vistas));
+
+    const tarjetas = [...document.querySelectorAll("[data-vistas]")];
+    if (!apiVisitas || !tarjetas.length) return;
+    const consulta = new URLSearchParams(tarjetas.map((t) => ["ruta", t.dataset.vistas]));
+    visitaContada
+        .then(() => fetch(`${apiVisitas}/vistas?${consulta}`))
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : {}))
+        .then((vistas) => tarjetas.forEach((t) => pintar(t, vistas[t.dataset.vistas])))
+        .catch(() => {});
 }
 
 function crearPie() {
@@ -410,8 +484,9 @@ if (conMouse && !sinMovimiento) {
 
 crearMenu();
 crearPie();
-// Las visitas (en el panel) esperan a que se cuente esta visita antes de leer los números, así todo cuadra
+// Las visitas (en el panel) y las vistas de las publicaciones esperan a que se cuente esta visita, así todo cuadra
 const visitaContada = contarVisitas();
+mostrarVistas();
 activarBotonTema();
 aplicarTema(temaGuardado());
 animarAlBajar(document.querySelectorAll(".aparecer"));

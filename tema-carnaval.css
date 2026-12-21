@@ -1107,7 +1107,7 @@ html.tema-carnaval {
     }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 64rem) {
 .tema-carnaval .boton-menu {
         display: none;
     }
@@ -1642,4 +1642,35 @@ html.tema-carnaval {
 
 .tema-carnaval .compartir {
     border-color: rgb(227 185 89 / 0.55);
+}
+
+/* --- Grupos del menú --- */
+.tema-carnaval .grupo-boton {
+    color: rgb(246 236 212 / 0.7);
+}
+
+@media (min-width: 64rem) {
+    .tema-carnaval .grupo-boton {
+        padding-inline: 0.5rem;
+        border-radius: 999px;
+        color: var(--marfil);
+        font: 700 0.85rem / 1 var(--titulos);
+        letter-spacing: 0.04em;
+    }
+
+    .tema-carnaval .grupo-boton:hover,
+    .tema-carnaval .grupo-boton.activo {
+        color: var(--oro);
+        box-shadow: none;
+    }
+
+    .tema-carnaval .submenu {
+        border: 2px solid rgb(227 185 89 / 0.55);
+        background: rgb(6 23 26 / 0.97);
+    }
+
+    .tema-carnaval .enlaces .submenu a[aria-current="page"] {
+        background: var(--metal);
+        border-radius: 999px;
+    }
 }
