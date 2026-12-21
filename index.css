@@ -2518,3 +2518,32 @@ button.boton {
         box-shadow: none;
     }
 }
+
+/* Video y fotos dentro de una publicación */
+.articulo-video {
+    display: block;
+    width: min(46rem, 100% - 2.5rem);
+    margin: 1.5rem auto 0;
+    border-radius: 16px;
+    background: #000;
+    box-shadow: var(--sombra);
+}
+
+.articulo-foto {
+    margin: 1.5rem 0;
+}
+
+.articulo-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+}
+
+.articulo-foto figcaption {
+    margin-top: 0.5rem;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    text-align: center;
+}
