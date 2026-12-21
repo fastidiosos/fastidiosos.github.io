@@ -1132,8 +1132,8 @@ main {
     }
 }
 
-/* Menú en una sola fila, sin botón (con 8 secciones necesita más ancho) */
-@media (min-width: 72rem) {
+/* Menú en una sola fila, sin botón (desde el ancho de una tablet acostada) */
+@media (min-width: 64rem) {
     .boton-menu {
         display: none;
     }
@@ -2398,4 +2398,123 @@ button.boton {
 .tema-carnaval .publicacion-vistas,
 .tema-carnaval .articulo-vistas {
     color: rgb(246 236 212 / 0.8);
+}
+
+/* ---------- Grupos del menú ("La comparsa") ---------- */
+.enlaces .grupo {
+    position: relative;
+}
+
+/* Celular: el grupo es un título y sus secciones se ven debajo, con sangría */
+.grupo-boton {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 0.75rem 0.35rem;
+    border: 0;
+    background: none;
+    color: var(--texto-suave);
+    font: 800 0.75rem / 1 var(--titulos);
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.submenu {
+    padding: 0 0 0 0.75rem;
+    list-style: none;
+}
+
+@media (min-width: 64rem) {
+    .grupo-boton {
+        display: flex;
+        gap: 0.3rem;
+        align-items: center;
+        width: auto;
+        padding: 0.65rem 0.55rem;
+        border-radius: 8px;
+        color: var(--texto);
+        font: 600 0.95rem / 1 var(--titulos);
+        letter-spacing: 0;
+        text-transform: none;
+        white-space: nowrap;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    .grupo-boton::after {
+        content: "";
+        width: 0.4rem;
+        height: 0.4rem;
+        margin-top: -0.2rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 0.15s ease;
+    }
+
+    .grupo-boton[aria-expanded="true"]::after {
+        margin-top: 0.15rem;
+        transform: rotate(-135deg);
+    }
+
+    .grupo-boton:hover,
+    .grupo-boton.activo {
+        color: var(--rojo);
+    }
+
+    .grupo-boton.activo {
+        box-shadow: inset 0 -3px 0 var(--rojo);
+        border-radius: 0;
+    }
+
+    .submenu {
+        position: absolute;
+        top: calc(100% + 0.4rem);
+        left: 50%;
+        z-index: 60;
+        display: none;
+        min-width: 13rem;
+        padding: 0.4rem;
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+        transform: translateX(-50%);
+    }
+
+    .grupo-boton[aria-expanded="true"] + .submenu {
+        display: grid;
+        gap: 0.15rem;
+        animation: abrir-temas 0.18s ease-out;
+    }
+
+    /* Con mouse también se abre al pasar por encima */
+    @media (hover: hover) {
+        .grupo:hover .submenu {
+            display: grid;
+            gap: 0.15rem;
+        }
+
+        /* Puente invisible para que no se cierre al bajar el mouse */
+        .grupo:hover::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 0.5rem;
+        }
+    }
+
+    .submenu a {
+        padding: 0.7rem 0.8rem;
+        border-radius: 8px;
+    }
+
+    .enlaces .submenu a[aria-current="page"] {
+        border-radius: 8px;
+        background: var(--rojo-suave);
+        box-shadow: none;
+    }
 }

@@ -18,20 +18,65 @@ const redes = [
     { nombre: "Grupo de Facebook", enlace: "https://www.facebook.com/groups/229197970433723" },
 ];
 
+// Menú de arriba: algunas secciones van juntas en "La comparsa" para que todo entre en una fila.
+// El pie de página sigue mostrando todas sueltas. Cada ruta debe estar en "secciones".
+const menuPrincipal = [
+    "/",
+    "/carnaval-2027/",
+    "/actividades/",
+    "/publicaciones/",
+    { nombre: "La comparsa", rutas: ["/historia/", "/integrantes/", "/vestimenta/", "/panel/"] },
+    "/info/",
+];
+
 function rutaActual() {
     const ruta = location.pathname.replace(/index\.html$/, "");
     return ruta.endsWith("/") ? ruta : `${ruta}/`;
 }
 
+const esActual = (ruta, actual = rutaActual()) => ruta === actual || (ruta !== "/" && actual.startsWith(ruta));
+const seccion = (ruta) => secciones.find((s) => s.ruta === ruta) ?? { nombre: ruta, ruta };
+
+function enlace({ nombre, ruta }) {
+    const activo = esActual(ruta) ? ' aria-current="page"' : "";
+    return `<li><a href="${ruta}"${activo}>${nombre}</a></li>`;
+}
+
+// Todas las secciones sueltas (pie de página)
 function enlacesMenu() {
-    const actual = rutaActual();
-    return secciones
-        .map(({ nombre, ruta }) => {
-            const dentro = ruta === actual || (ruta !== "/" && actual.startsWith(ruta));
-            const activo = dentro ? ' aria-current="page"' : "";
-            return `<li><a href="${ruta}"${activo}>${nombre}</a></li>`;
+    return secciones.map(enlace).join("");
+}
+
+// Menú de arriba, con grupos
+function enlacesMenuPrincipal() {
+    return menuPrincipal
+        .map((item, i) => {
+            if (typeof item === "string") return enlace(seccion(item));
+            const hijos = item.rutas.map(seccion);
+            const activo = hijos.some((h) => esActual(h.ruta)) ? " activo" : "";
+            return `<li class="grupo">
+                <button class="grupo-boton${activo}" type="button" aria-expanded="false" aria-controls="submenu-${i}">${item.nombre}</button>
+                <ul class="submenu" id="submenu-${i}">${hijos.map(enlace).join("")}</ul>
+            </li>`;
         })
         .join("");
+}
+
+function activarGrupos(cabecera) {
+    const botones = [...cabecera.querySelectorAll(".grupo-boton")];
+    const cerrar = (excepto) => botones.forEach((b) => b !== excepto && b.setAttribute("aria-expanded", "false"));
+    botones.forEach((boton) =>
+        boton.addEventListener("click", () => {
+            cerrar(boton);
+            boton.setAttribute("aria-expanded", String(boton.getAttribute("aria-expanded") !== "true"));
+        }),
+    );
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".grupo")) cerrar();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") cerrar();
+    });
 }
 
 function crearMenu() {
@@ -50,7 +95,7 @@ function crearMenu() {
                 <span class="solo-lector">Abrir menú</span>
             </button>
             </div>
-            <ul class="enlaces" id="enlaces-menu">${enlacesMenu()}</ul>
+            <ul class="enlaces" id="enlaces-menu">${enlacesMenuPrincipal()}</ul>
         </nav>`;
 
     const boton = cabecera.querySelector(".boton-menu");
@@ -60,6 +105,7 @@ function crearMenu() {
         cabecera.classList.toggle("abierto", !abierto);
     });
 
+    activarGrupos(cabecera);
     document.body.prepend(cabecera);
 }
 
