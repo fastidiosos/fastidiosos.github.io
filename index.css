@@ -2365,3 +2365,37 @@ button.boton {
     max-width: 26rem;
     margin-inline: auto;
 }
+
+/* Cantidad de vistas de las publicaciones (la llena js/comun.js) */
+.publicacion-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+}
+
+.publicacion-vistas,
+.articulo-vistas {
+    color: var(--texto-suave);
+    font: 700 0.75rem / 1.2 var(--titulos);
+    letter-spacing: 0.04em;
+}
+
+.publicacion-vistas::before,
+.articulo-vistas::before {
+    content: "👁 ";
+}
+
+.articulo-vistas {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.tema-coronadores .encabezado .articulo-vistas {
+    color: #ffe08a;
+}
+
+.tema-carnaval .publicacion-vistas,
+.tema-carnaval .articulo-vistas {
+    color: rgb(246 236 212 / 0.8);
+}
