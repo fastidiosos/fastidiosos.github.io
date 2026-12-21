@@ -13,7 +13,8 @@ const secciones = [
 
 // Redes sociales del pie de página.
 const redes = [
-    { nombre: "Facebook", enlace: "https://www.facebook.com/groups/229197970433723" },
+    { nombre: "Página de Facebook", enlace: "https://www.facebook.com/fastidiososmontero" },
+    { nombre: "Grupo de Facebook", enlace: "https://www.facebook.com/groups/229197970433723" },
 ];
 
 function rutaActual() {
