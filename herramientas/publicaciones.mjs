@@ -8,8 +8,12 @@
 //        resumen: una o dos frases (sale debajo del título al compartir)
 //        imagen:  opcional, por ejemplo /images/publicaciones/mi-foto.jpg
 //                 Para Facebook lo ideal es 1200 x 630. Sin imagen se usa /images/compartir.jpg
+//        hora:    opcional, por ejemplo 18:30 (ordena las publicaciones del mismo día)
+//        video:   opcional, un .mp4 en /videos/ (se muestra debajo de la imagen)
+//        portada: opcional, la imagen que se ve antes de darle play al video
 //   3. Debajo va el texto. Deja una línea en blanco entre párrafos.
 //      **negrita**, *cursiva*, [texto del enlace](https://...), "- " al inicio para listas, "## " para subtítulos.
+//      Una foto en medio del texto: ![descripción](/images/publicaciones/foto.jpg) sola en su párrafo.
 //   4. Corre:  node herramientas/publicaciones.mjs
 //      Esto crea publicaciones/titulo-corto/index.html, actualiza publicaciones/index.html
 //      y las últimas publicaciones del Inicio. Sube todos los cambios.
@@ -51,13 +55,18 @@ function leer(archivo) {
     }
     if (!datos.titulo) throw new Error(`${archivo}: falta "titulo"`);
     const imagen = datos.imagen || imagenPorDefecto;
-    if (!existsSync(join(raiz, imagen))) throw new Error(`${archivo}: no existe la imagen ${imagen}`);
+    for (const ruta of [imagen, datos.video, datos.portada].filter(Boolean)) {
+        if (!existsSync(join(raiz, ruta))) throw new Error(`${archivo}: no existe ${ruta}`);
+    }
     return {
         slug,
         fecha,
         titulo: datos.titulo,
         resumen: datos.resumen || "",
         imagen,
+        hora: /^\d{1,2}:\d{2}$/.test(datos.hora ?? "") ? datos.hora.padStart(5, "0") : "00:00",
+        video: datos.video || "",
+        portada: datos.portada || "",
         cuerpo: contenido.slice(cabecera[0].length).trim(),
     };
 }
@@ -83,6 +92,11 @@ function aHtml(cuerpo) {
                 return `<ul>${lineas.map((l) => `<li>${enLinea(l.slice(2))}</li>`).join("")}</ul>`;
             }
             if (lineas.length === 1 && lineas[0].startsWith("## ")) return `<h2>${enLinea(lineas[0].slice(3))}</h2>`;
+            const foto = lineas.length === 1 && lineas[0].match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+            if (foto) {
+                const pie = foto[1] ? `<figcaption>${escapar(foto[1])}</figcaption>` : "";
+                return `<figure class="articulo-foto"><img src="${foto[2]}" alt="${escapar(foto[1])}" loading="lazy">${pie}</figure>`;
+            }
             return `<p>${lineas.map(enLinea).join("<br>")}</p>`;
         })
         .join("\n                ");
@@ -162,7 +176,9 @@ function paginaPublicacion(p) {
             </header>
 
             <img class="articulo-imagen" src="${p.imagen}" width="1200" height="630" alt="">
-
+${p.video ? `
+            <video class="articulo-video" src="${p.video}" controls playsinline preload="metadata"${p.portada ? ` poster="${p.portada}"` : ""}></video>
+` : ""}
             <div class="texto articulo-cuerpo">
                 ${aHtml(p.cuerpo)}
             </div>
@@ -215,7 +231,7 @@ function paginaListado(lista) {
 // ---------- Armar todo ----------
 
 const textos = readdirSync(join(raiz, "publicaciones/textos")).filter((a) => a.endsWith(".md"));
-const lista = textos.map(leer).sort((a, b) => b.fecha.localeCompare(a.fecha) || a.slug.localeCompare(b.slug));
+const lista = textos.map(leer).sort((a, b) => `${b.fecha} ${b.hora}`.localeCompare(`${a.fecha} ${a.hora}`) || a.slug.localeCompare(b.slug));
 
 const repetidos = lista.map((p) => p.slug).filter((s, i, todos) => todos.indexOf(s) !== i);
 if (repetidos.length) throw new Error(`Hay dos publicaciones con el mismo titulo-corto: ${repetidos.join(", ")}`);

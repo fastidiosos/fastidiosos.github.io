@@ -1,6 +1,7 @@
 ---
 titulo: ¡Bienvenidos a la página oficial de Fastidiosos!
 resumen: Reviviendo tradiciones, rumbo al Carnaval de Montero 2027: mucha alegría para nuestro pueblo y los eventos carnavaleros tradicionales de siempre.
+hora: 11:00
 imagen: /images/publicaciones/bienvenidos.jpg
 ---
 👑🎭 ¡Bienvenidos a la página oficial de **Fastidiosos**!
