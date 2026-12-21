@@ -7,6 +7,7 @@ const secciones = [
     { nombre: "Vestimenta", ruta: "/vestimenta/" },
     { nombre: "Integrantes", ruta: "/integrantes/" },
     { nombre: "Actividades", ruta: "/actividades/" },
+    { nombre: "Publicaciones", ruta: "/publicaciones/" },
     { nombre: "Info", ruta: "/info/" },
     { nombre: "Panel", ruta: "/panel/" },
 ];
@@ -26,7 +27,8 @@ function enlacesMenu() {
     const actual = rutaActual();
     return secciones
         .map(({ nombre, ruta }) => {
-            const activo = ruta === actual ? ' aria-current="page"' : "";
+            const dentro = ruta === actual || (ruta !== "/" && actual.startsWith(ruta));
+            const activo = dentro ? ' aria-current="page"' : "";
             return `<li><a href="${ruta}"${activo}>${nombre}</a></li>`;
         })
         .join("");

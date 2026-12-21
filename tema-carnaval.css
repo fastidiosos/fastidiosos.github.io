@@ -1607,3 +1607,39 @@ html.tema-carnaval {
 .tema-carnaval .prenda-lugar a {
     color: var(--oro);
 }
+
+/* --- Inicio: cuenta regresiva, publicaciones y síguenos --- */
+.tema-carnaval .cuenta {
+    border: 2px solid rgb(227 185 89 / 0.55);
+    background: linear-gradient(160deg, var(--granate), var(--granate-hondo));
+}
+
+.tema-carnaval .cuenta-numeros li {
+    background: rgb(0 0 0 / 0.25);
+}
+
+.tema-carnaval .acceso.publicacion h2,
+.tema-carnaval .titulo-articulo,
+.tema-carnaval .siguenos h2,
+.tema-carnaval .compartir-titulo,
+.tema-carnaval .articulo-cuerpo strong,
+.tema-carnaval .articulo-cuerpo h2 {
+    color: var(--marfil);
+}
+
+.tema-carnaval .publicacion-fecha {
+    color: var(--oro);
+}
+
+.tema-carnaval .siguenos {
+    border-color: rgb(227 185 89 / 0.55);
+    background: linear-gradient(160deg, var(--verde), var(--verde-hondo));
+}
+
+.tema-carnaval .siguenos p:not(.etiqueta) {
+    color: rgb(246 236 212 / 0.85);
+}
+
+.tema-carnaval .compartir {
+    border-color: rgb(227 185 89 / 0.55);
+}
