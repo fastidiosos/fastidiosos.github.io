@@ -618,3 +618,7 @@ html.tema-coronadores {
 .tema-coronadores .titulo-dorado .brillo {
     color: var(--rojo);
 }
+
+.tema-coronadores .aviso-foto {
+    border-color: var(--oro);
+}

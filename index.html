@@ -18,9 +18,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
-    <link rel="stylesheet" href="/index.css?v=19">
+    <link rel="stylesheet" href="/index.css?v=22">
     <link rel="stylesheet" href="/tema-carnaval.css?v=19">
-    <link rel="stylesheet" href="/tema-coronadores.css?v=18">
+    <link rel="stylesheet" href="/tema-coronadores.css?v=22">
     <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
     <script>
         var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
@@ -49,13 +49,13 @@
             </div>
         </section>
 
-        <!-- Aviso de la reina. Cuando la presenten, cambia "Próximamente" por su nombre. -->
+        <!-- Aviso de la reina: lleva a su presentación en /carnaval-2027/ -->
         <section class="contenido">
             <a class="aviso-reina aparecer" href="/carnaval-2027/">
-                <span class="aviso-corona" aria-hidden="true">👑</span>
+                <img class="aviso-foto" src="/images/reina-2027.webp" width="900" height="1350" alt="" loading="lazy">
                 <span>
                     <span class="aviso-etiqueta">Reina del carnaval 2027</span>
-                    <span class="proximamente">Próximamente</span>
+                    <span class="proximamente">Jeans Karla Claudio Ferrufino</span>
                 </span>
                 <span class="aviso-flecha" aria-hidden="true">→</span>
             </a>
