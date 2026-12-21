@@ -6,7 +6,8 @@
 // hora, lugar y organizador son opcionales.
 // tentativa: true muestra la etiqueta "Tentativa" (fecha o lugar por confirmar).
 // destacada: true resalta la actividad (coronación, corso).
-// Si el organizador dice "Comparsa Coronadora", el detalle muestra que participa Fastidiosos.
+// Si el organizador dice "Comparsa Coronadora" o "Fastidiosos", el detalle muestra que participa Fastidiosos.
+// participaFastidiosos: false lo evita (por ejemplo, la comparsa coronadora de otra ciudad).
 // descripcion (opcional): un texto más largo que aparece en el detalle.
 // Mientras no haya próximas, la página avisa que pronto habrá fechas.
 const actividades = [
@@ -17,18 +18,17 @@ const actividades = [
         organizador: "AMCC, Comparsa Coronadora y Bora Bora",
         hora: "18:00",
         lugar: "Bora Bora",
-        tentativa: true,
     },
     {
         fecha: "2026-12-12",
-        titulo: "Demostración cultural del Oriente boliviano",
+        titulo: "1ra. Demostración cultural del Oriente boliviano",
         organizador: "Ballets",
         hora: "19:00",
         lugar: "Plaza de La Floresta",
     },
     {
         fecha: "2026-12-19",
-        titulo: "Presentación oficial de la Reina del Carnaval 2027",
+        titulo: "Proclamación oficial de la Reina del Carnaval 2027",
         organizador: "AMCC, Comparsa Coronadora y Bora Bora",
         hora: "21:00",
         lugar: "Bora Bora",
@@ -36,14 +36,21 @@ const actividades = [
         descripcion: "Vestimenta de Fastidiosos: casaca y pantalón blanco.",
     },
     {
-        fecha: "2026-12-21",
-        titulo: "Presentación del sponsor Fortaleza del Corso Montereño",
-        organizador: "AMCC y Fortaleza",
-        hora: "11:00",
-        lugar: "Oficinas de Fortaleza, Santa Cruz",
+        fecha: "2026-12-26",
+        titulo: "2da. Demostración cultural del Oriente boliviano",
+        organizador: "Ballets",
+        hora: "19:00",
+        lugar: "Plaza principal 2 de Diciembre",
     },
 
     // Actividades precarnavaleras, gestión 2027
+    {
+        fecha: "2027-01-04",
+        titulo: "Presentación del sponsor Aseguradora Fortaleza del Corso Montereño",
+        organizador: "AMCC y Fortaleza",
+        hora: "16:30",
+        lugar: "Casa Municipal de Cultura",
+    },
     {
         fecha: "2027-01-05",
         titulo: "Rueda de prensa: Café de Reinas",
@@ -66,11 +73,11 @@ const actividades = [
         lugar: "Pollos Chuy",
     },
     {
-        fecha: "2027-01-10",
-        titulo: "Festival del Churrasco",
-        organizador: "Testarudos",
-        hora: "10:00",
-        lugar: "Por definir",
+        fecha: "2027-01-09",
+        titulo: "1ra. Precarnavalera",
+        organizador: "Ballets",
+        hora: "19:30",
+        lugar: "Av. Monseñor Santisteban",
     },
     {
         fecha: "2027-01-11",
@@ -102,22 +109,22 @@ const actividades = [
     },
     {
         fecha: "2027-01-16",
-        titulo: "Fiesta de Disfraces",
-        organizador: "Farsas",
+        titulo: "Noche de Rojo",
+        organizador: "Fastidiosos",
         hora: "21:00",
         lugar: "Rony's Disco",
     },
     {
-        fecha: "2027-01-17",
-        titulo: "Festival del Cerdito",
-        organizador: "Holgazanes",
-        hora: "10:00",
-        lugar: "Bora Bora",
+        fecha: "2027-01-23",
+        titulo: "2da. Precarnavalera",
+        organizador: "Ballets",
+        hora: "19:30",
+        lugar: "Av. Monseñor Santisteban",
     },
     {
         fecha: "2027-01-23",
         titulo: "Desfile Buffo",
-        organizador: "Ilegales",
+        organizador: "Fastidiosos",
         hora: "21:00",
         lugar: "Salón Paty",
     },
@@ -125,13 +132,13 @@ const actividades = [
         fecha: "2027-01-23",
         titulo: "Coronación de la Reina del Carnaval de Saavedra",
         organizador: "Comparsa Aribibis",
-        hora: "20:30",
+        hora: "21:00",
         lugar: "Plaza principal de Saavedra",
     },
     {
         fecha: "2027-01-24",
-        titulo: "Carreras de motos",
-        organizador: "Comparsa Coronadora",
+        titulo: "Carrera de motos",
+        organizador: "Fastidiosos",
         hora: "09:00",
         lugar: "Circuito Quito Cardona",
     },
@@ -144,6 +151,14 @@ const actividades = [
         destacada: true,
     },
     {
+        fecha: "2027-01-30",
+        titulo: "Coronación de la Reina del Carnaval Warneño 2027",
+        organizador: "ACCW y comparsa coronadora Cara Cortada",
+        hora: "22:00",
+        lugar: "Warnes",
+        participaFastidiosos: false,
+    },
+    {
         fecha: "2027-02-05",
         titulo: "Corso Central 2027",
         organizador: "AMCC",
@@ -154,9 +169,23 @@ const actividades = [
     {
         fecha: "2027-02-06",
         titulo: "Coronación de la Reina del Carnaval de Mineros",
-        organizador: "Comparsa por confirmar",
-        hora: "20:30",
+        organizador: "Comparsa Taitas",
+        hora: "21:00",
         lugar: "Plaza principal de Mineros",
+    },
+
+    // Carnaval
+    ...["2027-02-07", "2027-02-08", "2027-02-09"].map((fecha) => ({
+        fecha,
+        titulo: "Carnaval 2027",
+        organizador: "Múltiples opciones",
+        descripcion: "¡No importa la hora, pero siempre se lo pasa con los amigos y la familia!",
+    })),
+    {
+        fecha: "2027-02-14",
+        titulo: "Carnavalito 2027",
+        organizador: "Múltiples opciones",
+        descripcion: "¡No importa la hora, pero siempre se lo pasa con los amigos y la familia!",
     },
 ];
 
@@ -192,7 +221,7 @@ for (const actividad of ordenadas) {
     porDia.get(actividad.fecha).push(actividad);
 }
 
-const participaFastidiosos = ({ organizador }) => /comparsa coronadora/i.test(organizador ?? "");
+const participaFastidiosos = (actividad) => actividad.participaFastidiosos ?? /comparsa coronadora|fastidiosos/i.test(actividad.organizador ?? "");
 
 // Color del punto: imperdible, participa Fastidiosos u otra actividad
 function tipo(actividad) {
