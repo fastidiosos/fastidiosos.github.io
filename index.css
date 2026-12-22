@@ -2878,14 +2878,96 @@ button.boton {
     font-size: 0.875rem;
 }
 
-/* En el celular, las palabras ocupan todo el ancho de la pantalla, aunque estén dentro de un capítulo.
+/* ---------- Celular: todo a lo ancho de la pantalla ---------- */
+/* Fotos, videos y tarjetas van de borde a borde; el texto queda a 1rem del borde.
    "html:root" hace que también valga en los temas. */
 @media (max-width: 40rem) {
-    html:root .palabras {
+    html:root .contenido {
+        padding-inline: 1rem;
+    }
+
+    html:root :is(.texto, .intro-pagina, .perfil, .reina, .compartir, .volver) {
+        width: calc(100% - 2rem);
+    }
+
+    /* Bloques que salen del margen aunque estén dentro de otro */
+    html:root :is(.accesos, .prendas, .tarjetas, .cal, .cuenta, .aviso-reina, .capitulo, .destacado, .articulo-foto, .perfil-ficha, .palabras) {
+        max-width: none;
         margin-inline: calc(50% - 50vw);
-        padding-inline: 0;
+    }
+
+    html:root :is(.siguenos, .articulo-imagen, .articulo-video) {
+        width: 100%;
+        margin-inline: 0;
+    }
+
+    html:root :is(.acceso > a, .acceso > div, .prenda, .cal, .cuenta, .aviso-reina, .capitulo, .destacado, .articulo-foto img, .perfil-ficha, .palabras, .siguenos, .articulo-imagen, .articulo-video) {
         border-inline: 0;
         border-radius: 0;
+    }
+
+    html:root :is(.acceso:not(.publicacion) > a, .acceso:not(.publicacion) > div, .publicacion-texto, .prenda-texto, .perfil-datos, .cuenta, .aviso-reina, .capitulo, .siguenos) {
+        padding-inline: 1rem;
+    }
+
+    .articulo-foto figcaption {
+        padding-inline: 1rem;
+    }
+
+    /* Integrantes: dos por fila, con fotos más grandes */
+    html:root .tarjetas {
+        gap: 0.5rem;
+        padding-inline: 0.5rem;
+    }
+
+    html:root .reina-marco {
+        width: min(24rem, 100%);
+    }
+
+    /* En este tema el texto largo va sobre su propia tarjeta */
+    html:root.tema-carnaval .texto {
+        width: 100%;
+        padding-inline: 1rem;
+        border-inline: 0;
+        border-radius: 0;
+    }
+
+    /* Ese tema quita los márgenes: aquí vuelven los que separan los bloques */
+    html:root.tema-carnaval :is(.siguenos, .ver-todo, .articulo-imagen, .articulo-video) {
+        margin-top: 1.5rem;
+    }
+
+    html:root.tema-carnaval .articulo-foto {
+        margin-block: 1.5rem;
+    }
+
+    html:root.tema-carnaval .articulo-foto figcaption {
+        color: var(--marfil);
+    }
+
+    html:root.tema-carnaval .publicacion > a {
+        padding: 0;
+    }
+
+    html:root.tema-carnaval .publicacion-texto {
+        padding-block: 1.1rem 1.4rem;
+    }
+
+    html:root .perfil .compartir {
+        width: 100%;
+    }
+
+    /* Palabras de un integrante */
+    html:root .palabras {
+        padding-inline: 0;
+    }
+
+    html:root .capitulo:has(> .palabras:last-child) {
+        padding-bottom: 0;
+    }
+
+    html:root .capitulo > .palabras:last-child {
+        margin-bottom: 0;
     }
 
     .palabras-cabecera,
