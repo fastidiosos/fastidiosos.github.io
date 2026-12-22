@@ -2878,6 +2878,51 @@ button.boton {
     font-size: 0.875rem;
 }
 
+/* ---------- Galería de fotos (Carnaval 2027) ---------- */
+.galeria {
+    display: grid;
+    gap: 1rem;
+    max-width: 56rem;
+    margin-inline: auto;
+}
+
+.galeria-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+.galeria-credito {
+    margin-top: 0.75rem;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.tema-carnaval .galeria-credito {
+    margin-top: 0.75rem;
+    color: var(--marfil);
+}
+
+/* Las verticales, de a dos; las horizontales, a todo el ancho */
+@media (min-width: 40.01rem) {
+    .galeria {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .galeria-foto:not(.galeria-ancha) img {
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .galeria-ancha {
+        grid-column: 1 / -1;
+    }
+}
+
 /* ---------- Celular: todo a lo ancho de la pantalla ---------- */
 /* Fotos, videos y tarjetas van de borde a borde; el texto queda a 1rem del borde.
    "html:root" hace que también valga en los temas. */
@@ -2891,7 +2936,7 @@ button.boton {
     }
 
     /* Bloques que salen del margen aunque estén dentro de otro */
-    html:root :is(.accesos, .prendas, .tarjetas, .cal, .cuenta, .aviso-reina, .capitulo, .destacado, .articulo-foto, .perfil-ficha, .palabras) {
+    html:root :is(.accesos, .prendas, .tarjetas, .cal, .cuenta, .aviso-reina, .capitulo, .destacado, .articulo-foto, .perfil-ficha, .palabras, .galeria) {
         max-width: none;
         margin-inline: calc(50% - 50vw);
     }
@@ -2901,7 +2946,7 @@ button.boton {
         margin-inline: 0;
     }
 
-    html:root :is(.acceso > a, .acceso > div, .prenda, .cal, .cuenta, .aviso-reina, .capitulo, .destacado, .articulo-foto img, .perfil-ficha, .palabras, .siguenos, .articulo-imagen, .articulo-video) {
+    html:root :is(.acceso > a, .acceso > div, .prenda, .cal, .cuenta, .aviso-reina, .capitulo, .destacado, .articulo-foto img, .galeria-foto img, .perfil-ficha, .palabras, .siguenos, .articulo-imagen, .articulo-video) {
         border-inline: 0;
         border-radius: 0;
     }

@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
-    <link rel="stylesheet" href="/index.css?v=31">
+    <link rel="stylesheet" href="/index.css?v=32">
     <link rel="stylesheet" href="/tema-carnaval.css?v=26">
     <link rel="stylesheet" href="/tema-coronadores.css?v=27">
     <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
@@ -50,6 +50,26 @@
                 <p>Desde ahora representa la belleza, la tradición y el espíritu carnavalero de Montero. Nos acompañará en las actividades precarnavaleras de diciembre y enero, en las jornadas centrales de febrero y en el tradicional corso montereño. ¡Viva nuestra reina!</p>
                 <a class="boton" href="https://www.facebook.com/fastidiososmontero" target="_blank" rel="noopener">Síguenos en Facebook</a>
             </div>
+        </section>
+
+        <!-- Fotos de la reina: para agregar otra, copia un <picture> completo (las horizontales llevan "galeria-ancha") -->
+        <section class="contenido" id="fotos-reina">
+            <h2 class="cinta"><span>Nuestra reina</span></h2>
+            <div class="galeria">
+                <picture class="galeria-foto">
+                    <source srcset="/images/reina-2027/tocado-blanco.webp" type="image/webp">
+                    <img src="/images/reina-2027/tocado-blanco.jpg" width="1200" height="1600" loading="lazy" alt="Jeans Karla Claudio Ferrufino con tocado de plumas blancas y traje de pedrería blanca.">
+                </picture>
+                <picture class="galeria-foto">
+                    <source srcset="/images/reina-2027/plumas-rojas.webp" type="image/webp">
+                    <img src="/images/reina-2027/plumas-rojas.jpg" width="1067" height="1600" loading="lazy" alt="Jeans Karla Claudio Ferrufino sonriendo entre plumas rojas, con collar y guantes rojos.">
+                </picture>
+                <picture class="galeria-foto galeria-ancha">
+                    <source srcset="/images/reina-2027/vestido-dorado.webp" type="image/webp">
+                    <img src="/images/reina-2027/vestido-dorado.jpg" width="1600" height="1067" loading="lazy" alt="Jeans Karla Claudio Ferrufino sentada, con un vestido dorado de pedrería.">
+                </picture>
+            </div>
+            <p class="galeria-credito">Fotos: Bravo Studio</p>
         </section>
 
         <article class="texto">
