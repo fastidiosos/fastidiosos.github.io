@@ -2877,3 +2877,30 @@ button.boton {
     color: var(--texto-suave);
     font-size: 0.875rem;
 }
+
+/* En el celular, las palabras ocupan todo el ancho de la pantalla, aunque estén dentro de un capítulo.
+   "html:root" hace que también valga en los temas. */
+@media (max-width: 40rem) {
+    html:root .palabras {
+        margin-inline: calc(50% - 50vw);
+        padding-inline: 0;
+        border-inline: 0;
+        border-radius: 0;
+    }
+
+    .palabras-cabecera,
+    .palabras-texto {
+        padding-inline: 1rem;
+    }
+
+    .palabras video {
+        width: 100%;
+        max-height: none;
+        border-radius: 0;
+    }
+
+    .palabras-texto blockquote {
+        padding-left: 0;
+        border-left: 0;
+    }
+}
