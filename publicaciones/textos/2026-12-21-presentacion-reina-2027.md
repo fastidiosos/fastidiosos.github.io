@@ -6,16 +6,43 @@ imagen: /images/publicaciones/presentacion-reina-2027-grupo.jpg
 video: /videos/presentacion-reina-2027.mp4
 portada: /images/publicaciones/presentacion-reina-2027-video.jpg
 ---
-👑🎭 ¡Montero ya tiene a su reina!
+> ¡Montero ya tiene a su reina! 👑
 
-El sábado 19 de diciembre, en **Bora Bora**, presentamos y proclamamos oficialmente a **Jeans Karla Claudio Ferrufino** como **Reina del Carnaval de Montero 2027**. Como comparsa coronadora, organizamos la noche junto a la **Asociación Montereña de Comparsas Carnavaleras (AMCC)**.
+Hay noches que se esperan todo el año. Para nosotros, la del **sábado 19 de diciembre** era una de esas: la noche en que Montero iba a conocer, por fin, a la reina de su carnaval. Y como comparsa coronadora, nos tocaba presentarla.
 
-Fue una noche de música, baile y mucha alegría, con familias, amigos y comparsas que llegaron a acompañarla. Así comenzó su camino como representante de la tradición y del espíritu carnavalero de los montereños.
+## Bora Bora se vistió de carnaval
 
-Con esta presentación arranca con fuerza la agenda carnavalera: actividades precarnavaleras en diciembre y enero, la coronación, las jornadas centrales de febrero y el tradicional corso montereño. 🎉
+Junto a la **Asociación Montereña de Comparsas Carnavaleras (AMCC)** preparamos cada detalle. Los fastidiosos llegamos con **casaca y pantalón blanco**, las fastidiosas con flores rojas en el cabello, y Bora Bora se llenó de música, luces, familias, amigos y comparsas que no se quisieron perder el momento.
 
-La próxima cita es este **sábado 26 de diciembre**: la segunda Demostración cultural del Oriente boliviano, a las 19:00 en la plaza principal 2 de Diciembre. Revisa todas las fechas en el [calendario de actividades](/actividades/).
+Todos esperábamos lo mismo: saber quién llevaría la corona del Carnaval de Montero 2027.
 
-¡Felicidades, Jeans Karla! ¡Que viva el Carnaval de Montero 2027! 🥁
+## Llegó el gran momento
+
+Entre aplausos, con su tocado de plumas blancas y un vestido que brillaba con cada paso, la presentamos y proclamamos oficialmente: **Jeans Karla Claudio Ferrufino**, **Reina del Carnaval de Montero 2027**.
+
+![Jeans Karla Claudio Ferrufino, Reina del Carnaval de Montero 2027](/images/reina-2027.jpg)
+
+Su familia y sus amistades estuvieron ahí para llenarla de cariño, y la comparsa entera se acercó a celebrarla.
+
+> Una reina para todo Montero
+
+## Una nueva etapa
+
+Desde esa noche, Jeans Karla representa **la belleza, la tradición y el espíritu carnavalero de Montero**. Lleva con ella el orgullo de una fiesta que cada año junta a comparsas y familias alrededor de la música, el color y la alegría.
+
+Y nosotros, con **27 años de trayectoria**, asumimos el reto de hacer de este carnaval una fiesta que reivindique nuestras tradiciones y, sobre todo, **la amistad del montereño**.
+
+## Lo que viene
+
+Con su presentación arrancó la agenda carnavalera. Anótalo:
+
+- 💃 **Sábado 26 de diciembre, 19:00:** 2da. Demostración cultural del Oriente boliviano en la plaza principal 2 de Diciembre. Los ballets de Montero muestran su danza y su amor por nuestra cultura.
+- 🎉 **Diciembre y enero:** las actividades precarnavaleras.
+- 👑 **La coronación** de nuestra reina.
+- 🥁 **Febrero:** las jornadas centrales y el tradicional corso montereño.
+
+Todas las fechas están en el [calendario de actividades](/actividades/).
+
+> ¡Felicidades, Jeans Karla! ¡Que viva el Carnaval de Montero 2027! 🥁
 
 ![Fastidiosos con sus casacas en la noche de la presentación de la reina](/images/publicaciones/presentacion-reina-2027.jpg)
