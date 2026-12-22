@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 export const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const sitio = "https://fastidiosos.github.io";
 export const imagenPorDefecto = "/images/compartir.jpg";
-export const versiones = { css: 30, carnaval: 26, coronadores: 27, comun: 27, compartir: 1, perfil: 1 };
+export const versiones = { css: 31, carnaval: 26, coronadores: 27, comun: 27, compartir: 1, perfil: 1 };
 
 export const escapar = (texto) =>
     String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
