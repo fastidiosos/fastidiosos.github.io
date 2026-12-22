@@ -2668,3 +2668,205 @@ button.boton {
     background: #000;
     box-shadow: var(--sombra);
 }
+
+/* ---------- Perfiles de los integrantes ---------- */
+/* Toda la tarjeta lleva al perfil */
+.tarjeta {
+    position: relative;
+}
+
+.nombre a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nombre a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.tarjeta:hover .nombre a {
+    text-decoration: underline;
+}
+
+.nombre a:focus-visible {
+    outline: none;
+}
+
+.tarjeta:has(a:focus-visible) {
+    outline: 3px solid var(--rojo);
+    outline-offset: 3px;
+}
+
+.perfil {
+    width: min(46rem, 100% - 2.5rem);
+    margin: 2rem auto 0;
+}
+
+.perfil-ficha {
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: var(--sombra);
+}
+
+.perfil-datos {
+    padding: 1.5rem;
+    color: var(--texto-suave);
+}
+
+.perfil-rol {
+    margin-bottom: 0.4rem;
+    color: var(--texto);
+    font: 800 1.35rem / 1.25 var(--titulos);
+}
+
+.perfil-seccion {
+    margin-top: 2.5rem;
+}
+
+.perfil-seccion h2 {
+    margin-bottom: 0.75rem;
+    color: var(--texto);
+    font-size: 1.35rem;
+}
+
+.perfil-publicaciones {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.perfil-publicaciones a {
+    display: block;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--rojo);
+    border-radius: 12px;
+    background: var(--fondo-alterno);
+    font-weight: 600;
+}
+
+.perfil .compartir {
+    width: auto;
+}
+
+.perfil-otros {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 2rem;
+    font-weight: 600;
+}
+
+.perfil-otros a {
+    padding-block: 0.6rem;
+}
+
+.perfil-otros a:last-child {
+    text-align: right;
+}
+
+@media (min-width: 40rem) {
+    .perfil-ficha {
+        display: grid;
+        grid-template-columns: 19rem 1fr;
+        align-items: center;
+    }
+
+    .perfil-datos {
+        padding: 2rem;
+    }
+}
+
+/* ---------- Palabras de un integrante: foto, perfil, video y transcripción ---------- */
+.palabras {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background: var(--fondo-alterno);
+}
+
+.palabras-cabecera {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.palabras-foto {
+    flex: none;
+}
+
+.palabras-foto img {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    border: 3px solid var(--rojo);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.palabras .palabras-etiqueta,
+.palabras .palabras-ocasion {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+.palabras .palabras-nombre,
+.articulo-cuerpo .palabras .palabras-nombre {
+    margin: 0 0 0.25rem;
+    color: var(--texto);
+    font: 800 clamp(1.25rem, 5vw, 1.6rem) / 1.2 var(--titulos);
+}
+
+.palabras-nombre a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.palabras-perfil {
+    font-weight: 600;
+}
+
+.palabras video {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: #000;
+}
+
+.palabras-texto {
+    margin-top: 1.5rem;
+}
+
+.palabras-texto h3 {
+    margin-bottom: 0.5rem;
+    color: var(--texto);
+    font-size: 1.1rem;
+}
+
+.palabras-texto blockquote {
+    margin: 0;
+    padding-left: 1.1rem;
+    border-left: 4px solid var(--rojo);
+}
+
+.palabras-texto p {
+    margin: 0 0 0.9rem;
+    color: var(--texto);
+}
+
+.palabras-texto p:last-child {
+    margin-bottom: 0;
+}

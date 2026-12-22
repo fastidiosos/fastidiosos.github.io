@@ -71,6 +71,9 @@ DELETE FROM integrantes WHERE codigo = 'F31';
 
 Las fotos siguen en `images/integrantes/` del repositorio; la base guarda solo su ruta.
 
+Cada integrante tiene su perfil en `/integrantes/nombre-apellido/`. Un nombre o una foto corregidos en la base se ven solos en el perfil.
+Al **agregar o quitar** a alguien, cambia también [`integrantes/perfiles.json`](../integrantes/perfiles.json) y corre `node herramientas/integrantes.mjs` (las instrucciones están arriba de ese archivo). Mientras no se haga, la tarjeta nueva sale sin enlace.
+
 ## Panel de integrantes (`/panel/`)
 
 Página privada con cuentas, cobros, votaciones, comentarios y visitas. Cada integrante entra con su usuario y contraseña; quien no los tiene, no entra.

@@ -16,6 +16,8 @@
 //      Una foto en medio del texto: ![descripción](/images/publicaciones/foto.jpg) sola en su párrafo.
 //      Un video en medio del texto: !video[título](/videos/video.mp4 /images/publicaciones/portada.jpg)
 //      (la portada es opcional; el video en .mp4, que se ve en iPhone, Android y PC).
+//      Las palabras de un integrante (su foto, enlace al perfil, video y transcripción): !palabras[alejandro-hurtado]
+//      (los datos salen de integrantes/perfiles.json y de integrantes/palabras/, ver herramientas/integrantes.mjs)
 //      Cada "## subtítulo" abre un capítulo numerado (una tarjeta) hasta el siguiente subtítulo.
 //      "> frase" en su propio párrafo es una frase destacada grande (y cierra el capítulo).
 //   4. Corre:  node herramientas/publicaciones.mjs
@@ -25,16 +27,10 @@
 // El enlace para compartir es https://fastidiosos.github.io/publicaciones/titulo-corto/
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { raiz, sitio, versiones, imagenPorDefecto, escapar, enLinea, cabeza, compartir, leerPerfiles, palabras } from "./comun.mjs";
 
-const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
-const sitio = "https://fastidiosos.github.io";
-const imagenPorDefecto = "/images/compartir.jpg";
-const versiones = { css: 28, carnaval: 24, coronadores: 26, comun: 27, compartir: 1 };
-
-const escapar = (texto) =>
-    String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const perfiles = leerPerfiles();
 
 const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function fechaLarga(fecha) {
@@ -77,16 +73,6 @@ function leer(archivo) {
 
 // ---------- Texto a HTML (lo justo) ----------
 
-function enLinea(texto) {
-    return escapar(texto)
-        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, etiqueta, url) => {
-            const externo = /^https?:\/\//.test(url) && !url.startsWith(sitio);
-            return `<a href="${url}"${externo ? ' target="_blank" rel="noopener"' : ""}>${etiqueta}</a>`;
-        })
-        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
-}
-
 function aHtml(cuerpo) {
     const piezas = cuerpo
         .split(/\n\s*\n/)
@@ -104,6 +90,12 @@ function aHtml(cuerpo) {
                 const titulo = video[1] ? `<figcaption class="articulo-video-titulo">${escapar(video[1])}</figcaption>` : "";
                 const portada = video[3] ? ` poster="${video[3]}"` : "";
                 return { html: `<figure class="articulo-video-dentro">${titulo}<video src="${video[2]}" controls playsinline preload="metadata"${portada}${video[1] ? ` aria-label="${escapar(video[1])}"` : ""}></video></figure>` };
+            }
+            const dichas = lineas.length === 1 && lineas[0].match(/^!palabras\[([a-z0-9-]+)\]$/);
+            if (dichas) {
+                const perfil = perfiles.find((p) => p.perfil === dichas[1]);
+                if (!perfil?.palabras) throw new Error(`${lineas[0]}: ese perfil no tiene "palabras" en integrantes/perfiles.json`);
+                return { html: palabras(perfil) };
             }
             const foto = lineas.length === 1 && lineas[0].match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
             if (foto) {
@@ -132,44 +124,7 @@ function aHtml(cuerpo) {
     return salida.join("\n                ");
 }
 
-// ---------- Piezas compartidas ----------
-
-function cabeza({ titulo, tituloCompartir = titulo, descripcion, url, imagen, tipo = "website", extra = "" }) {
-    return `<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapar(titulo)}</title>
-    <meta name="description" content="${escapar(descripcion)}">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="canonical" href="${sitio}${url}">
-
-    <!-- Vista previa al compartir el enlace (Facebook, WhatsApp, Instagram, X) -->
-    <meta property="og:site_name" content="Fastidiosos">
-    <meta property="og:locale" content="es_LA">
-    <meta property="og:title" content="${escapar(tituloCompartir)}">
-    <meta property="og:description" content="${escapar(descripcion)}">
-    <meta property="og:type" content="${tipo}">
-    <meta property="og:url" content="${sitio}${url}">
-    <meta property="og:image" content="${sitio}${imagen}">
-    <meta property="og:image:alt" content="${escapar(tituloCompartir)}">
-    <meta name="twitter:card" content="summary_large_image">${extra}
-
-    <link rel="icon" href="/images/logo-2027.webp" type="image/webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
-    <link rel="stylesheet" href="/index.css?v=${versiones.css}">
-    <link rel="stylesheet" href="/tema-carnaval.css?v=${versiones.carnaval}">
-    <link rel="stylesheet" href="/tema-coronadores.css?v=${versiones.coronadores}">
-    <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
-    <script>
-        var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
-        if (tema !== "simple") document.documentElement.classList.add("tema-" + tema);
-    </script>
-</head>`;
-}
+// ---------- Tarjeta de una publicación ----------
 
 function tarjeta(p, nivel = "h3") {
     return `<li class="acceso aparecer publicacion">
@@ -191,7 +146,6 @@ function tarjeta(p, nivel = "h3") {
 
 function paginaPublicacion(p) {
     const url = `/publicaciones/${p.slug}/`;
-    const completa = encodeURIComponent(sitio + url);
     const extra = `\n    <meta property="article:published_time" content="${p.fecha}">`;
     return `${cabeza({ titulo: `${p.titulo} · Fastidiosos`, tituloCompartir: p.titulo, descripcion: p.resumen, url, imagen: p.imagen, tipo: "article", extra })}
 <body>
@@ -213,14 +167,7 @@ ${p.video ? `
                 ${aHtml(p.cuerpo)}
             </div>
 
-            <aside class="compartir" aria-label="Compartir">
-                <p class="compartir-titulo">Compártelo</p>
-                <div class="botones">
-                    <a class="boton" href="https://www.facebook.com/sharer/sharer.php?u=${completa}" target="_blank" rel="noopener">Facebook</a>
-                    <a class="boton" href="https://wa.me/?text=${encodeURIComponent(p.titulo + " ")}${completa}" target="_blank" rel="noopener">WhatsApp</a>
-                    <button class="boton boton-claro" type="button" data-copiar="${sitio}${url}">Copiar enlace</button>
-                </div>
-            </aside>
+            ${compartir(p.titulo, url)}
 
             <p class="volver"><a href="/publicaciones/">← Todas las publicaciones</a></p>
         </article>

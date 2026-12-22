@@ -24,9 +24,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
-    <link rel="stylesheet" href="/index.css?v=28">
-    <link rel="stylesheet" href="/tema-carnaval.css?v=24">
-    <link rel="stylesheet" href="/tema-coronadores.css?v=26">
+    <link rel="stylesheet" href="/index.css?v=29">
+    <link rel="stylesheet" href="/tema-carnaval.css?v=25">
+    <link rel="stylesheet" href="/tema-coronadores.css?v=27">
     <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
     <script>
         var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
@@ -61,7 +61,17 @@
                 <p>Entre aplausos, con su tocado de plumas blancas y un vestido que brillaba con cada paso, la presentamos y proclamamos oficialmente: <strong>Jeans Karla Claudio Ferrufino</strong>, <strong>Reina del Carnaval de Montero 2027</strong>.</p>
                 <figure class="articulo-foto"><img src="/images/reina-2027.jpg" alt="Jeans Karla Claudio Ferrufino, Reina del Carnaval de Montero 2027" loading="lazy"><figcaption>Jeans Karla Claudio Ferrufino, Reina del Carnaval de Montero 2027</figcaption></figure>
                 <p>Su familia y sus amistades estuvieron ahí para llenarla de cariño, y la comparsa entera se acercó a celebrarla.</p>
-                <figure class="articulo-video-dentro"><figcaption class="articulo-video-titulo">Palabras de Alejandro Hurtado</figcaption><video src="/videos/palabras-alejandro-hurtado.mp4" controls playsinline preload="metadata" poster="/images/publicaciones/palabras-alejandro-hurtado.jpg" aria-label="Palabras de Alejandro Hurtado"></video></figure>
+                <section class="palabras" aria-label="Palabras de Alejandro Hurtado">
+                    <header class="palabras-cabecera">
+                        <a class="palabras-foto" href="/integrantes/alejandro-hurtado/" tabindex="-1" aria-hidden="true"><img src="/images/integrantes/retrato/alejandro-hurtado.webp" width="96" height="96" alt="" loading="lazy"></a>
+                        <div>
+                            <p class="palabras-etiqueta">En palabras de</p>
+                            <h3 class="palabras-nombre"><a href="/integrantes/alejandro-hurtado/">Alejandro Hurtado</a></h3>
+                            <a class="palabras-perfil" href="/integrantes/alejandro-hurtado/">Ver su perfil →</a>
+                        </div>
+                    </header>
+                    <video src="/videos/palabras-alejandro-hurtado.mp4" controls playsinline preload="metadata" poster="/images/publicaciones/palabras-alejandro-hurtado.jpg" aria-label="Video: palabras de Alejandro Hurtado"></video>
+                </section>
                 </section>
                 <blockquote class="destacado"><p>Una reina para todo Montero</p></blockquote>
                 <section class="capitulo">

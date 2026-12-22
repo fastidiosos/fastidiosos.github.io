@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo Maldonado · Fastidiosos</title>
+    <meta name="description" content="Perfil de Hugo Maldonado, integrante de Fastidiosos, comparsa coronadora del Carnaval de Montero 2027.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://fastidiosos.github.io/integrantes/hugo-maldonado/">
+
+    <!-- Vista previa al compartir el enlace (Facebook, WhatsApp, Instagram, X) -->
+    <meta property="og:site_name" content="Fastidiosos">
+    <meta property="og:locale" content="es_LA">
+    <meta property="og:title" content="Hugo Maldonado · Fastidiosos">
+    <meta property="og:description" content="Perfil de Hugo Maldonado, integrante de Fastidiosos, comparsa coronadora del Carnaval de Montero 2027.">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://fastidiosos.github.io/integrantes/hugo-maldonado/">
+    <meta property="og:image" content="https://fastidiosos.github.io/images/integrantes/hugo-maldonado.jpg">
+    <meta property="og:image:alt" content="Hugo Maldonado · Fastidiosos">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="/images/logo-2027.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&family=Rye&display=swap">
+    <link rel="stylesheet" href="/index.css?v=29">
+    <link rel="stylesheet" href="/tema-carnaval.css?v=25">
+    <link rel="stylesheet" href="/tema-coronadores.css?v=27">
+    <!-- Tema elegido (el principal es "coronadores"); se aplica antes de mostrar la página. Ver temas en js/comun.js -->
+    <script>
+        var tema = localStorage.getItem("tema-elegido") || (localStorage.getItem("tema") === "carnaval" ? "carnaval" : "coronadores");
+        if (tema !== "simple") document.documentElement.classList.add("tema-" + tema);
+    </script>
+</head>
+<body>
+    <!-- Página creada por herramientas/integrantes.mjs a partir de integrantes/perfiles.json. Edita ese archivo, no este. -->
+    <!-- El menú y el pie de página los agrega js/comun.js -->
+    <main data-perfil="F29">
+        <header class="encabezado">
+            <p class="etiqueta"><a href="/integrantes/">Integrantes</a></p>
+            <h1 class="titulo-articulo" data-nombre="F29">Hugo Maldonado</h1>
+        </header>
+
+        <div class="perfil">
+            <div class="perfil-ficha">
+                <div class="foto">
+                    <span class="inicial" aria-hidden="true">H</span>
+                    <img src="/images/integrantes/hugo-maldonado.jpg" alt="Foto de Hugo Maldonado">
+                </div>
+                <div class="perfil-datos">
+                    <p class="perfil-rol">Integrante de Fastidiosos</p>
+                    <p>Parte de la comparsa coronadora del <a href="/carnaval-2027/">Carnaval de Montero 2027</a>.</p>
+                </div>
+            </div>
+
+            <aside class="compartir" aria-label="Compartir">
+                <p class="compartir-titulo">Compártelo</p>
+                <div class="botones">
+                    <a class="boton" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffastidiosos.github.io%2Fintegrantes%2Fhugo-maldonado%2F" target="_blank" rel="noopener">Facebook</a>
+                    <a class="boton" href="https://wa.me/?text=Hugo%20Maldonado%2C%20integrante%20de%20Fastidiosos%20https%3A%2F%2Ffastidiosos.github.io%2Fintegrantes%2Fhugo-maldonado%2F" target="_blank" rel="noopener">WhatsApp</a>
+                    <button class="boton boton-claro" type="button" data-copiar="https://fastidiosos.github.io/integrantes/hugo-maldonado/">Copiar enlace</button>
+                </div>
+            </aside>
+
+            <nav class="perfil-otros" aria-label="Otros integrantes">
+                <a href="/integrantes/fernando-crespo/" rel="prev">←&nbsp;<span data-nombre="F13">Fernando Crespo</span></a>
+                <a href="/integrantes/">Todos</a>
+                <a href="/integrantes/javier-abastoflor/" rel="next"><span data-nombre="F02">Javier Abastoflor</span>&nbsp;→</a>
+            </nav>
+        </div>
+    </main>
+
+    <script src="/js/comun.js?v=27"></script>
+    <script src="/js/compartir.js?v=1"></script>
+    <script src="/js/perfil.js?v=1"></script>
+</body>
+</html>
