@@ -423,14 +423,6 @@ html.tema-coronadores {
     color: var(--rojo-hondo);
 }
 
-.tema-coronadores .tres-d:hover {
-    box-shadow: 0 2px 4px rgb(90 6 18 / 0.08), 0 18px 40px rgb(90 6 18 / 0.2);
-}
-
-.tema-coronadores .tres-d::after {
-    background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 236 170 / 0.4), transparent 55%);
-}
-
 /* Botones del resto de la página */
 .tema-coronadores .boton {
     box-shadow: 0 3px 0 var(--rojo-noche);

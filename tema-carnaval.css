@@ -365,12 +365,7 @@ html.tema-carnaval {
 }
 
 .tema-carnaval .tarjeta:hover {
-    transform: translateY(-6px) rotate(-1deg);
     box-shadow: 0 14px 30px rgb(0 0 0 / 0.55), 0 0 24px var(--brillo-gema);
-}
-
-.tema-carnaval .tarjeta:nth-child(even):hover {
-    transform: translateY(-6px) rotate(1deg);
 }
 
 .tema-carnaval .tarjeta:hover::after {
@@ -379,18 +374,11 @@ html.tema-carnaval {
 
 .tema-carnaval .oculta {
     opacity: 0;
-    transform: translateY(30px) scale(0.95);
 }
 
 .tema-carnaval .oculta.visible {
     opacity: 1;
-    transform: none;
-    transition: opacity 0.6s ease var(--retraso), transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--retraso), box-shadow 0.3s ease;
-}
-
-.tema-carnaval .tarjeta.oculta.visible:hover {
-    transform: translateY(-6px) rotate(-1deg);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: opacity 0.6s ease var(--retraso), box-shadow 0.3s ease;
 }
 
 .tema-carnaval .foto {
@@ -693,7 +681,6 @@ html.tema-carnaval {
 .tema-carnaval .acceso > a:hover {
     border-color: var(--oro);
     box-shadow: 0 14px 30px rgb(0 0 0 / 0.5), 0 0 22px rgb(227 185 89 / 0.35);
-    transform: translateY(-5px);
 }
 
 .tema-carnaval .acceso-icono {
@@ -881,7 +868,6 @@ html.tema-carnaval {
 
 .tema-carnaval .aviso-reina:hover {
     box-shadow: 0 14px 34px rgb(0 0 0 / 0.5), 0 0 36px rgb(227 185 89 / 0.45);
-    transform: translateY(-4px);
 }
 
 .tema-carnaval .aviso-corona {
@@ -1227,14 +1213,6 @@ html.tema-carnaval {
 
 .tema-carnaval .reina-silueta {
     border-radius: 999px 999px 14px 14px;
-}
-
-.tema-carnaval .tres-d:hover {
-    box-shadow: 0 14px 30px rgb(0 0 0 / 0.55), 0 0 24px rgb(227 185 89 / 0.35);
-}
-
-.tema-carnaval .tres-d::after {
-    background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 246 214 / 0.3), transparent 55%);
 }
 
 .tema-carnaval .boton-tema {
