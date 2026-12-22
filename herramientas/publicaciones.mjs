@@ -14,6 +14,8 @@
 //   3. Debajo va el texto. Deja una línea en blanco entre párrafos.
 //      **negrita**, *cursiva*, [texto del enlace](https://...), "- " al inicio para listas, "## " para subtítulos.
 //      Una foto en medio del texto: ![descripción](/images/publicaciones/foto.jpg) sola en su párrafo.
+//      Un video en medio del texto: !video[título](/videos/video.mp4 /images/publicaciones/portada.jpg)
+//      (la portada es opcional; el video en .mp4, que se ve en iPhone, Android y PC).
 //      Cada "## subtítulo" abre un capítulo numerado (una tarjeta) hasta el siguiente subtítulo.
 //      "> frase" en su propio párrafo es una frase destacada grande (y cierra el capítulo).
 //   4. Corre:  node herramientas/publicaciones.mjs
@@ -29,7 +31,7 @@ import { fileURLToPath } from "node:url";
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sitio = "https://fastidiosos.github.io";
 const imagenPorDefecto = "/images/compartir.jpg";
-const versiones = { css: 27, carnaval: 23, coronadores: 26, comun: 27, compartir: 1 };
+const versiones = { css: 28, carnaval: 24, coronadores: 26, comun: 27, compartir: 1 };
 
 const escapar = (texto) =>
     String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -96,6 +98,12 @@ function aHtml(cuerpo) {
             if (lineas.length === 1 && lineas[0].startsWith("## ")) return { capitulo: true, html: `<h2>${enLinea(lineas[0].slice(3))}</h2>` };
             if (lineas.every((l) => l.startsWith(">"))) {
                 return { suelto: true, html: `<blockquote class="destacado"><p>${lineas.map((l) => enLinea(l.replace(/^>\s?/, ""))).join("<br>")}</p></blockquote>` };
+            }
+            const video = lineas.length === 1 && lineas[0].match(/^!video\[([^\]]*)\]\(([^)\s]+)(?:\s+([^)\s]+))?\)$/);
+            if (video) {
+                const titulo = video[1] ? `<figcaption class="articulo-video-titulo">${escapar(video[1])}</figcaption>` : "";
+                const portada = video[3] ? ` poster="${video[3]}"` : "";
+                return { html: `<figure class="articulo-video-dentro">${titulo}<video src="${video[2]}" controls playsinline preload="metadata"${portada}${video[1] ? ` aria-label="${escapar(video[1])}"` : ""}></video></figure>` };
             }
             const foto = lineas.length === 1 && lineas[0].match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
             if (foto) {

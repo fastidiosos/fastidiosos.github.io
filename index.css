@@ -2641,3 +2641,30 @@ button.boton {
         transform: none;
     }
 }
+
+/* Video dentro del texto de una publicación (también verticales, de celular) */
+.articulo-video-dentro {
+    margin: 1.75rem 0;
+    text-align: center;
+}
+
+.articulo-video-titulo {
+    margin-bottom: 0.75rem;
+    color: var(--texto);
+    font: 800 1.15rem / 1.3 var(--titulos);
+}
+
+.articulo-video-titulo::before {
+    content: "🎤 ";
+}
+
+.articulo-video-dentro video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: #000;
+    box-shadow: var(--sombra);
+}

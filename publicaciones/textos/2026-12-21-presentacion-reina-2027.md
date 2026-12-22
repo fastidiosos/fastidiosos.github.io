@@ -24,6 +24,8 @@ Entre aplausos, con su tocado de plumas blancas y un vestido que brillaba con ca
 
 Su familia y sus amistades estuvieron ahí para llenarla de cariño, y la comparsa entera se acercó a celebrarla.
 
+!video[Palabras de Alejandro Hurtado](/videos/palabras-alejandro-hurtado.mp4 /images/publicaciones/palabras-alejandro-hurtado.jpg)
+
 > Una reina para todo Montero
 
 ## Una nueva etapa
