@@ -1670,6 +1670,18 @@ html.tema-carnaval {
     border-left: 5px solid var(--oro);
 }
 
+.tema-carnaval .capitulo {
+    margin-top: 2.75rem;
+}
+
+.tema-carnaval .destacado {
+    margin-block: 2.5rem;
+}
+
+.tema-carnaval :is(.texto, .linea-tiempo) p a {
+    color: var(--oro);
+}
+
 .tema-carnaval .capitulo::before {
     border-color: var(--granate-hondo);
     background: var(--metal);

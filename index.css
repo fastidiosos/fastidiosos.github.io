@@ -2550,6 +2550,7 @@ button.boton {
     background: var(--fondo);
     box-shadow: var(--sombra);
     counter-increment: capitulo;
+    scroll-margin-top: 8rem;
 }
 
 .capitulo::before {
