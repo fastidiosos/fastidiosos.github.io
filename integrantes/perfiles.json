@@ -7,7 +7,7 @@
     {"codigo": "F06", "nombre": "Diego Limpias", "perfil": "diego-limpias", "foto": "/images/integrantes/diego-limpias.jpg"},
     {"codigo": "F07", "nombre": "Renny Soliz", "perfil": "renny-soliz", "foto": "/images/integrantes/renny-soliz.jpg"},
     {"codigo": "F08", "nombre": "Pabli Franco", "perfil": "pabli-franco", "foto": "/images/integrantes/pabli-franco.jpg"},
-    {"codigo": "F09", "nombre": "Alejandro Hurtado", "perfil": "alejandro-hurtado", "foto": "/images/integrantes/alejandro-hurtado.jpg", "palabras": {"ocasion": "En la presentación de la Reina del Carnaval de Montero 2027", "video": "/videos/palabras-alejandro-hurtado.mp4", "portada": "/images/publicaciones/palabras-alejandro-hurtado.jpg", "retrato": "/images/integrantes/retrato/alejandro-hurtado.webp"}},
+    {"codigo": "F09", "nombre": "Alejandro Hurtado", "perfil": "alejandro-hurtado", "foto": "/images/integrantes/alejandro-hurtado.jpg", "palabras": {"ocasion": "En la presentación de la Reina del Carnaval de Montero 2027", "video": "/videos/palabras-alejandro-hurtado.mp4", "portada": "/images/publicaciones/palabras-alejandro-hurtado.jpg", "retrato": "/images/integrantes/retrato/alejandro-hurtado.webp", "nota": "Transcripción automática. Los […] marcan partes que no se escuchan bien."}},
     {"codigo": "F10", "nombre": "Jorge Ribera", "perfil": "jorge-ribera", "foto": "/images/integrantes/jorge-ribera.jpg"},
     {"codigo": "F11", "nombre": "Eduardo Justiniano", "perfil": "eduardo-justiniano", "foto": "/images/integrantes/eduardo-justiniano.jpg"},
     {"codigo": "F12", "nombre": "Luis Parada", "perfil": "luis-parada", "foto": "/images/integrantes/luis-parada.jpg"},

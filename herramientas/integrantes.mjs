@@ -8,6 +8,7 @@
 //   foto:     la ruta de su foto; si el archivo no existe, se muestra la inicial
 //   palabras: opcional, un video con lo que dijo:
 //             { "ocasion", "video", "portada", "retrato" } (retrato = foto cuadrada de la cara)
+//             y "nota", opcional, un aviso debajo de la transcripción
 //             Su transcripción va en integrantes/palabras/<perfil>.md, con una línea en blanco entre párrafos.
 //             Para mostrarlo en una publicación: !palabras[alejandro-hurtado]
 //

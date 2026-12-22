@@ -107,7 +107,8 @@ function transcripcion(p) {
                         <h3>Transcripción</h3>
                         <blockquote>
                             ${parrafos.map((t) => `<p>${t.split("\n").map((l) => enLinea(l.trim())).join("<br>")}</p>`).join("\n                            ")}
-                        </blockquote>
+                        </blockquote>${p.palabras.nota ? `
+                        <p class="palabras-nota">${escapar(p.palabras.nota)}</p>` : ""}
                     </div>`;
 }
 

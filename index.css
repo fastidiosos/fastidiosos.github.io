@@ -2870,3 +2870,9 @@ button.boton {
 .palabras-texto p:last-child {
     margin-bottom: 0;
 }
+
+.palabras-texto .palabras-nota {
+    margin-top: 1rem;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+}

@@ -1791,3 +1791,8 @@ html.tema-carnaval {
 .tema-carnaval .titulo-articulo {
     margin-inline: auto;
 }
+
+.tema-carnaval .palabras-texto .palabras-nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+}
