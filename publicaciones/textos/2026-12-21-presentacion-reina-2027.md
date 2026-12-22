@@ -2,7 +2,7 @@
 titulo: Presentamos a la Reina del Carnaval de Montero 2027
 resumen: Jeans Karla Claudio Ferrufino fue presentada y proclamada como Reina del Carnaval de Montero 2027 en una noche de fiesta en Bora Bora, organizada por Fastidiosos junto a la AMCC.
 hora: 11:45
-imagen: /images/publicaciones/presentacion-reina-2027.jpg
+imagen: /images/publicaciones/presentacion-reina-2027-grupo.jpg
 video: /videos/presentacion-reina-2027.mp4
 portada: /images/publicaciones/presentacion-reina-2027-video.jpg
 ---
