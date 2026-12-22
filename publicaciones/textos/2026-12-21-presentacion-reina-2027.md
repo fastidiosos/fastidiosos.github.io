@@ -17,3 +17,5 @@ Con esta presentación arranca con fuerza la agenda carnavalera: actividades pre
 La próxima cita es este **sábado 26 de diciembre**: la segunda Demostración cultural del Oriente boliviano, a las 19:00 en la plaza principal 2 de Diciembre. Revisa todas las fechas en el [calendario de actividades](/actividades/).
 
 ¡Felicidades, Jeans Karla! ¡Que viva el Carnaval de Montero 2027! 🥁
+
+![Fastidiosos con sus casacas en la noche de la presentación de la reina](/images/publicaciones/presentacion-reina-2027.jpg)
