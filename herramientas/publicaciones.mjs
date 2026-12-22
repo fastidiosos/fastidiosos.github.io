@@ -29,7 +29,7 @@ import { fileURLToPath } from "node:url";
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sitio = "https://fastidiosos.github.io";
 const imagenPorDefecto = "/images/compartir.jpg";
-const versiones = { css: 26, carnaval: 22, coronadores: 25, comun: 26, compartir: 1 };
+const versiones = { css: 27, carnaval: 23, coronadores: 26, comun: 27, compartir: 1 };
 
 const escapar = (texto) =>
     String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

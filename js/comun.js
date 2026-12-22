@@ -214,7 +214,7 @@ function animarAlBajar(elementos) {
                 const elemento = entrada.target;
                 elemento.classList.add("visible");
                 observador.unobserve(elemento);
-                // Al terminar de aparecer, se quitan las clases para que el efecto 3D responda rápido
+                // Al terminar de aparecer, se quitan las clases
                 setTimeout(() => elemento.classList.remove("oculta", "visible"), 1200);
             }
         }
@@ -446,61 +446,16 @@ function activarBotonTema() {
     });
 }
 
-// Efecto 3D: la tarjeta se inclina siguiendo el mouse.
-// Solo en computadoras (con mouse); en el celular las tarjetas quedan quietas.
-const conMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
-const selector3d = ".tarjeta, .acceso > a, .acceso > div, .actividad, .aviso-reina, .reina-marco, .prenda, .linea-tiempo > li, .cuenta, .siguenos, .compartir, .capitulo, .destacado, .articulo-imagen, .articulo-foto, .articulo-video";
-
-function activar3d(elemento) {
-    if (elemento.dataset.tres) return;
-    elemento.dataset.tres = "si";
-    elemento.classList.add("tres-d");
-
-    elemento.addEventListener("pointermove", (evento) => {
-        const caja = elemento.getBoundingClientRect();
-        const x = (evento.clientX - caja.left) / caja.width - 0.5;
-        const y = (evento.clientY - caja.top) / caja.height - 0.5;
-        elemento.style.setProperty("--giro-x", `${(-y * 12).toFixed(2)}deg`);
-        elemento.style.setProperty("--giro-y", `${(x * 12).toFixed(2)}deg`);
-        elemento.style.setProperty("--luz-x", `${(x + 0.5) * 100}%`);
-        elemento.style.setProperty("--luz-y", `${(y + 0.5) * 100}%`);
-    });
-
-    elemento.addEventListener("pointerleave", () => {
-        elemento.style.setProperty("--giro-x", "0deg");
-        elemento.style.setProperty("--giro-y", "0deg");
-    });
-}
-
-function efecto3d(raiz = document) {
-    if (!conMouse || sinMovimiento) return;
-    // Lo que está dentro de un capítulo no se inclina por su cuenta: se mueve con su capítulo
-    raiz.querySelectorAll(selector3d).forEach((el) => {
-        if (!el.parentElement.closest(".capitulo")) activar3d(el);
-    });
-}
-
-// Las tarjetas que se agregan después (integrantes, actividades) también reciben el efecto
-if (conMouse && !sinMovimiento) {
-    new MutationObserver(() => efecto3d()).observe(document.body, { childList: true, subtree: true });
-}
-
-// ---------- Escena 3D al bajar ----------
-// Más profundidad en todo el sitio:
-// - los bloques entran girando en 3D (a veces desde la izquierda, a veces desde la derecha);
-// - fotos, capítulos y tarjetas se inclinan un poco según dónde están en la pantalla (también en el celular);
-// - el encabezado se separa en capas al bajar (paralaje);
-// - una barra arriba muestra cuánto falta para terminar de leer.
+// ---------- Entradas suaves y barra de lectura ----------
+// Los bloques de texto y fotos aparecen suavemente (solo se desvanecen, sin moverse)
+// y una barra arriba muestra cuánto falta para terminar de leer.
 const selectorEntrada = ".texto > *, .articulo-cuerpo > *, .contenido > .cinta, .articulo-imagen, .articulo-video, .compartir, .reina, .linea-tiempo > li, .prenda, .intro-pagina";
-const selectorGiro = ".articulo-imagen, .articulo-video, .articulo-foto, .capitulo, .destacado, .prenda, .reina-marco, .cuenta, .linea-tiempo > li";
 
-function escena3d() {
+function escena() {
     if (sinMovimiento) return;
 
     const nuevos = [...document.querySelectorAll(selectorEntrada)].filter((el) => !el.classList.contains("aparecer"));
-    nuevos.forEach((el, i) => {
-        el.classList.add("aparecer", i % 2 ? "desde-der" : "desde-izq");
-    });
+    nuevos.forEach((el) => el.classList.add("aparecer"));
     animarAlBajar(nuevos);
 
     const barra = document.createElement("div");
@@ -511,18 +466,8 @@ function escena3d() {
     let pendiente = false;
     const actualizar = () => {
         pendiente = false;
-        const alto = innerHeight;
-        const total = document.documentElement.scrollHeight - alto;
+        const total = document.documentElement.scrollHeight - innerHeight;
         barra.style.transform = `scaleX(${total > 0 ? Math.min(scrollY / total, 1) : 0})`;
-        document.documentElement.style.setProperty("--desplazo", Math.min(scrollY, alto).toFixed(0));
-        document.querySelectorAll(selectorGiro).forEach((el) => {
-            if (el.parentElement.closest(".capitulo")) return;
-            const caja = el.getBoundingClientRect();
-            if (caja.bottom < -100 || caja.top > alto + 100) return;
-            // -1 arriba de la pantalla, 0 al centro, 1 abajo
-            const posicion = Math.max(-1, Math.min(1, (caja.top + caja.height / 2 - alto / 2) / alto));
-            el.style.setProperty("--giro-scroll", `${(posicion * 9).toFixed(2)}deg`);
-        });
     };
     const pedir = () => {
         if (!pendiente) {
@@ -532,7 +477,6 @@ function escena3d() {
     };
     addEventListener("scroll", pedir, { passive: true });
     addEventListener("resize", pedir);
-    new MutationObserver(pedir).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
     actualizar();
 }
 
@@ -544,5 +488,4 @@ mostrarVistas();
 activarBotonTema();
 aplicarTema(temaGuardado());
 animarAlBajar(document.querySelectorAll(".aparecer"));
-escena3d();
-efecto3d();
+escena();

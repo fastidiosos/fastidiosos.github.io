@@ -845,72 +845,11 @@ main {
 /* Aparecen suavemente al bajar (lo activa js/comun.js) */
 .oculta:not(.visible) {
     opacity: 0;
-    transform: perspective(800px) translateY(28px) rotateX(12deg);
 }
 
 .oculta.visible {
     opacity: 1;
-    transform: none;
-    transition: opacity 0.6s ease var(--retraso), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--retraso);
-}
-
-/* Tarjetas 3D: se inclinan con el mouse (lo activa js/comun.js) */
-.tres-d {
-    --giro-x: 0deg;
-    --giro-y: 0deg;
-    position: relative;
-    transform: perspective(900px) rotateX(calc(var(--giro-x) + var(--giro-scroll, 0deg))) rotateY(var(--giro-y));
-    transform-style: preserve-3d;
-    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.2s ease;
-    will-change: transform;
-}
-
-.tres-d:hover {
-    transform: perspective(900px) rotateX(calc(var(--giro-x) + var(--giro-scroll, 0deg))) rotateY(var(--giro-y)) translateZ(12px) scale(1.02);
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.05), 0 18px 40px rgb(0 0 0 / 0.14);
-    transition: transform 0.08s linear, box-shadow 0.25s ease-out, border-color 0.2s ease;
-}
-
-/* Reflejo de luz que sigue al mouse */
-.tres-d::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    background: radial-gradient(circle at var(--luz-x, 50%) var(--luz-y, 50%), rgb(255 255 255 / 0.35), transparent 55%);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-}
-
-.tres-d:hover::after {
-    opacity: 1;
-}
-
-/* Lo de adentro sobresale un poco, para que se note la profundidad */
-.tres-d .acceso-icono,
-.tres-d .calendario,
-.tres-d .aviso-corona {
-    transform: translateZ(30px);
-}
-
-.tres-d .foto img {
-    transition: transform 0.4s ease;
-}
-
-.tres-d:hover .foto img {
-    transform: scale(1.06);
-}
-
-/* En celular, un toque hunde la tarjeta */
-@media (hover: none) {
-    .tarjeta:active,
-    .acceso > a:active,
-    .aviso-reina:active {
-        transform: scale(0.97);
-        transition: transform 0.1s ease;
-    }
+    transition: opacity 0.6s ease var(--retraso);
 }
 
 /* Animaciones de entrada de la portada */
@@ -2548,7 +2487,7 @@ button.boton {
     text-align: center;
 }
 
-/* ---------- Escena 3D (lo activa escena3d() en js/comun.js) ---------- */
+/* ---------- Barra de lectura y entradas (lo activa escena() en js/comun.js) ---------- */
 
 /* Barra de lectura arriba de todo */
 .barra-lectura {
@@ -2562,39 +2501,6 @@ button.boton {
     transform: scaleX(0);
     transform-origin: left;
     pointer-events: none;
-}
-
-/* Entradas en 3D desde un costado */
-.oculta.desde-izq:not(.visible) {
-    transform: perspective(900px) translate3d(-36px, 30px, -60px) rotateY(16deg) rotateX(10deg);
-}
-
-.oculta.desde-der:not(.visible) {
-    transform: perspective(900px) translate3d(36px, 30px, -60px) rotateY(-16deg) rotateX(10deg);
-}
-
-/* Al bajar, fotos y tarjetas se inclinan un poco según dónde están (también en celular) */
-:where(.articulo-imagen, .articulo-video, .articulo-cuerpo > .articulo-foto, .capitulo, .destacado, .prenda, .reina-marco, .cuenta, .linea-tiempo > li):not(.tres-d):not(.oculta) {
-    transform: perspective(1000px) rotateX(var(--giro-scroll, 0deg));
-    transition: transform 0.2s linear;
-}
-
-/* El encabezado se separa en capas al bajar */
-.encabezado {
-    overflow: hidden;
-    perspective: 700px;
-}
-
-.encabezado > .etiqueta {
-    transform: translate3d(0, calc(var(--desplazo, 0) * 0.35px), 0);
-}
-
-.encabezado > h1 {
-    transform: translate3d(0, calc(var(--desplazo, 0) * 0.18px), 0) rotateX(calc(var(--desplazo, 0) * 0.04deg));
-}
-
-.portada .historia {
-    transform: translate3d(0, calc(var(--desplazo, 0) * -0.08px), 0);
 }
 
 /* Botones con relieve: suben al pasar el mouse y se hunden al tocarlos */
@@ -2661,17 +2567,6 @@ button.boton {
     color: #fff;
     font: 800 1.2rem / 1 var(--titulos);
     box-shadow: 0 6px 14px rgb(0 0 0 / 0.2);
-    transform: translateZ(24px);
-}
-
-/* Dentro de un capítulo, el contenido flota un poco sobre la tarjeta */
-.capitulo > * {
-    position: relative;
-    transform: translateZ(14px);
-}
-
-.capitulo > .articulo-foto {
-    transform: translateZ(28px);
 }
 
 .articulo-cuerpo .capitulo h2 {
@@ -2701,7 +2596,7 @@ button.boton {
     top: 50%;
     left: 1rem;
     font-size: 1.6rem;
-    transform: translateY(-50%) translateZ(30px);
+    transform: translateY(-50%);
 }
 
 .articulo-cuerpo .destacado p {
@@ -2728,11 +2623,6 @@ button.boton {
     border-left: 5px solid var(--rojo);
     border-radius: 12px;
     background: var(--fondo-alterno);
-    transition: transform 0.2s ease;
-}
-
-.articulo-cuerpo li:hover {
-    transform: translateX(6px) translateZ(10px);
 }
 
 @media (min-width: 48rem) {
@@ -2747,8 +2637,7 @@ button.boton {
 
 @media (prefers-reduced-motion: reduce) {
     .boton:hover,
-    .boton:active,
-    .articulo-cuerpo li:hover {
+    .boton:active {
         transform: none;
     }
 }
