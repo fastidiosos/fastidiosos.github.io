@@ -1787,3 +1787,7 @@ html.tema-carnaval {
 .tema-carnaval .palabras-texto p:not(:last-child) {
     margin-bottom: 0.9rem;
 }
+
+.tema-carnaval .titulo-articulo {
+    margin-inline: auto;
+}
