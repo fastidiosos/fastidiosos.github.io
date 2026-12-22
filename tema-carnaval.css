@@ -1699,3 +1699,7 @@ html.tema-carnaval {
     color: var(--marfil);
     font: inherit;
 }
+
+.tema-carnaval .articulo-video-titulo {
+    color: var(--oro);
+}
