@@ -14,6 +14,8 @@
 //   3. Debajo va el texto. Deja una línea en blanco entre párrafos.
 //      **negrita**, *cursiva*, [texto del enlace](https://...), "- " al inicio para listas, "## " para subtítulos.
 //      Una foto en medio del texto: ![descripción](/images/publicaciones/foto.jpg) sola en su párrafo.
+//      Cada "## subtítulo" abre un capítulo numerado (una tarjeta) hasta el siguiente subtítulo.
+//      "> frase" en su propio párrafo es una frase destacada grande (y cierra el capítulo).
 //   4. Corre:  node herramientas/publicaciones.mjs
 //      Esto crea publicaciones/titulo-corto/index.html, actualiza publicaciones/index.html
 //      y las últimas publicaciones del Inicio. Sube todos los cambios.
@@ -27,7 +29,7 @@ import { fileURLToPath } from "node:url";
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sitio = "https://fastidiosos.github.io";
 const imagenPorDefecto = "/images/compartir.jpg";
-const versiones = { css: 25, carnaval: 21, coronadores: 24, comun: 25, compartir: 1 };
+const versiones = { css: 26, carnaval: 22, coronadores: 25, comun: 26, compartir: 1 };
 
 const escapar = (texto) =>
     String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -84,22 +86,42 @@ function enLinea(texto) {
 }
 
 function aHtml(cuerpo) {
-    return cuerpo
+    const piezas = cuerpo
         .split(/\n\s*\n/)
         .map((bloque) => {
             const lineas = bloque.split("\n").map((l) => l.trim()).filter(Boolean);
             if (lineas.every((l) => l.startsWith("- "))) {
-                return `<ul>${lineas.map((l) => `<li>${enLinea(l.slice(2))}</li>`).join("")}</ul>`;
+                return { html: `<ul>${lineas.map((l) => `<li>${enLinea(l.slice(2))}</li>`).join("")}</ul>` };
             }
-            if (lineas.length === 1 && lineas[0].startsWith("## ")) return `<h2>${enLinea(lineas[0].slice(3))}</h2>`;
+            if (lineas.length === 1 && lineas[0].startsWith("## ")) return { capitulo: true, html: `<h2>${enLinea(lineas[0].slice(3))}</h2>` };
+            if (lineas.every((l) => l.startsWith(">"))) {
+                return { suelto: true, html: `<blockquote class="destacado"><p>${lineas.map((l) => enLinea(l.replace(/^>\s?/, ""))).join("<br>")}</p></blockquote>` };
+            }
             const foto = lineas.length === 1 && lineas[0].match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
             if (foto) {
                 const pie = foto[1] ? `<figcaption>${escapar(foto[1])}</figcaption>` : "";
-                return `<figure class="articulo-foto"><img src="${foto[2]}" alt="${escapar(foto[1])}" loading="lazy">${pie}</figure>`;
+                return { html: `<figure class="articulo-foto"><img src="${foto[2]}" alt="${escapar(foto[1])}" loading="lazy">${pie}</figure>` };
             }
-            return `<p>${lineas.map(enLinea).join("<br>")}</p>`;
-        })
-        .join("\n                ");
+            return { html: `<p>${lineas.map(enLinea).join("<br>")}</p>` };
+        });
+
+    // Cada "## subtítulo" abre un capítulo (una tarjeta numerada) que llega hasta el siguiente
+    // subtítulo o hasta una frase destacada ("> ...").
+    const salida = [];
+    let abierto = false;
+    for (const pieza of piezas) {
+        if (abierto && (pieza.capitulo || pieza.suelto)) {
+            salida.push("</section>");
+            abierto = false;
+        }
+        if (pieza.capitulo) {
+            salida.push('<section class="capitulo">');
+            abierto = true;
+        }
+        salida.push(pieza.html);
+    }
+    if (abierto) salida.push("</section>");
+    return salida.join("\n                ");
 }
 
 // ---------- Piezas compartidas ----------
@@ -214,6 +236,7 @@ function paginaListado(lista) {
             <p class="etiqueta">Noticias</p>
             <h1 class="cinta"><span>Publicaciones</span></h1>
         </header>
+        <p class="intro-pagina">Las noticias y los momentos de Fastidiosos rumbo al carnaval 2027, contados por nosotros.</p>
 
         <section class="contenido">
             <ul class="accesos publicaciones">

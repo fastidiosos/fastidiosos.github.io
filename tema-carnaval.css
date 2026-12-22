@@ -1674,3 +1674,50 @@ html.tema-carnaval {
         border-radius: 999px;
     }
 }
+
+/* --- Escena 3D y publicaciones --- */
+.tema-carnaval .barra-lectura {
+    background: var(--metal);
+}
+
+.tema-carnaval .capitulo,
+.tema-carnaval .articulo-cuerpo li {
+    border: 2px solid rgb(227 185 89 / 0.55);
+    background: linear-gradient(160deg, var(--granate), var(--granate-hondo));
+    color: var(--marfil);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+}
+
+.tema-carnaval .articulo-cuerpo li {
+    border-left: 5px solid var(--oro);
+}
+
+.tema-carnaval .capitulo::before {
+    border-color: var(--granate-hondo);
+    background: var(--metal);
+    color: var(--granate-hondo);
+}
+
+.tema-carnaval .intro-pagina {
+    width: min(42rem, 100% - 2.5rem);
+    margin: 2rem auto 0;
+    color: var(--marfil);
+}
+
+.tema-carnaval .intro-pagina strong {
+    color: var(--oro);
+}
+
+.tema-carnaval .destacado {
+    border: 2px solid var(--oro);
+    background: linear-gradient(135deg, var(--verde), var(--verde-hondo));
+}
+
+.tema-carnaval .articulo-imagen {
+    border-color: var(--oro);
+}
+
+.tema-carnaval .articulo-cuerpo .destacado p {
+    color: var(--marfil);
+    font: inherit;
+}

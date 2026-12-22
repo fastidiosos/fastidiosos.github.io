@@ -679,3 +679,39 @@ html.tema-coronadores {
         background: var(--fondo);
     }
 }
+
+/* --- Escena 3D y publicaciones --- */
+.tema-coronadores .barra-lectura {
+    background: linear-gradient(90deg, var(--rojo), #f2c94c, var(--rojo-hondo));
+}
+
+.tema-coronadores .capitulo {
+    border-color: #e0b13a;
+    background: #fff;
+}
+
+.tema-coronadores .capitulo::before {
+    background: var(--oro);
+    color: var(--rojo-noche);
+}
+
+.tema-coronadores .articulo-cuerpo .capitulo h2 {
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+}
+
+.tema-coronadores .destacado {
+    border: 2px solid #e0b13a;
+    background: linear-gradient(135deg, var(--rojo), var(--rojo-noche));
+    font-family: var(--letras-fiesta);
+    font-weight: 400;
+}
+
+.tema-coronadores .articulo-imagen {
+    border-color: #e0b13a;
+}
+
+.tema-coronadores .articulo-cuerpo li {
+    border-left-color: #e0b13a;
+    background: #fff;
+}

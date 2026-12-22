@@ -859,14 +859,14 @@ main {
     --giro-x: 0deg;
     --giro-y: 0deg;
     position: relative;
-    transform: perspective(900px) rotateX(var(--giro-x)) rotateY(var(--giro-y));
+    transform: perspective(900px) rotateX(calc(var(--giro-x) + var(--giro-scroll, 0deg))) rotateY(var(--giro-y));
     transform-style: preserve-3d;
     transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.2s ease;
     will-change: transform;
 }
 
 .tres-d:hover {
-    transform: perspective(900px) rotateX(var(--giro-x)) rotateY(var(--giro-y)) translateZ(12px) scale(1.02);
+    transform: perspective(900px) rotateX(calc(var(--giro-x) + var(--giro-scroll, 0deg))) rotateY(var(--giro-y)) translateZ(12px) scale(1.02);
     box-shadow: 0 2px 4px rgb(0 0 0 / 0.05), 0 18px 40px rgb(0 0 0 / 0.14);
     transition: transform 0.08s linear, box-shadow 0.25s ease-out, border-color 0.2s ease;
 }
@@ -2546,4 +2546,209 @@ button.boton {
     color: var(--texto-suave);
     font-size: 0.9rem;
     text-align: center;
+}
+
+/* ---------- Escena 3D (lo activa escena3d() en js/comun.js) ---------- */
+
+/* Barra de lectura arriba de todo */
+.barra-lectura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rojo), var(--dorado), var(--verde));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* Entradas en 3D desde un costado */
+.oculta.desde-izq:not(.visible) {
+    transform: perspective(900px) translate3d(-36px, 30px, -60px) rotateY(16deg) rotateX(10deg);
+}
+
+.oculta.desde-der:not(.visible) {
+    transform: perspective(900px) translate3d(36px, 30px, -60px) rotateY(-16deg) rotateX(10deg);
+}
+
+/* Al bajar, fotos y tarjetas se inclinan un poco según dónde están (también en celular) */
+:where(.articulo-imagen, .articulo-video, .articulo-cuerpo > .articulo-foto, .capitulo, .destacado, .prenda, .reina-marco, .cuenta, .linea-tiempo > li):not(.tres-d):not(.oculta) {
+    transform: perspective(1000px) rotateX(var(--giro-scroll, 0deg));
+    transition: transform 0.2s linear;
+}
+
+/* El encabezado se separa en capas al bajar */
+.encabezado {
+    overflow: hidden;
+    perspective: 700px;
+}
+
+.encabezado > .etiqueta {
+    transform: translate3d(0, calc(var(--desplazo, 0) * 0.35px), 0);
+}
+
+.encabezado > h1 {
+    transform: translate3d(0, calc(var(--desplazo, 0) * 0.18px), 0) rotateX(calc(var(--desplazo, 0) * 0.04deg));
+}
+
+.portada .historia {
+    transform: translate3d(0, calc(var(--desplazo, 0) * -0.08px), 0);
+}
+
+/* Botones con relieve: suben al pasar el mouse y se hunden al tocarlos */
+.boton {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.15);
+}
+
+.boton:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: none;
+}
+
+/* Texto de presentación debajo del encabezado de cada sección */
+.intro-pagina {
+    width: min(42rem, 100% - 2.5rem);
+    margin: 2rem auto 0;
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.intro-pagina strong {
+    color: var(--texto);
+}
+
+/* ---------- Publicaciones: portada, capítulos y frases destacadas ---------- */
+.articulo-imagen {
+    border: 3px solid #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.06), 0 22px 50px rgb(0 0 0 / 0.18);
+}
+
+.articulo-cuerpo {
+    counter-reset: capitulo;
+}
+
+.capitulo {
+    position: relative;
+    margin: 2.75rem 0 0;
+    padding: 2.25rem 1.4rem 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background: var(--fondo);
+    box-shadow: var(--sombra);
+    counter-increment: capitulo;
+}
+
+.capitulo::before {
+    content: counter(capitulo);
+    position: absolute;
+    top: -1.4rem;
+    left: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 3px solid var(--fondo);
+    border-radius: 50%;
+    background: var(--rojo);
+    color: #fff;
+    font: 800 1.2rem / 1 var(--titulos);
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.2);
+    transform: translateZ(24px);
+}
+
+/* Dentro de un capítulo, el contenido flota un poco sobre la tarjeta */
+.capitulo > * {
+    position: relative;
+    transform: translateZ(14px);
+}
+
+.capitulo > .articulo-foto {
+    transform: translateZ(28px);
+}
+
+.articulo-cuerpo .capitulo h2 {
+    margin-top: 0;
+    color: var(--rojo);
+    font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+}
+
+.capitulo .articulo-foto:last-child {
+    margin-bottom: 0;
+}
+
+.destacado {
+    position: relative;
+    margin: 2.5rem 0;
+    padding: 1.6rem 1.4rem 1.6rem 3.4rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--rojo), #8e0a1e);
+    color: #fff;
+    font: 800 clamp(1.25rem, 4.5vw, 1.6rem) / 1.3 var(--titulos);
+    box-shadow: 0 18px 40px rgb(200 16 46 / 0.3);
+}
+
+.destacado::before {
+    content: "👑";
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    font-size: 1.6rem;
+    transform: translateY(-50%) translateZ(30px);
+}
+
+.articulo-cuerpo .destacado p {
+    margin: 0;
+    color: #fff;
+    font: inherit;
+}
+
+.articulo-cuerpo .destacado strong {
+    color: #ffe08a;
+}
+
+/* Listas dentro de una publicación: tarjetitas que sobresalen */
+.articulo-cuerpo ul {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.articulo-cuerpo li {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--rojo);
+    border-radius: 12px;
+    background: var(--fondo-alterno);
+    transition: transform 0.2s ease;
+}
+
+.articulo-cuerpo li:hover {
+    transform: translateX(6px) translateZ(10px);
+}
+
+@media (min-width: 48rem) {
+    .capitulo {
+        padding: 2.5rem 2rem 1.75rem;
+    }
+
+    .destacado {
+        margin-inline: -1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton:hover,
+    .boton:active,
+    .articulo-cuerpo li:hover {
+        transform: none;
+    }
 }
