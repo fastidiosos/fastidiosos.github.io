@@ -5,8 +5,10 @@
 //
 // Las fotos van en images/integrantes/ con el nombre que figura en "foto".
 // Mientras no haya foto, la tarjeta muestra la inicial.
+//
+// Cada tarjeta lleva al perfil del integrante si está en integrantes/perfiles.json (ver herramientas/integrantes.mjs).
 
-function crearTarjeta({ nombre, foto: ruta }) {
+function crearTarjeta({ nombre, foto: ruta }, perfil) {
     const inicial = document.createElement("span");
     inicial.className = "inicial";
     inicial.ariaHidden = "true";
@@ -24,7 +26,14 @@ function crearTarjeta({ nombre, foto: ruta }) {
 
     const placa = document.createElement("p");
     placa.className = "nombre";
-    placa.textContent = nombre;
+    if (perfil) {
+        const enlace = document.createElement("a");
+        enlace.href = `/integrantes/${perfil}/`;
+        enlace.textContent = nombre;
+        placa.append(enlace);
+    } else {
+        placa.textContent = nombre;
+    }
 
     const tarjeta = document.createElement("li");
     tarjeta.className = "tarjeta";
@@ -32,17 +41,28 @@ function crearTarjeta({ nombre, foto: ruta }) {
     return tarjeta;
 }
 
+// Dirección del perfil de cada código. Si no se puede leer, las tarjetas salen sin enlace.
+async function leerPerfiles() {
+    try {
+        const respuesta = await fetch("/integrantes/perfiles.json");
+        const perfiles = respuesta.ok ? await respuesta.json() : [];
+        return new Map(perfiles.map((p) => [p.codigo, p.perfil]));
+    } catch {
+        return new Map();
+    }
+}
+
 async function mostrarIntegrantes() {
     const lista = document.getElementById("integrantes");
 
     try {
-        const respuesta = await fetch(`${apiVisitas}/integrantes`);
+        const [respuesta, perfiles] = await Promise.all([fetch(`${apiVisitas}/integrantes`), leerPerfiles()]);
         if (!respuesta.ok) throw new Error(`/integrantes respondió ${respuesta.status}`);
 
         const { integrantes } = await respuesta.json();
         const tarjetas = integrantes
             .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"))
-            .map(crearTarjeta);
+            .map((integrante) => crearTarjeta(integrante, perfiles.get(integrante.codigo)));
 
         lista.append(...tarjetas);
         animarAlBajar(tarjetas);

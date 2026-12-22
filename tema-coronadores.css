@@ -707,3 +707,24 @@ html.tema-coronadores {
     border-left-color: #e0b13a;
     background: #fff;
 }
+
+/* --- Perfiles y palabras de los integrantes --- */
+.tema-coronadores .perfil-ficha,
+.tema-coronadores .palabras {
+    border-color: #e0b13a;
+    border-top: 4px solid var(--rojo);
+}
+
+.tema-coronadores :is(.perfil-rol, .perfil-seccion h2),
+.tema-coronadores .palabras .palabras-nombre {
+    color: var(--rojo-hondo);
+}
+
+.tema-coronadores .palabras-foto img {
+    border-color: #e0b13a;
+}
+
+.tema-coronadores .perfil-publicaciones a {
+    border-left-color: #e0b13a;
+    background: #fff;
+}
